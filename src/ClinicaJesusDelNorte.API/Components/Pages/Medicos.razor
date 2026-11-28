@@ -1,0 +1,287 @@
+@page "/medicos"
+@page "/medicos.html"
+@inject ApiCliente Api
+@inject SesionClinica Sesion
+
+<PageTitle>Médicos — Clínica Jesús del Norte</PageTitle>
+
+<main class="pagina">
+    <header class="encabezado">
+        <p class="kicker">Staff</p>
+        <h1>Médicos</h1>
+    </header>
+    @if (!string.IsNullOrEmpty(_aviso))
+    {
+        <div class="aviso @_tipo">@_aviso</div>
+    }
+    @if (PuedeEditar)
+    {
+        <section class="panel">
+            <h2>Registrar médico</h2>
+            <form class="grid" @onsubmit="Guardar" @onsubmit:preventDefault>
+                <label>Documento
+                    <select @bind="_persona.TipoDocumento">
+                        @foreach (var tipo in Enum.GetValues<TipoDocumento>())
+                        {
+                            <option value="@tipo">@tipo</option>
+                        }
+                    </select>
+                </label>
+                <label>Número<input @bind="_persona.NumeroDocumento" required minlength="5" maxlength="15" /></label>
+                <label>Nombres<input @bind="_persona.Nombres" required minlength="2" maxlength="100" /></label>
+                <label>Apellidos<input @bind="_persona.Apellidos" required minlength="2" maxlength="100" /></label>
+                <label>Colegiatura<input @bind="_colegiatura" required minlength="3" maxlength="20" /></label>
+                <label>RNE<input @bind="_rne" maxlength="30" /></label>
+                <label>Correo<input @bind="_persona.Email" type="email" maxlength="120" /></label>
+                <label>Teléfono<input @bind="_persona.Telefono" maxlength="20" /></label>
+                <div>
+                    <label>Especialidades</label>
+                    <div class="casillas">
+                        @foreach (var especialidad in _especialidades.Where(e => e.Activo))
+                        {
+                            <label>
+                                <input type="checkbox" checked="@_seleccion.Contains(especialidad.Id)"
+                                       @onchange="e => Marcar(especialidad.Id, (bool)e.Value!)" />
+                                @especialidad.Nombre
+                            </label>
+                        }
+                    </div>
+                </div>
+                <div class="acciones"><button type="submit">Guardar</button></div>
+            </form>
+        </section>
+    }
+    <section class="panel">
+        <div class="fila">
+            <h2>Médicos</h2>
+            <p class="ayuda">Elija un médico para ver su horario.</p>
+        </div>
+        <table>
+            <thead>
+                <tr>
+                    <th>Médico</th><th>Colegiatura</th><th>Especialidades</th><th>Estado</th><th>Registro</th>
+                    @if (PuedeEditar) { <th></th> }
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var medico in _medicos)
+                {
+                    <tr class="@(medico.Id == _actual?.Id ? "seleccionada" : "")" @onclick="() => Abrir(medico)">
+                        <td>@medico.Persona.NombreCompleto</td>
+                        <td>@medico.CodigoColegiatura</td>
+                        <td>@string.Join(", ", medico.Especialidades.Where(e => e.Activo).Select(e => e.EspecialidadNombre))</td>
+                        <td><span class="estado">@(medico.Activo ? "Activo" : "De baja")</span></td>
+                        <td><Auditoria Dato="medico" /></td>
+                        @if (PuedeEditar)
+                        {
+                            <td>
+                                @if (medico.Activo)
+                                {
+                                    <button class="peligro" @onclick="() => Bajar(medico.Id)" @onclick:stopPropagation>Dar de baja</button>
+                                }
+                            </td>
+                        }
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </section>
+    @if (_actual is not null)
+    {
+        <section class="panel">
+            <h2>Horario de @_actual.Persona.NombreCompleto</h2>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Día</th><th>Bloque</th><th>Cita</th><th>Consultorio</th><th>Estado</th><th>Registro</th>
+                        @if (PuedeEditar) { <th></th> }
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var horario in _horarios)
+                    {
+                        <tr>
+                            <td>@horario.DiaSemana</td>
+                            <td>@horario.HoraInicio – @horario.HoraFin</td>
+                            <td>@horario.DuracionCitaMinutos min</td>
+                            <td>@horario.Consultorio</td>
+                            <td><span class="estado">@(horario.Activo ? "Activo" : "De baja")</span></td>
+                            <td><Auditoria Dato="horario" /></td>
+                            @if (PuedeEditar)
+                            {
+                                <td>
+                                    @if (horario.Activo)
+                                    {
+                                        <button class="peligro" @onclick="() => BajarHorario(horario.Id)">Dar de baja</button>
+                                    }
+                                </td>
+                            }
+                        </tr>
+                    }
+                </tbody>
+            </table>
+            @if (PuedeEditar)
+            {
+                <form class="grid" @onsubmit="GuardarHorario" @onsubmit:preventDefault>
+                    <label>Día
+                        <select @bind="_horario.DiaSemana">
+                            @foreach (var dia in Enum.GetValues<DiaSemana>())
+                            {
+                                <option value="@dia">@dia</option>
+                            }
+                        </select>
+                    </label>
+                    <label>Inicio<input @bind="_horario.HoraInicio" required pattern="([01][0-9]|2[0-3]):[0-5][0-9]" placeholder="08:00" /></label>
+                    <label>Fin<input @bind="_horario.HoraFin" required pattern="([01][0-9]|2[0-3]):[0-5][0-9]" placeholder="13:00" /></label>
+                    <label>Minutos por cita<input @bind="_horario.DuracionCitaMinutos" type="number" min="5" max="240" required /></label>
+                    <label>Consultorio<input @bind="_horario.Consultorio" maxlength="20" /></label>
+                    <div class="acciones"><button type="submit">Agregar bloque</button></div>
+                </form>
+            }
+        </section>
+    }
+</main>
+
+@code {
+    private List<MedicoResponseDto> _medicos = [];
+    private List<EspecialidadResponseDto> _especialidades = [];
+    private List<HorarioMedicoResponseDto> _horarios = [];
+    private MedicoResponseDto? _actual;
+    private string _aviso = "";
+    private string _tipo = "";
+    private DatosPersonaDto _persona = NuevaPersona();
+    private string _colegiatura = "";
+    private string _rne = "";
+    private readonly HashSet<int> _seleccion = [];
+    private HorarioMedicoDto _horario = NuevoHorario();
+
+    private bool PuedeEditar => Sesion.Es(TipoRol.Administrador);
+
+    protected override async Task OnInitializedAsync()
+    {
+        try
+        {
+            _especialidades = (await Api.GetAsync<PagedResult<EspecialidadResponseDto>>("api/especialidades?page=0&size=100")).Items.ToList();
+            await Cargar();
+        }
+        catch (ApiException ex)
+        {
+            Aviso(ex.Message, "error");
+        }
+    }
+
+    private async Task Cargar()
+    {
+        var medicos = await Api.GetAsync<PagedResult<MedicoResponseDto>>("api/medicos?page=0&size=100");
+        _medicos = medicos.Items.ToList();
+    }
+
+    private void Marcar(int especialidadId, bool marcado)
+    {
+        if (marcado) _seleccion.Add(especialidadId);
+        else _seleccion.Remove(especialidadId);
+    }
+
+    private async Task Guardar()
+    {
+        try
+        {
+            _persona.Email = Vacio(_persona.Email);
+            _persona.Telefono = Vacio(_persona.Telefono);
+            await Api.PostAsync<MedicoResponseDto>("api/medicos", new CrearMedicoDto
+            {
+                Persona = _persona,
+                CodigoColegiatura = _colegiatura,
+                Rne = Vacio(_rne),
+                EspecialidadIds = _seleccion.ToList(),
+                Activo = true
+            });
+            _persona = NuevaPersona();
+            _colegiatura = _rne = "";
+            _seleccion.Clear();
+            Aviso("Médico registrado.", "ok");
+            await Cargar();
+        }
+        catch (ApiException ex)
+        {
+            Aviso(ex.Message, "error");
+        }
+    }
+
+    private async Task Bajar(int id)
+    {
+        try
+        {
+            await Api.DeleteAsync<object>($"api/medicos/{id}");
+            Aviso("Médico dado de baja.", "ok");
+            await Cargar();
+        }
+        catch (ApiException ex)
+        {
+            Aviso(ex.Message, "error");
+        }
+    }
+
+    private async Task Abrir(MedicoResponseDto medico)
+    {
+        try
+        {
+            _actual = medico;
+            _horarios = (await Api.GetAsync<List<HorarioMedicoResponseDto>>($"api/medicos/{medico.Id}/horarios")).ToList();
+        }
+        catch (ApiException ex)
+        {
+            Aviso(ex.Message, "error");
+        }
+    }
+
+    private async Task GuardarHorario()
+    {
+        if (_actual is null) return;
+        try
+        {
+            _horario.Consultorio = Vacio(_horario.Consultorio);
+            await Api.PostAsync<HorarioMedicoResponseDto>($"api/medicos/{_actual.Id}/horarios", _horario);
+            _horario = NuevoHorario();
+            Aviso("Bloque de horario agregado.", "ok");
+            await Abrir(_actual);
+        }
+        catch (ApiException ex)
+        {
+            Aviso(ex.Message, "error");
+        }
+    }
+
+    private async Task BajarHorario(int horarioId)
+    {
+        if (_actual is null) return;
+        try
+        {
+            await Api.DeleteAsync<object>($"api/medicos/{_actual.Id}/horarios/{horarioId}");
+            Aviso("Bloque de horario dado de baja.", "ok");
+            await Abrir(_actual);
+        }
+        catch (ApiException ex)
+        {
+            Aviso(ex.Message, "error");
+        }
+    }
+
+    private static DatosPersonaDto NuevaPersona() => new() { TipoDocumento = TipoDocumento.DNI };
+
+    private void Aviso(string texto, string tipo)
+    {
+        _aviso = texto;
+        _tipo = tipo;
+    }
+
+    private static HorarioMedicoDto NuevoHorario() => new()
+    {
+        DiaSemana = DiaSemana.Lunes,
+        HoraInicio = "08:00",
+        HoraFin = "13:00",
+        DuracionCitaMinutos = 30
+    };
+
+    private static string? Vacio(string? valor) => string.IsNullOrWhiteSpace(valor) ? null : valor.Trim();
+}

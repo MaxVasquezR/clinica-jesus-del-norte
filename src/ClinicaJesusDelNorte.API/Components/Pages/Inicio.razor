@@ -1,0 +1,33 @@
+@page "/inicio"
+@page "/inicio.html"
+@inject SesionClinica Sesion
+
+<PageTitle>Inicio — Clínica Jesús del Norte</PageTitle>
+
+<main class="pagina">
+    <section class="hero">
+        <div>
+            <p class="kicker">@SesionClinica.NombreRol(Sesion.Rol)</p>
+            <h1>Queremos verte bien</h1>
+            <p>Hola, @Sesion.Nombre. @QueHace</p>
+        </div>
+    </section>
+    <section class="tarjetas">
+        <a class="tarjeta" href="pacientes"><h2>Pacientes</h2><p>Padrón de pacientes y su aseguradora. Recepción los registra.</p></a>
+        <a class="tarjeta" href="medicos"><h2>Médicos</h2><p>Cuerpo médico, especialidades y horario semanal.</p></a>
+        <a class="tarjeta" href="especialidades"><h2>Especialidades</h2><p>Servicios y tarifa base de la consulta.</p></a>
+        <a class="tarjeta" href="citas"><h2>Citas</h2><p>Agenda, triaje, atención con CIE-10 y receta, y pago.</p></a>
+    </section>
+</main>
+
+@code {
+    private string QueHace => Sesion.Rol switch
+    {
+        TipoRol.Administrador => "Gestiona médicos, horarios y catálogos.",
+        TipoRol.Recepcionista => "Registra pacientes y reserva, confirma o cancela citas.",
+        TipoRol.Enfermera => "Registra el triaje de los pacientes que llegaron.",
+        TipoRol.Medico => "Registra la atención, diagnósticos y recetas de sus citas.",
+        TipoRol.Cajero => "Registra y anula los pagos de las citas.",
+        _ => string.Empty
+    };
+}

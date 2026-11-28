@@ -1,0 +1,132 @@
+@page "/especialidades"
+@page "/especialidades.html"
+@inject ApiCliente Api
+@inject SesionClinica Sesion
+
+<PageTitle>Especialidades — Clínica Jesús del Norte</PageTitle>
+
+<main class="pagina">
+    <header class="encabezado">
+        <p class="kicker">Catálogo</p>
+        <h1>Especialidades</h1>
+    </header>
+    @if (!string.IsNullOrEmpty(_aviso))
+    {
+        <div class="aviso @_tipo">@_aviso</div>
+    }
+    @if (PuedeEditar)
+    {
+        <section class="panel">
+            <h2>Registrar especialidad</h2>
+            <form class="grid" @onsubmit="Guardar" @onsubmit:preventDefault>
+                <label>Nombre<input @bind="_nombre" required minlength="3" /></label>
+                <label>Descripción<input @bind="_descripcion" /></label>
+                <label>Precio base<input @bind="_precio" type="number" min="0" step="0.01" required /></label>
+                <div class="acciones"><button type="submit">Guardar</button></div>
+            </form>
+        </section>
+    }
+    <section class="panel">
+        <div class="fila"><h2>Especialidades</h2></div>
+        <table>
+            <thead>
+                <tr>
+                    <th>Nombre</th><th>Descripción</th><th>Precio</th><th>Estado</th><th>Registro</th>
+                    @if (PuedeEditar) { <th></th> }
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var especialidad in _especialidades)
+                {
+                    <tr>
+                        <td>@especialidad.Nombre</td>
+                        <td>@especialidad.Descripcion</td>
+                        <td>S/ @especialidad.PrecioBase.ToString("0.00")</td>
+                        <td><span class="estado">@(especialidad.Activo ? "Activa" : "De baja")</span></td>
+                        <td><Auditoria Dato="especialidad" /></td>
+                        @if (PuedeEditar)
+                        {
+                            <td>
+                                @if (especialidad.Activo)
+                                {
+                                    <button class="peligro" @onclick="() => Bajar(especialidad.Id)">Dar de baja</button>
+                                }
+                            </td>
+                        }
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </section>
+</main>
+
+@code {
+    private List<EspecialidadResponseDto> _especialidades = [];
+    private string _aviso = "";
+    private string _tipo = "";
+    private string _nombre = "";
+    private string _descripcion = "";
+    private decimal _precio;
+
+    private bool PuedeEditar => Sesion.Es(TipoRol.Administrador);
+
+    protected override async Task OnInitializedAsync()
+    {
+        try
+        {
+            await Cargar();
+        }
+        catch (ApiException ex)
+        {
+            Aviso(ex.Message, "error");
+        }
+    }
+
+    private async Task Cargar()
+    {
+        var pagina = await Api.GetAsync<PagedResult<EspecialidadResponseDto>>("api/especialidades?page=0&size=50");
+        _especialidades = pagina.Items.ToList();
+    }
+
+    private async Task Guardar()
+    {
+        try
+        {
+            await Api.PostAsync<EspecialidadResponseDto>("api/especialidades", new
+            {
+                Nombre = _nombre,
+                Descripcion = string.IsNullOrWhiteSpace(_descripcion) ? null : _descripcion,
+                PrecioBase = _precio,
+                Activo = true
+            });
+            _nombre = _descripcion = "";
+            _precio = 0;
+            Aviso("Especialidad registrada.", "ok");
+            await Cargar();
+        }
+        catch (ApiException ex)
+        {
+            Aviso(ex.Message, "error");
+        }
+    }
+
+    private async Task Bajar(int id)
+    {
+        try
+        {
+            await Api.DeleteAsync<object>($"api/especialidades/{id}");
+            Aviso("Especialidad dada de baja.", "ok");
+            await Cargar();
+        }
+        catch (ApiException ex)
+        {
+            Aviso(ex.Message, "error");
+        }
+    }
+
+    private void Aviso(string texto, string tipo)
+    {
+        _aviso = texto;
+        _tipo = tipo;
+    }
+}

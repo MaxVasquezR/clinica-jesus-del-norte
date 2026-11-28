@@ -1,0 +1,572 @@
+@page "/citas"
+@page "/citas.html"
+@using System.Globalization
+@inject ApiCliente Api
+@inject SesionClinica Sesion
+@inject IJSRuntime Js
+
+<PageTitle>Citas — Clínica Jesús del Norte</PageTitle>
+
+<main class="pagina">
+    <header class="encabezado">
+        <p class="kicker">Agenda</p>
+        <h1>Citas</h1>
+    </header>
+    @if (!string.IsNullOrEmpty(_aviso))
+    {
+        <div class="aviso @_tipo">@_aviso</div>
+    }
+    @if (Sesion.Es(TipoRol.Recepcionista))
+    {
+        <section class="panel">
+            <h2>Reservar cita</h2>
+            <form class="grid" @onsubmit="Reservar" @onsubmit:preventDefault>
+                <label>Paciente
+                    <select @bind="_pacienteId">
+                        @foreach (var paciente in _pacientes.Where(p => p.Activo))
+                        {
+                            <option value="@paciente.Id">@paciente.Persona.NombreCompleto · @paciente.CodigoPaciente</option>
+                        }
+                    </select>
+                </label>
+                <label>Especialidad
+                    <select @bind="_especialidadId" @bind:after="ElegirPrimerMedico">
+                        @foreach (var especialidad in _especialidades.Where(e => e.Activo))
+                        {
+                            <option value="@especialidad.Id">@especialidad.Nombre · S/ @especialidad.PrecioBase.ToString("0.00")</option>
+                        }
+                    </select>
+                </label>
+                <label>Médico
+                    <select @bind="_medicoId">
+                        @foreach (var medico in MedicosDeEspecialidad)
+                        {
+                            <option value="@medico.Id">@medico.Persona.NombreCompleto</option>
+                        }
+                    </select>
+                </label>
+                <label>Fecha y hora<input @bind="_fechaHora" type="datetime-local" required /></label>
+                <label>Motivo<input @bind="_motivo" maxlength="500" /></label>
+                <div class="acciones"><button type="submit">Reservar</button></div>
+            </form>
+        </section>
+    }
+    <section class="panel">
+        <div class="fila">
+            <h2>Citas</h2>
+            <p class="ayuda">Elija una fila para ver triaje, atención, pago e historial.</p>
+        </div>
+        <table>
+            <thead>
+                <tr><th>Código</th><th>Paciente</th><th>Médico</th><th>Especialidad</th><th>Fecha</th><th>Estado</th><th>Registro</th></tr>
+            </thead>
+            <tbody>
+                @foreach (var cita in _citas)
+                {
+                    <tr class="@(cita.Id == _citaActual?.Id ? "seleccionada" : "")" @onclick="() => Abrir(cita.Id)">
+                        <td>@cita.CodigoCita</td>
+                        <td>@cita.PacienteNombre</td>
+                        <td>@cita.MedicoNombre</td>
+                        <td>@cita.EspecialidadNombre</td>
+                        <td>@cita.FechaHoraCita.ToString("g", Cultura)</td>
+                        <td><span class="estado">@cita.Estado</span></td>
+                        <td><Auditoria Dato="cita" /></td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </section>
+    @if (_citaActual is { } actual)
+    {
+        <section class="panel">
+            <div class="fila">
+                <h2>@actual.CodigoCita · @actual.Estado</h2>
+                @if (Sesion.Es(TipoRol.Recepcionista))
+                {
+                    <div class="acciones">
+                        @if (actual.Estado == EstadoCita.Solicitada)
+                        {
+                            <button type="button" @onclick="() => CambiarEstado(EstadoCita.Confirmada)">Confirmar</button>
+                        }
+                        @if (actual.Estado == EstadoCita.Confirmada && actual.FechaHoraLlegada is null)
+                        {
+                            <button type="button" @onclick="RegistrarLlegada">Registrar llegada</button>
+                            <button type="button" class="secundario" @onclick="() => CambiarEstado(EstadoCita.NoAsistio)">No asistió</button>
+                        }
+                        @if (actual.Estado is not (EstadoCita.Finalizada or EstadoCita.Cancelada or EstadoCita.NoAsistio))
+                        {
+                            <button type="button" class="peligro" @onclick="Cancelar">Cancelar cita</button>
+                        }
+                    </div>
+                }
+            </div>
+            <p>
+                @actual.PacienteNombre · @actual.MedicoNombre · @actual.EspecialidadNombre · S/ @actual.PrecioConsulta.ToString("0.00")
+                @if (!string.IsNullOrEmpty(actual.MotivoConsulta))
+                {
+                    <span> · @actual.MotivoConsulta</span>
+                }
+                @if (actual.FechaHoraLlegada is { } llegada)
+                {
+                    <span> · llegó @llegada.ToString("HH:mm", Cultura)</span>
+                }
+                @if (!string.IsNullOrEmpty(actual.ObservacionCancelacion))
+                {
+                    <span> · cancelada: @actual.ObservacionCancelacion</span>
+                }
+            </p>
+
+            <h2>Triaje</h2>
+            @if (_triaje is not null)
+            {
+                <p>
+                    @Unir($"Prioridad {_triaje.Prioridad}", Con("PA ", _triaje.PresionArterial), Con("FC ", _triaje.FrecuenciaCardiaca),
+                        Con("FR ", _triaje.FrecuenciaRespiratoria), Con("SatO₂ ", _triaje.SaturacionOxigeno, "%"), Con("T° ", _triaje.Temperatura),
+                        Con("", _triaje.PesoKg, " kg"), Con("", _triaje.TallaCm, " cm"), _triaje.Sintomas)
+                    <br /><Auditoria Dato="_triaje" />
+                </p>
+            }
+            else if (Sesion.Es(TipoRol.Enfermera) && actual.Estado == EstadoCita.Confirmada && actual.FechaHoraLlegada is not null)
+            {
+                <form class="grid" @onsubmit="RegistrarTriaje" @onsubmit:preventDefault>
+                    <label>Síntomas<input @bind="_triajeNuevo.Sintomas" maxlength="500" /></label>
+                    <label>Presión<input @bind="_triajeNuevo.PresionArterial" placeholder="120/80" /></label>
+                    <label>Frec. cardiaca<input @bind="_triajeNuevo.FrecuenciaCardiaca" type="number" min="30" max="250" /></label>
+                    <label>Frec. respiratoria<input @bind="_triajeNuevo.FrecuenciaRespiratoria" type="number" min="5" max="70" /></label>
+                    <label>Saturación O₂<input @bind="_triajeNuevo.SaturacionOxigeno" type="number" min="0" max="100" /></label>
+                    <label>Temperatura<input @bind="_triajeNuevo.Temperatura" type="number" min="30" max="45" step="0.1" /></label>
+                    <label>Peso (kg)<input @bind="_triajeNuevo.PesoKg" type="number" min="1" max="300" step="0.1" /></label>
+                    <label>Talla (cm)<input @bind="_triajeNuevo.TallaCm" type="number" min="30" max="250" step="0.1" /></label>
+                    <label>Prioridad
+                        <select @bind="_triajeNuevo.Prioridad">
+                            @foreach (var prioridad in Enum.GetValues<PrioridadTriaje>())
+                            {
+                                <option value="@prioridad">@prioridad</option>
+                            }
+                        </select>
+                    </label>
+                    <div class="acciones"><button type="submit">Registrar triaje</button></div>
+                </form>
+            }
+            else
+            {
+                <p class="ayuda">Sin triaje. Lo registra Enfermería cuando la cita está Confirmada y el paciente llegó.</p>
+            }
+
+            @if (Sesion.Es(TipoRol.Enfermera, TipoRol.Medico))
+            {
+                <h2>Atención</h2>
+                @if (_atencion is not null)
+                {
+                    <p>
+                        @Unir(_atencion.Estado.ToString(), _atencion.Evolucion, _atencion.Tratamiento)
+                        <br /><Auditoria Dato="_atencion" />
+                    </p>
+                    <table>
+                        <thead><tr><th>CIE-10</th><th>Diagnóstico</th><th>Principal</th><th>Observación</th></tr></thead>
+                        <tbody>
+                            @foreach (var diagnostico in _atencion.Diagnosticos)
+                            {
+                                <tr>
+                                    <td>@diagnostico.Codigo</td>
+                                    <td>@diagnostico.Descripcion</td>
+                                    <td>
+                                        @if (diagnostico.Principal)
+                                        {
+                                            <span class="estado">Principal</span>
+                                        }
+                                        else if (AtencionEditable)
+                                        {
+                                            <button type="button" class="secundario" @onclick="() => MarcarPrincipal(diagnostico.Id)">Marcar</button>
+                                        }
+                                    </td>
+                                    <td>@diagnostico.Observacion</td>
+                                </tr>
+                            }
+                        </tbody>
+                    </table>
+                    <table>
+                        <thead><tr><th>Medicamento</th><th>Dosis</th><th>Frecuencia</th><th>Días</th><th>Indicaciones</th></tr></thead>
+                        <tbody>
+                            @foreach (var receta in _atencion.Receta)
+                            {
+                                <tr>
+                                    <td>@receta.Medicamento</td><td>@receta.Dosis</td><td>@receta.Frecuencia</td>
+                                    <td>@receta.DuracionDias</td><td>@receta.Indicaciones</td>
+                                </tr>
+                            }
+                        </tbody>
+                    </table>
+                    @if (AtencionEditable)
+                    {
+                        <form class="grid" @onsubmit="AgregarDiagnostico" @onsubmit:preventDefault>
+                            <label>Diagnóstico CIE-10
+                                <select @bind="_diagnostico.Cie10Id">
+                                    @foreach (var cie10 in _cie10.Where(c => c.Activo))
+                                    {
+                                        <option value="@cie10.Id">@cie10.Codigo · @cie10.Descripcion</option>
+                                    }
+                                </select>
+                            </label>
+                            <label>Observación<input @bind="_diagnostico.Observacion" maxlength="500" /></label>
+                            <div class="acciones"><button type="submit">Agregar diagnóstico</button></div>
+                        </form>
+                        <form class="grid" @onsubmit="AgregarReceta" @onsubmit:preventDefault>
+                            <label>Medicamento<input @bind="_receta.Medicamento" required maxlength="150" /></label>
+                            <label>Dosis<input @bind="_receta.Dosis" required maxlength="50" placeholder="500 mg" /></label>
+                            <label>Frecuencia<input @bind="_receta.Frecuencia" required maxlength="50" placeholder="Cada 8 horas" /></label>
+                            <label>Días<input @bind="_receta.DuracionDias" type="number" min="1" max="365" required /></label>
+                            <label>Indicaciones<input @bind="_receta.Indicaciones" maxlength="500" /></label>
+                            <div class="acciones"><button type="submit">Agregar a la receta</button></div>
+                        </form>
+                        <form class="grid" @onsubmit="CompletarAtencion" @onsubmit:preventDefault>
+                            <label>Evolución<input @bind="_cierre.Evolucion" maxlength="1000" /></label>
+                            <label>Tratamiento<input @bind="_cierre.Tratamiento" maxlength="1000" /></label>
+                            <label>Resultado
+                                <select @bind="_cierre.Estado">
+                                    <option value="@EstadoAtencion.EnCurso">Guardar y seguir</option>
+                                    <option value="@EstadoAtencion.Completada">Completar</option>
+                                    <option value="@EstadoAtencion.Suspendida">Suspender</option>
+                                </select>
+                            </label>
+                            <div class="acciones"><button type="submit">Guardar atención</button></div>
+                        </form>
+                    }
+                }
+                else if (Sesion.Es(TipoRol.Medico) && actual.Estado == EstadoCita.EnTriaje)
+                {
+                    <form class="grid" @onsubmit="IniciarAtencion" @onsubmit:preventDefault>
+                        <label>Evolución<input @bind="_inicio.Evolucion" maxlength="1000" /></label>
+                        <label>Tratamiento<input @bind="_inicio.Tratamiento" maxlength="1000" /></label>
+                        <div class="acciones"><button type="submit">Iniciar atención</button></div>
+                    </form>
+                }
+                else
+                {
+                    <p class="ayuda">Sin atención. La inicia el médico asignado cuando la cita está En triaje.</p>
+                }
+            }
+
+            @if (Sesion.Es(TipoRol.Administrador, TipoRol.Recepcionista, TipoRol.Cajero))
+            {
+                <h2>Pagos</h2>
+                <table>
+                    <thead><tr><th>Transacción</th><th>Comprobante</th><th>Monto</th><th>Método</th><th>Estado</th><th>Registro</th><th></th></tr></thead>
+                    <tbody>
+                        @foreach (var pago in _pagos)
+                        {
+                            <tr>
+                                <td>@pago.CodigoTransaccion</td>
+                                <td>@pago.NumeroComprobante</td>
+                                <td>S/ @pago.MontoTotal.ToString("0.00")</td>
+                                <td>@pago.MetodoPago @pago.NumeroOperacion</td>
+                                <td><span class="estado">@pago.EstadoPago</span> @pago.MotivoAnulacion</td>
+                                <td><Auditoria Dato="pago" /></td>
+                                <td>
+                                    @if (Sesion.Es(TipoRol.Cajero) && pago.EstadoPago == EstadoPago.Pagado)
+                                    {
+                                        <button type="button" class="peligro" @onclick="() => AnularPago(pago.Id)">Anular</button>
+                                    }
+                                </td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+                @if (Sesion.Es(TipoRol.Cajero) && !_pagos.Any(p => p.EstadoPago == EstadoPago.Pagado)
+                     && actual.Estado is not (EstadoCita.Cancelada or EstadoCita.NoAsistio))
+                {
+                    <form class="grid" @onsubmit="RegistrarPago" @onsubmit:preventDefault>
+                        <label>Monto<input @bind="_pago.MontoTotal" type="number" min="0.01" step="0.01" required /></label>
+                        <label>Método
+                            <select @bind="_pago.MetodoPago">
+                                @foreach (var metodo in Enum.GetValues<MetodoPago>())
+                                {
+                                    <option value="@metodo">@metodo</option>
+                                }
+                            </select>
+                        </label>
+                        <label>N.º operación<input @bind="_pago.NumeroOperacion" maxlength="40" disabled="@(_pago.MetodoPago == MetodoPago.Efectivo)" /></label>
+                        <label>Comprobante
+                            <select @bind="_pago.TipoComprobante">
+                                @foreach (var comprobante in Enum.GetValues<TipoComprobante>())
+                                {
+                                    <option value="@comprobante">@comprobante</option>
+                                }
+                            </select>
+                        </label>
+                        @if (_pago.TipoComprobante == TipoComprobante.Factura)
+                        {
+                            <label>RUC<input @bind="_pago.RucCliente" maxlength="11" required /></label>
+                            <label>Razón social<input @bind="_pago.RazonSocialCliente" maxlength="150" required /></label>
+                        }
+                        <div class="acciones"><button type="submit">Registrar pago</button></div>
+                    </form>
+                }
+            }
+
+            <h2>Historial</h2>
+            <table>
+                <thead><tr><th>Cambio</th><th>Observación</th><th>Quién y cuándo</th></tr></thead>
+                <tbody>
+                    @foreach (var cambio in _historial)
+                    {
+                        <tr>
+                            <td>@(cambio.EstadoAnterior is null ? "" : $"{cambio.EstadoAnterior} → ")@cambio.EstadoNuevo</td>
+                            <td>@cambio.Observacion</td>
+                            <td><Auditoria Dato="cambio" /></td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </section>
+    }
+</main>
+
+@code {
+    private static readonly CultureInfo Cultura = CultureInfo.GetCultureInfo("es-PE");
+
+    private List<PacienteResponseDto> _pacientes = [];
+    private List<MedicoResponseDto> _medicos = [];
+    private List<EspecialidadResponseDto> _especialidades = [];
+    private List<Cie10ResponseDto> _cie10 = [];
+    private List<CitaResponseDto> _citas = [];
+    private CitaResponseDto? _citaActual;
+    private TriajeResponseDto? _triaje;
+    private AtencionResponseDto? _atencion;
+    private List<PagoResponseDto> _pagos = [];
+    private List<HistorialCitaResponseDto> _historial = [];
+
+    private string _aviso = "";
+    private string _tipo = "";
+    private int _pacienteId;
+    private int _medicoId;
+    private int _especialidadId;
+    private DateTime _fechaHora = ProximaHora();
+    private string _motivo = "";
+    private CrearTriajeDto _triajeNuevo = new();
+    private IniciarAtencionDto _inicio = new();
+    private CrearDiagnosticoDto _diagnostico = new();
+    private CrearRecetaDetalleDto _receta = new() { DuracionDias = 5 };
+    private ActualizarAtencionDto _cierre = new();
+    private CrearPagoDto _pago = new();
+
+    private IEnumerable<MedicoResponseDto> MedicosDeEspecialidad =>
+        _medicos.Where(m => m.Activo && m.Especialidades.Any(e => e.Activo && e.EspecialidadId == _especialidadId));
+
+    private bool AtencionEditable => Sesion.Es(TipoRol.Medico) && _atencion?.Estado == EstadoAtencion.EnCurso;
+
+    protected override async Task OnInitializedAsync()
+    {
+        try
+        {
+            await CargarCatalogos();
+            await CargarCitas();
+        }
+        catch (ApiException ex)
+        {
+            Aviso(ex.Message, "error");
+        }
+    }
+
+    private async Task CargarCatalogos()
+    {
+        _pacientes = (await Api.GetAsync<PagedResult<PacienteResponseDto>>("api/pacientes?page=0&size=100")).Items.ToList();
+        _medicos = (await Api.GetAsync<PagedResult<MedicoResponseDto>>("api/medicos?page=0&size=100")).Items.ToList();
+        _especialidades = (await Api.GetAsync<PagedResult<EspecialidadResponseDto>>("api/especialidades?page=0&size=100")).Items.ToList();
+        if (Sesion.Es(TipoRol.Medico))
+        {
+            _cie10 = (await Api.GetAsync<PagedResult<Cie10ResponseDto>>("api/cie10?page=0&size=100")).Items.ToList();
+            _diagnostico.Cie10Id = _cie10.FirstOrDefault(c => c.Activo)?.Id ?? 0;
+        }
+
+        _pacienteId = _pacientes.FirstOrDefault(p => p.Activo)?.Id ?? 0;
+        _especialidadId = _especialidades.FirstOrDefault(e => e.Activo)?.Id ?? 0;
+        ElegirPrimerMedico();
+    }
+
+    private void ElegirPrimerMedico()
+    {
+        _medicoId = MedicosDeEspecialidad.FirstOrDefault()?.Id ?? 0;
+    }
+
+    private async Task CargarCitas()
+    {
+        var pagina = await Api.GetAsync<PagedResult<CitaResponseDto>>("api/citas?page=0&size=100");
+        _citas = pagina.Items.ToList();
+    }
+
+    private async Task Reservar()
+    {
+        await Ejecutar(async () =>
+        {
+            var cita = await Api.PostAsync<CitaResponseDto>("api/citas", new CrearCitaDto
+            {
+                PacienteId = _pacienteId,
+                MedicoId = _medicoId,
+                EspecialidadId = _especialidadId,
+                FechaHoraCita = _fechaHora,
+                MotivoConsulta = Vacio(_motivo)
+            });
+            _motivo = "";
+            return (cita.Id, $"Cita {cita.CodigoCita} reservada.");
+        });
+    }
+
+    private async Task Abrir(int id)
+    {
+        try
+        {
+            _citaActual = await Api.GetAsync<CitaResponseDto>($"api/citas/{id}");
+            _triaje = await Api.LeerOpcionalAsync<TriajeResponseDto>($"api/citas/{id}/triaje");
+            _atencion = Sesion.Es(TipoRol.Enfermera, TipoRol.Medico)
+                ? await Api.LeerOpcionalAsync<AtencionResponseDto>($"api/citas/{id}/atencion")
+                : null;
+            _pagos = Sesion.Es(TipoRol.Administrador, TipoRol.Recepcionista, TipoRol.Cajero)
+                ? await Api.GetAsync<List<PagoResponseDto>>($"api/citas/{id}/pagos")
+                : [];
+            _historial = await Api.GetAsync<List<HistorialCitaResponseDto>>($"api/citas/{id}/historial");
+
+            if (_atencion is not null)
+            {
+                _cierre = new ActualizarAtencionDto { Evolucion = _atencion.Evolucion, Tratamiento = _atencion.Tratamiento, Estado = _atencion.Estado };
+            }
+
+            _pago = new CrearPagoDto { MontoTotal = _citaActual.PrecioConsulta, MetodoPago = MetodoPago.Efectivo };
+        }
+        catch (ApiException ex)
+        {
+            Aviso(ex.Message, "error");
+        }
+    }
+
+    private Task CambiarEstado(EstadoCita estado) => EjecutarSobreCita(id =>
+        Api.PatchAsync<CitaResponseDto>($"api/citas/{id}/estado", new CambiarEstadoCitaDto { Estado = estado }),
+        $"Cita marcada como {estado}.");
+
+    private Task RegistrarLlegada() => EjecutarSobreCita(id =>
+        Api.PatchAsync<CitaResponseDto>($"api/citas/{id}/llegada"),
+        "Llegada registrada.");
+
+    private async Task Cancelar()
+    {
+        var observacion = await Js.InvokeAsync<string?>("prompt", "Motivo de la cancelación:");
+        if (string.IsNullOrWhiteSpace(observacion)) return;
+        await EjecutarSobreCita(id =>
+            Api.DeleteAsync<CitaResponseDto>($"api/citas/{id}", new CancelarCitaDto { ObservacionCancelacion = observacion }),
+            "Cita cancelada.");
+    }
+
+    private Task RegistrarTriaje() => EjecutarSobreCita(async id =>
+    {
+        _triajeNuevo.Sintomas = Vacio(_triajeNuevo.Sintomas);
+        _triajeNuevo.PresionArterial = Vacio(_triajeNuevo.PresionArterial);
+        await Api.PostAsync<TriajeResponseDto>($"api/citas/{id}/triaje", _triajeNuevo);
+        _triajeNuevo = new CrearTriajeDto();
+    }, "Triaje registrado.");
+
+    private Task IniciarAtencion() => EjecutarSobreCita(async id =>
+    {
+        await Api.PostAsync<AtencionResponseDto>($"api/citas/{id}/atencion", new IniciarAtencionDto
+        {
+            Evolucion = Vacio(_inicio.Evolucion),
+            Tratamiento = Vacio(_inicio.Tratamiento)
+        });
+        _inicio = new IniciarAtencionDto();
+    }, "Atención iniciada.");
+
+    private Task AgregarDiagnostico() => EjecutarSobreCita(async id =>
+    {
+        _diagnostico.Observacion = Vacio(_diagnostico.Observacion);
+        await Api.PostAsync<AtencionDiagnosticoResponseDto>($"api/citas/{id}/atencion/diagnosticos", _diagnostico);
+        _diagnostico.Observacion = null;
+    }, "Diagnóstico agregado.");
+
+    private Task MarcarPrincipal(int diagnosticoId) => EjecutarSobreCita(id =>
+        Api.PatchAsync<AtencionDiagnosticoResponseDto>($"api/citas/{id}/atencion/diagnosticos/{diagnosticoId}/principal"),
+        "Diagnóstico principal actualizado.");
+
+    private Task AgregarReceta() => EjecutarSobreCita(async id =>
+    {
+        _receta.Indicaciones = Vacio(_receta.Indicaciones);
+        await Api.PostAsync<RecetaDetalleResponseDto>($"api/citas/{id}/atencion/receta", _receta);
+        _receta = new CrearRecetaDetalleDto { DuracionDias = 5 };
+    }, "Medicamento agregado a la receta.");
+
+    private Task CompletarAtencion() => EjecutarSobreCita(id =>
+        Api.PutAsync<AtencionResponseDto>($"api/citas/{id}/atencion", new ActualizarAtencionDto
+        {
+            Evolucion = Vacio(_cierre.Evolucion),
+            Tratamiento = Vacio(_cierre.Tratamiento),
+            Estado = _cierre.Estado
+        }),
+        "Atención guardada.");
+
+    private Task RegistrarPago() => EjecutarSobreCita(id =>
+    {
+        _pago.NumeroOperacion = _pago.MetodoPago == MetodoPago.Efectivo ? null : Vacio(_pago.NumeroOperacion);
+        if (_pago.TipoComprobante == TipoComprobante.Boleta)
+        {
+            _pago.RucCliente = _pago.RazonSocialCliente = null;
+        }
+
+        return Api.PostAsync<PagoResponseDto>($"api/citas/{id}/pagos", _pago);
+    }, "Pago registrado.");
+
+    private async Task AnularPago(int pagoId)
+    {
+        var motivo = await Js.InvokeAsync<string?>("prompt", "Motivo de la anulación:");
+        if (string.IsNullOrWhiteSpace(motivo)) return;
+        await EjecutarSobreCita(id =>
+            Api.PatchAsync<PagoResponseDto>($"api/citas/{id}/pagos/{pagoId}/estado",
+                new CambiarEstadoPagoDto { Estado = EstadoPago.Anulado, Motivo = motivo }),
+            "Pago anulado.");
+    }
+
+    // Ejecuta una acción sobre la cita abierta, refresca la lista y vuelve a abrir la cita.
+    private Task EjecutarSobreCita(Func<int, Task> accion, string mensaje)
+    {
+        if (_citaActual is null) return Task.CompletedTask;
+        var id = _citaActual.Id;
+        return Ejecutar(async () =>
+        {
+            await accion(id);
+            return (id, mensaje);
+        });
+    }
+
+    private async Task Ejecutar(Func<Task<(int CitaId, string Mensaje)>> accion)
+    {
+        try
+        {
+            var (citaId, mensaje) = await accion();
+            await CargarCitas();
+            await Abrir(citaId);
+            Aviso(mensaje, "ok");
+        }
+        catch (ApiException ex)
+        {
+            Aviso(ex.Message, "error");
+        }
+    }
+
+    private void Aviso(string texto, string tipo)
+    {
+        _aviso = texto;
+        _tipo = tipo;
+    }
+
+    private static DateTime ProximaHora()
+    {
+        var manana = DateTime.Today.AddDays(1);
+        if (manana.DayOfWeek == DayOfWeek.Sunday) manana = manana.AddDays(1);
+        return manana.AddHours(9);
+    }
+
+    private static string Unir(params string?[] partes) =>
+        string.Join(" · ", partes.Where(p => !string.IsNullOrWhiteSpace(p)));
+
+    private static string? Con(string antes, object? valor, string despues = "") =>
+        valor is null ? null : $"{antes}{valor}{despues}";
+
+    private static string? Vacio(string? valor) => string.IsNullOrWhiteSpace(valor) ? null : valor.Trim();
+}

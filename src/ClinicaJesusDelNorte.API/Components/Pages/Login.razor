@@ -1,0 +1,72 @@
+@page "/"
+@page "/index.html"
+@layout VacioLayout
+@inject ApiCliente Api
+@inject SesionClinica Sesion
+@inject NavigationManager Nav
+
+<PageTitle>Ingreso — Clínica Jesús del Norte</PageTitle>
+
+<main class="login">
+    <form class="tarjeta-acceso" data-enhance="false" @onsubmit:preventDefault="true">
+        <p class="kicker">Clínica Jesús del Norte</p>
+        <h1>Queremos verte bien</h1>
+        <p class="lead">Ingreso del personal: administración, recepción, enfermería, médicos y caja.</p>
+        @if (!string.IsNullOrEmpty(_aviso))
+        {
+            <div class="aviso error">@_aviso</div>
+        }
+        <label>Usuario
+            <input @bind="_usuario" @bind:event="oninput" autocomplete="username" required />
+        </label>
+        <label>Contraseña
+            <input @bind="_clave" @bind:event="oninput" type="password" autocomplete="current-password" required />
+        </label>
+        <button type="button" @onclick="Entrar" disabled="@_entrando">@(_entrando ? "Entrando…" : "Entrar")</button>
+        <p class="nota">(01) 613-4444 · Av. Carlos Izaguirre 153, Independencia</p>
+    </form>
+</main>
+
+@code {
+    private string _usuario = "";
+    private string _clave = "";
+    private string _aviso = "";
+    private bool _entrando;
+
+    protected override async Task OnInitializedAsync()
+    {
+        await Sesion.CargarAsync();
+        if (Sesion.Actual is not null)
+        {
+            Nav.NavigateTo("inicio");
+        }
+    }
+
+    private async Task Entrar()
+    {
+        if (_entrando)
+        {
+            return;
+        }
+
+        _aviso = "";
+        _entrando = true;
+        try
+        {
+            var respuesta = await Api.PostAsync<LoginResponseDto>("api/auth/login", new LoginDto
+            {
+                Username = _usuario,
+                Contrasena = _clave
+            });
+            await Sesion.GuardarAsync(respuesta);
+            Nav.NavigateTo("inicio");
+        }
+        catch (Exception ex)
+        {
+            _aviso = string.IsNullOrWhiteSpace(ex.Message)
+                ? "No se pudo iniciar sesión."
+                : ex.Message;
+            _entrando = false;
+        }
+    }
+}

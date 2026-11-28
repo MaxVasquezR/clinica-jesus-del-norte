@@ -1,0 +1,22 @@
+@using static Microsoft.AspNetCore.Components.Web.RenderMode
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <base href="/" />
+    <title>Clínica Jesús del Norte</title>
+    <link rel="stylesheet" href="css/clinica.css" />
+    <HeadOutlet @rendermode="InteractiveServerNoPrerender" />
+</head>
+<body>
+    <Routes @rendermode="InteractiveServerNoPrerender" />
+    <script src="_framework/blazor.web.js"></script>
+</body>
+</html>
+
+@code {
+    private static readonly IComponentRenderMode InteractiveServerNoPrerender =
+        new InteractiveServerRenderMode(prerender: false);
+}

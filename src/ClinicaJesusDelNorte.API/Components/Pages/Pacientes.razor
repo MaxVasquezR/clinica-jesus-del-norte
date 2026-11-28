@@ -1,0 +1,181 @@
+@page "/pacientes"
+@page "/pacientes.html"
+@inject ApiCliente Api
+@inject SesionClinica Sesion
+
+<PageTitle>Pacientes — Clínica Jesús del Norte</PageTitle>
+
+<main class="pagina">
+    <header class="encabezado">
+        <p class="kicker">Padrón</p>
+        <h1>Pacientes</h1>
+    </header>
+    @if (!string.IsNullOrEmpty(_aviso))
+    {
+        <div class="aviso @_tipo">@_aviso</div>
+    }
+    @if (PuedeEditar)
+    {
+        <section class="panel">
+            <h2>Registrar paciente</h2>
+            <form class="grid" @onsubmit="Guardar" @onsubmit:preventDefault>
+                <label>Documento
+                    <select @bind="_persona.TipoDocumento">
+                        @foreach (var tipo in Enum.GetValues<TipoDocumento>())
+                        {
+                            <option value="@tipo">@tipo</option>
+                        }
+                    </select>
+                </label>
+                <label>Número<input @bind="_persona.NumeroDocumento" required minlength="5" maxlength="15" /></label>
+                <label>Nombres<input @bind="_persona.Nombres" required minlength="2" maxlength="100" /></label>
+                <label>Apellidos<input @bind="_persona.Apellidos" required minlength="2" maxlength="100" /></label>
+                <label>Nacimiento<input @bind="_persona.FechaNacimiento" type="date" /></label>
+                <label>Sexo
+                    <select @bind="_persona.Sexo">
+                        <option value="">—</option>
+                        @foreach (var sexo in Enum.GetValues<Sexo>())
+                        {
+                            <option value="@sexo">@sexo</option>
+                        }
+                    </select>
+                </label>
+                <label>Teléfono<input @bind="_persona.Telefono" maxlength="20" /></label>
+                <label>Correo<input @bind="_persona.Email" type="email" maxlength="120" /></label>
+                <label>Aseguradora
+                    <select @bind="_aseguradoraId">
+                        <option value="">Particular</option>
+                        @foreach (var aseguradora in _aseguradoras.Where(a => a.Activo))
+                        {
+                            <option value="@aseguradora.Id">@aseguradora.Nombre</option>
+                        }
+                    </select>
+                </label>
+                <label>Póliza<input @bind="_numeroPoliza" maxlength="40" disabled="@(_aseguradoraId is null)" /></label>
+                <label>Alergias<input @bind="_alergias" maxlength="500" /></label>
+                <div class="acciones"><button type="submit">Guardar</button></div>
+            </form>
+        </section>
+    }
+    <section class="panel">
+        <div class="fila"><h2>Pacientes</h2></div>
+        <table>
+            <thead>
+                <tr>
+                    <th>Código</th><th>Paciente</th><th>Documento</th><th>Aseguradora</th><th>Estado</th><th>Registro</th>
+                    @if (PuedeEditar) { <th></th> }
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var paciente in _pacientes)
+                {
+                    <tr>
+                        <td>@paciente.CodigoPaciente</td>
+                        <td>@paciente.Persona.NombreCompleto</td>
+                        <td>@paciente.Persona.TipoDocumento @paciente.Persona.NumeroDocumento</td>
+                        <td>@(paciente.AseguradoraNombre is null ? "Particular" : $"{paciente.AseguradoraNombre} · {paciente.NumeroPoliza}")</td>
+                        <td><span class="estado">@(paciente.Activo ? "Activo" : "De baja")</span></td>
+                        <td><Auditoria Dato="paciente" /></td>
+                        @if (PuedeEditar)
+                        {
+                            <td>
+                                @if (paciente.Activo)
+                                {
+                                    <button class="peligro" @onclick="() => Bajar(paciente.Id)">Dar de baja</button>
+                                }
+                            </td>
+                        }
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </section>
+</main>
+
+@code {
+    private List<PacienteResponseDto> _pacientes = [];
+    private List<AseguradoraResponseDto> _aseguradoras = [];
+    private string _aviso = "";
+    private string _tipo = "";
+    private DatosPersonaDto _persona = NuevaPersona();
+    private int? _aseguradoraId;
+    private string _numeroPoliza = "";
+    private string _alergias = "";
+
+    private bool PuedeEditar => Sesion.Es(TipoRol.Recepcionista);
+
+    protected override async Task OnInitializedAsync()
+    {
+        try
+        {
+            _aseguradoras = (await Api.GetAsync<PagedResult<AseguradoraResponseDto>>("api/aseguradoras?page=0&size=100")).Items.ToList();
+            await Cargar();
+        }
+        catch (ApiException ex)
+        {
+            Aviso(ex.Message, "error");
+        }
+    }
+
+    private async Task Cargar()
+    {
+        var pagina = await Api.GetAsync<PagedResult<PacienteResponseDto>>("api/pacientes?page=0&size=100");
+        _pacientes = pagina.Items.ToList();
+    }
+
+    private async Task Guardar()
+    {
+        try
+        {
+            await Api.PostAsync<PacienteResponseDto>("api/pacientes", new CrearPacienteDto
+            {
+                Persona = Limpiar(_persona),
+                AseguradoraId = _aseguradoraId,
+                NumeroPoliza = _aseguradoraId is null ? null : Vacio(_numeroPoliza),
+                Alergias = Vacio(_alergias),
+                Activo = true
+            });
+            _persona = NuevaPersona();
+            _aseguradoraId = null;
+            _numeroPoliza = _alergias = "";
+            Aviso("Paciente registrado.", "ok");
+            await Cargar();
+        }
+        catch (ApiException ex)
+        {
+            Aviso(ex.Message, "error");
+        }
+    }
+
+    private async Task Bajar(int id)
+    {
+        try
+        {
+            await Api.DeleteAsync<object>($"api/pacientes/{id}");
+            Aviso("Paciente dado de baja.", "ok");
+            await Cargar();
+        }
+        catch (ApiException ex)
+        {
+            Aviso(ex.Message, "error");
+        }
+    }
+
+    private static DatosPersonaDto NuevaPersona() => new() { TipoDocumento = TipoDocumento.DNI };
+
+    private void Aviso(string texto, string tipo)
+    {
+        _aviso = texto;
+        _tipo = tipo;
+    }
+
+    private static DatosPersonaDto Limpiar(DatosPersonaDto persona)
+    {
+        persona.Telefono = Vacio(persona.Telefono);
+        persona.Email = Vacio(persona.Email);
+        persona.Direccion = Vacio(persona.Direccion);
+        return persona;
+    }
+
+    private static string? Vacio(string? valor) => string.IsNullOrWhiteSpace(valor) ? null : valor.Trim();
+}

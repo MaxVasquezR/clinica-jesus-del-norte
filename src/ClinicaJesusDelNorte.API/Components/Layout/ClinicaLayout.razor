@@ -1,0 +1,65 @@
+@inherits LayoutComponentBase
+@inject SesionClinica Sesion
+@inject NavigationManager Nav
+
+@if (_listo)
+{
+    <header class="barra">
+        <div class="barra-interior">
+            <a class="marca" href="inicio">
+                <span class="monograma">JN</span>
+                <span>
+                    <strong>Clínica Jesús del Norte</strong>
+                    <span class="lema">Queremos verte bien</span>
+                </span>
+            </a>
+            <div class="sesion">
+                <span>@Sesion.Nombre</span>
+                <span class="rol">@SesionClinica.NombreRol(Sesion.Rol)</span>
+                <button type="button" class="secundario" @onclick="Salir">Salir</button>
+            </div>
+        </div>
+        <nav class="nav barra-interior">
+            <a href="inicio" class="@Clase("inicio")">Inicio</a>
+            <a href="pacientes" class="@Clase("pacientes")">Pacientes</a>
+            <a href="medicos" class="@Clase("medicos")">Médicos</a>
+            <a href="especialidades" class="@Clase("especialidades")">Especialidades</a>
+            <a href="citas" class="@Clase("citas")">Citas</a>
+        </nav>
+    </header>
+    @Body
+    <footer class="pie">
+        <div class="pie-interior">
+            (01) 613-4444 · 938 203 193<br />
+            Av. Carlos Izaguirre 153, Independencia
+        </div>
+    </footer>
+}
+
+@code {
+    private bool _listo;
+
+    protected override async Task OnInitializedAsync()
+    {
+        await Sesion.CargarAsync();
+        if (Sesion.Actual is null)
+        {
+            Nav.NavigateTo("/");
+            return;
+        }
+
+        _listo = true;
+    }
+
+    private string Clase(string ruta)
+    {
+        var actual = Nav.ToBaseRelativePath(Nav.Uri).Split('?')[0].Replace(".html", "");
+        return actual.StartsWith(ruta, StringComparison.OrdinalIgnoreCase) ? "activo" : "";
+    }
+
+    private async Task Salir()
+    {
+        await Sesion.CerrarAsync();
+        Nav.NavigateTo("/", forceLoad: true);
+    }
+}
