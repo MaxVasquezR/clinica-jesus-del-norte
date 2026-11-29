@@ -19,11 +19,11 @@ public class Secuencias
 
     public int Siguiente(string clave) => clave switch
     {
-        "paciente" => _db.Pacientes.Count(),
-        "cita" => _db.Citas.Count(),
-        "pago" => _db.Pagos.Count(),
-        "factura" => _db.Pagos.Count(p => p.TipoComprobante == TipoComprobante.Factura),
-        "boleta" => _db.Pagos.Count(p => p.TipoComprobante == TipoComprobante.Boleta),
+        "paciente" => _db.Paciente.Count(),
+        "cita" => _db.CitaMedica.Count(),
+        "pago" => _db.PagoTransaccion.Count(),
+        "factura" => _db.PagoTransaccion.Count(p => p.TipoComprobante == TipoComprobante.Factura),
+        "boleta" => _db.PagoTransaccion.Count(p => p.TipoComprobante == TipoComprobante.Boleta),
         _ => throw new ArgumentOutOfRangeException(nameof(clave), clave, "Secuencia desconocida.")
     } + 1;
 }

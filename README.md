@@ -54,7 +54,7 @@ registra la llegada
 | Tecnología | Uso |
 |------------|-----|
 | ASP.NET Core (.NET 9 o 10) | API REST e interfaz Blazor Interactive Server |
-| Entity Framework Core 9 | Mapeo, migraciones, consultas LINQ y procedimiento almacenado |
+| Entity Framework Core 9 | Scaffold-DbContext, repositorios, consultas LINQ y procedimiento almacenado |
 | SQL Server 2019 o superior | Base de datos `CitaSyncClinica` |
 | JWT Bearer | Autenticación sin estado con refresh token |
 | Swagger | Documentación interactiva en `/swagger` |
@@ -76,7 +76,7 @@ dotnet run --project src/ClinicaJesusDelNorte.API
 
 En Visual Studio basta con abrir `ClinicaJesusDelNorte.slnx` y ejecutar el perfil `http`.
 
-Al arrancar, la API crea la base `CitaSyncClinica` con las migraciones y carga los datos de prueba. Luego queda disponible en:
+Al arrancar, si la base `CitaSyncClinica` no existe, la API la crea con `docs/script-citasync.sql` y carga los datos de prueba. Luego queda disponible en:
 
 | Recurso | URL |
 |---------|-----|
@@ -101,13 +101,44 @@ La cadena está en `src/ClinicaJesusDelNorte.API/appsettings.json`:
 
 Con usuario SQL, reemplazar `Trusted_Connection=True` por `User Id=...;Password=...`.
 
-### Script de la base de datos
+### Base de datos y Scaffold-DbContext
 
-[`docs/script-citasync.sql`](docs/script-citasync.sql) crea la base, las 17 tablas con sus claves e índices y el procedimiento almacenado. Se puede ejecutar en SSMS o con:
+El proyecto trabaja en el orden que pide la rúbrica: primero la base, después el mapeo con `Scaffold-DbContext` y encima los repositorios con Entity Framework Core.
 
-```powershell
-sqlcmd -S localhost -E -C -i docs/script-citasync.sql
+```text
+docs/citasync.jdl  ->  docs/script-citasync.sql  ->  Scaffold-DbContext  ->  Repositorio<T> y servicios
+ (diseño JHipster)      (crea la base en SQL Server)   (genera entidades      (usan las entidades
+                                                        y ClinicaDbContext)     generadas)
 ```
+
+1. Crear la base con [`docs/script-citasync.sql`](docs/script-citasync.sql): 17 tablas con sus claves, índices, restricciones `CHECK` y el procedimiento almacenado. Se ejecuta en SSMS (F5) o con:
+
+   ```powershell
+   sqlcmd -S localhost -E -C -i docs/script-citasync.sql
+   ```
+
+   Si la base no existe cuando arranca la API, la API ejecuta este mismo script sola, así que también basta con F5 en Visual Studio.
+
+2. Mapear las entidades con `Scaffold-DbContext`. Desde la Consola del Administrador de paquetes de Visual Studio:
+
+   ```powershell
+   Scaffold-DbContext "Server=localhost;Database=CitaSyncClinica;Trusted_Connection=True;TrustServerCertificate=True" Microsoft.EntityFrameworkCore.SqlServer -OutputDir Models/Entities -Namespace ClinicaJesusDelNorte.API.Models.Entities -ContextDir Data -Context ClinicaDbContext -ContextNamespace ClinicaJesusDelNorte.API.Data -NoOnConfiguring -NoPluralize -Force
+   ```
+
+   O desde la terminal:
+
+   ```bash
+   dotnet tool restore
+   dotnet tool run dotnet-ef dbcontext scaffold "Server=localhost;Database=CitaSyncClinica;Trusted_Connection=True;TrustServerCertificate=True" Microsoft.EntityFrameworkCore.SqlServer --project src/ClinicaJesusDelNorte.API --output-dir Models/Entities --namespace ClinicaJesusDelNorte.API.Models.Entities --context-dir Data --context ClinicaDbContext --context-namespace ClinicaJesusDelNorte.API.Data --no-onconfiguring --no-pluralize --force
+   ```
+
+   El scaffold genera las 17 clases de `Models/Entities` y `Data/ClinicaDbContext.cs`, que son las que usa la API. La plantilla `CodeTemplates/EFCore/EntityType.t4` hace que cada entidad herede de `EntidadAuditable` y que columnas como `estado` salgan como enum de C#.
+
+3. Lo que el scaffold no genera está en archivos `partial`, para que un nuevo scaffold no lo borre:
+   - `Data/ClinicaDbContext.Partial.cs`: llena la auditoría con el usuario del token y convierte los enums (`EnTriaje` en C#, `'EN_TRIAJE'` en la base).
+   - `Models/Entities/Partials/Persona.cs`: el nombre completo.
+
+Para cambiar el modelo: se edita el JDL y el script, se recrea la base y se vuelve a ejecutar el scaffold.
 
 Para empezar de cero (por ejemplo, antes de correr Postman otra vez):
 
@@ -115,18 +146,7 @@ Para empezar de cero (por ejemplo, antes de correr Postman otra vez):
 sqlcmd -S localhost -E -C -Q "ALTER DATABASE CitaSyncClinica SET SINGLE_USER WITH ROLLBACK IMMEDIATE; DROP DATABASE CitaSyncClinica;"
 ```
 
-Al volver a ejecutar la API, la base se crea de nuevo con los datos de prueba.
-
-### Comandos de Entity Framework
-
-| Tarea | Comando |
-|-------|---------|
-| Nueva migración | `dotnet tool run dotnet-ef migrations add Nombre --project src/ClinicaJesusDelNorte.API --output-dir Data/Migrations` |
-| Aplicar migraciones | `dotnet tool run dotnet-ef database update --project src/ClinicaJesusDelNorte.API` |
-| Regenerar el script | `dotnet tool run dotnet-ef migrations script --idempotent --project src/ClinicaJesusDelNorte.API -o docs/script-citasync.sql` |
-| Scaffold desde la base | `Scaffold-DbContext "Server=localhost;Database=CitaSyncClinica;Trusted_Connection=True;TrustServerCertificate=True" Microsoft.EntityFrameworkCore.SqlServer -OutputDir Data/Scaffold -Context ClinicaScaffoldContext -NoOnConfiguring -Force` |
-
-El resultado del scaffold está en `Data/Scaffold` como evidencia. La API usa `ClinicaDbContext`, que además llena la auditoría.
+Al volver a ejecutar la API, la base se crea con el script y se cargan los datos de prueba.
 
 ## Usuarios de prueba
 
@@ -282,7 +302,78 @@ Todas las respuestas tienen el mismo formato:
 | 409 | Duplicado o cruce de horario |
 | 422 | Se incumple una regla de negocio |
 
-Ejemplo de uso con cURL:
+### Ejemplos de uso
+
+Respuestas reales de la API (recortadas donde dice `...`).
+
+Iniciar sesión, `POST /api/auth/login`:
+
+```json
+{ "username": "recepcion", "contrasena": "CitaSync2026" }
+```
+
+```json
+{
+  "success": true,
+  "message": "Sesión iniciada correctamente.",
+  "data": {
+    "token": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9...",
+    "tipoToken": "Bearer",
+    "refreshToken": "vs6WnnyoAwpQjYcLrRdfBVZ2UlbWnigc/VtyIYxuIP4=",
+    "expira": "2026-11-28T22:03:23Z",
+    "usuario": { "id": 2, "username": "recepcion", "rol": "Recepcionista", "persona": { "nombreCompleto": "María Torres Vega", "...": "..." } }
+  }
+}
+```
+
+Registrar un paciente, `POST /api/pacientes` (rol Recepcionista). La respuesta trae el código de historia clínica y la auditoría con el usuario del token:
+
+```json
+{
+  "persona": { "tipoDocumento": "DNI", "numeroDocumento": "40000005", "nombres": "Ana Lucía", "apellidos": "Quispe Ramos", "sexo": "Femenino" },
+  "aseguradoraId": 1,
+  "numeroPoliza": "RIM-2026-001",
+  "alergias": "Penicilina"
+}
+```
+
+```json
+{
+  "success": true,
+  "message": "Paciente registrado correctamente.",
+  "data": {
+    "id": 3,
+    "codigoPaciente": "PAC-2026-0003",
+    "aseguradoraNombre": "Rímac Seguros",
+    "numeroPoliza": "RIM-2026-001",
+    "activo": true,
+    "persona": { "nombreCompleto": "Ana Lucía Quispe Ramos", "...": "..." },
+    "fechaCreacion": "2026-11-28T21:33:23Z",
+    "usuarioCreacion": "recepcion"
+  }
+}
+```
+
+Reservar una cita, `POST /api/citas` (rol Recepcionista). La fecha debe caer en el horario del médico:
+
+```json
+{ "pacienteId": 1, "medicoId": 1, "especialidadId": 1, "fechaHoraCita": "2026-12-01T09:00:00", "motivoConsulta": "Control de presión arterial" }
+```
+
+Errores frecuentes:
+
+```json
+// 403: Recepción intenta registrar una especialidad
+{ "success": false, "message": "Su rol no tiene permiso para esta operación. Roles permitidos: Administrador." }
+
+// 409: el médico ya tiene una cita a esa hora
+{ "success": false, "message": "El médico ya tiene la cita CJN-2026-0002 a las 11:00 (posible overbooking)." }
+
+// 422: se intenta poner a mano un estado del flujo clínico
+{ "success": false, "message": "El estado Finalizada no se asigna a mano. Se asigna cuando el médico completa la atención." }
+```
+
+Ejemplo completo con cURL:
 
 ```bash
 TOKEN=$(curl -s -X POST http://localhost:8080/api/auth/login \
@@ -347,9 +438,10 @@ postman/                    Colección de pruebas
 src/ClinicaJesusDelNorte.API/
 ├── Components/             Interfaz Blazor (páginas, layout, cliente de la API)
 ├── Controllers/            Endpoints REST
-├── Data/                   ClinicaDbContext, migraciones y scaffold
+├── CodeTemplates/EFCore/   Plantilla que usa Scaffold-DbContext para generar las entidades
+├── Data/                   ClinicaDbContext (generado por scaffold), su partial y el inicializador de la base
 ├── Middleware/             Manejo centralizado de errores
-├── Models/                 Entidades, DTOs, enums y respuestas comunes
+├── Models/                 Entidades (generadas por scaffold), DTOs, enums y respuestas comunes
 ├── Repository/             Repositorio genérico con EF Core
 ├── Seguridad/              JWT, refresh token, FiltroRol y usuario de la sesión
 ├── Services/               Reglas de negocio y datos iniciales

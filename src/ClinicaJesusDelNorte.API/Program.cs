@@ -164,10 +164,13 @@ builder.Services.AddScoped<ApiCliente>();
 
 var app = builder.Build();
 
-// Crea o actualiza la base con las migraciones y carga los datos de demostración si está vacía.
+// Si la base no existe la crea con docs/script-citasync.sql; si está vacía, carga los datos de demostración.
+InicializadorBaseDatos.CrearSiNoExiste(
+    builder.Configuration.GetConnectionString("Clinica")!,
+    Path.Combine(AppContext.BaseDirectory, "Data", "script-citasync.sql"),
+    app.Logger);
 using (var scope = app.Services.CreateScope())
 {
-    scope.ServiceProvider.GetRequiredService<ClinicaDbContext>().Database.Migrate();
     scope.ServiceProvider.GetRequiredService<DatosIniciales>().Cargar();
 }
 

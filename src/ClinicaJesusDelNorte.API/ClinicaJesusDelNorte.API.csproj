@@ -24,4 +24,9 @@
     <PackageReference Include="Swashbuckle.AspNetCore" Version="6.9.0" />
   </ItemGroup>
 
+  <ItemGroup>
+    <!-- Script de la base: lo ejecuta InicializadorBaseDatos si la base no existe. -->
+    <None Include="..\..\docs\script-citasync.sql" Link="Data\script-citasync.sql" CopyToOutputDirectory="PreserveNewest" />
+  </ItemGroup>
+
 </Project>

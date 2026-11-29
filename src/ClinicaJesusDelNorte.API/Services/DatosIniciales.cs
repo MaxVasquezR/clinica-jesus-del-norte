@@ -73,7 +73,7 @@ public class DatosIniciales
             (TipoRol.Cajero, "Registra y anula pagos")
         })
         {
-            _roles.Add(new Rol { Nombre = nombre, Descripcion = descripcion });
+            _roles.Add(new Rol { Nombre = nombre, Descripcion = descripcion, Activo = true });
         }
 
         foreach (var nombre in new[] { "Rímac Seguros", "Pacífico Seguros", "Sanitas Perú" })

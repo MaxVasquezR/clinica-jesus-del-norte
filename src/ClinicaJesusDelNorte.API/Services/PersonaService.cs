@@ -63,7 +63,7 @@ public class PersonaService : IPersonaService
             Nombres = p.Nombres,
             Apellidos = p.Apellidos,
             NombreCompleto = p.NombreCompleto,
-            FechaNacimiento = p.FechaNacimiento,
+            FechaNacimiento = p.FechaNacimiento?.ToDateTime(TimeOnly.MinValue),
             Sexo = p.Sexo,
             Telefono = p.Telefono,
             Email = p.Email,
@@ -75,7 +75,7 @@ public class PersonaService : IPersonaService
     {
         persona.Nombres = dto.Nombres.Trim();
         persona.Apellidos = dto.Apellidos.Trim();
-        persona.FechaNacimiento = dto.FechaNacimiento;
+        persona.FechaNacimiento = dto.FechaNacimiento is { } fecha ? DateOnly.FromDateTime(fecha) : null;
         persona.Sexo = dto.Sexo;
         persona.Telefono = Texto.Limpiar(dto.Telefono);
         persona.Email = Texto.Limpiar(dto.Email);

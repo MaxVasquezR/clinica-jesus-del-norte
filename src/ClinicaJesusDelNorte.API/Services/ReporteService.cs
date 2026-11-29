@@ -11,7 +11,7 @@ public interface IReporteService
 }
 
 /// <summary>
-/// Reportes que se resuelven en SQL Server con procedimientos almacenados (Data/Migrations).
+/// Reportes que se resuelven en SQL Server con procedimientos almacenados (docs/script-citasync.sql).
 /// </summary>
 public class ReporteService : IReporteService
 {

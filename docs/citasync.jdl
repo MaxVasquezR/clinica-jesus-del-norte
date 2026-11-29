@@ -4,11 +4,12 @@
  * Diagrama: pegar este archivo en https://start.jhipster.tech/jdl-studio/
  *
  * BASE DE DATOS
- * La API .NET crea este mismo modelo en SQL Server con Entity Framework Core
- * (Data/ClinicaDbContext.cs y Data/Migrations). Sigue las convenciones de
- * JHipster: tablas y columnas en snake_case (CitaMedica -> cita_medica,
- * codigoCita -> codigo_cita), FK <relacion>_id, enums guardados como texto en
- * MAYÚSCULAS y BigDecimal como decimal(21,2).
+ * Este modelo se crea en SQL Server con docs/script-citasync.sql, siguiendo las
+ * convenciones de JHipster: tablas y columnas en snake_case (CitaMedica ->
+ * cita_medica, codigoCita -> codigo_cita), FK <relacion>_id, enums guardados
+ * como texto en MAYÚSCULAS y BigDecimal como decimal(21,2). Luego
+ * Scaffold-DbContext genera desde la base las entidades de la API .NET
+ * (Models/Entities y Data/ClinicaDbContext.cs).
  *
  * QUIÉN USA EL SISTEMA
  * Toda persona que inicia sesión es un Usuario. Usuario.username y

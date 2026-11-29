@@ -1,310 +1,664 @@
-using System.Text.RegularExpressions;
+using System;
+using System.Collections.Generic;
 using ClinicaJesusDelNorte.API.Models.Entities;
-using ClinicaJesusDelNorte.API.Seguridad;
 using Microsoft.EntityFrameworkCore;
-using Microsoft.EntityFrameworkCore.Metadata.Builders;
-using Microsoft.EntityFrameworkCore.Storage.ValueConversion;
 
 namespace ClinicaJesusDelNorte.API.Data;
 
-/// <summary>
-/// Modelo de docs/citasync.jdl en SQL Server. Sigue las convenciones de JHipster:
-/// tablas y columnas en snake_case, enums como texto en MAYÚSCULAS y BigDecimal como decimal(21,2).
-/// Al guardar llena los cuatro campos de auditoría de toda entidad.
-/// </summary>
 public partial class ClinicaDbContext : DbContext
 {
-    private readonly IUsuarioActual _usuarioActual;
-
-    public ClinicaDbContext(DbContextOptions<ClinicaDbContext> options, IUsuarioActual usuarioActual) : base(options)
+    public ClinicaDbContext(DbContextOptions<ClinicaDbContext> options)
+        : base(options)
     {
-        _usuarioActual = usuarioActual;
     }
 
-    public DbSet<Rol> Roles => Set<Rol>();
-    public DbSet<Usuario> Usuarios => Set<Usuario>();
-    public DbSet<Persona> Personas => Set<Persona>();
-    public DbSet<Aseguradora> Aseguradoras => Set<Aseguradora>();
-    public DbSet<Paciente> Pacientes => Set<Paciente>();
-    public DbSet<Especialidad> Especialidades => Set<Especialidad>();
-    public DbSet<Medico> Medicos => Set<Medico>();
-    public DbSet<MedicoEspecialidad> MedicoEspecialidades => Set<MedicoEspecialidad>();
-    public DbSet<HorarioMedico> Horarios => Set<HorarioMedico>();
-    public DbSet<CitaMedica> Citas => Set<CitaMedica>();
-    public DbSet<HistorialCita> HistorialCitas => Set<HistorialCita>();
-    public DbSet<Triaje> Triajes => Set<Triaje>();
-    public DbSet<AtencionMedica> Atenciones => Set<AtencionMedica>();
-    public DbSet<Cie10> Cie10 => Set<Cie10>();
-    public DbSet<AtencionDiagnostico> AtencionDiagnosticos => Set<AtencionDiagnostico>();
-    public DbSet<RecetaDetalle> RecetaDetalles => Set<RecetaDetalle>();
-    public DbSet<PagoTransaccion> Pagos => Set<PagoTransaccion>();
+    public virtual DbSet<Aseguradora> Aseguradora { get; set; }
 
-    public override int SaveChanges(bool acceptAllChangesOnSuccess)
-    {
-        LlenarAuditoria();
-        return base.SaveChanges(acceptAllChangesOnSuccess);
-    }
+    public virtual DbSet<AtencionDiagnostico> AtencionDiagnostico { get; set; }
 
-    public override Task<int> SaveChangesAsync(bool acceptAllChangesOnSuccess, CancellationToken cancellationToken = default)
-    {
-        LlenarAuditoria();
-        return base.SaveChangesAsync(acceptAllChangesOnSuccess, cancellationToken);
-    }
+    public virtual DbSet<AtencionMedica> AtencionMedica { get; set; }
 
-    // Único lugar que asigna la auditoría: el usuario del token, o SISTEMA sin sesión.
-    private void LlenarAuditoria()
-    {
-        var ahora = DateTime.UtcNow;
-        var usuario = _usuarioActual.Username;
+    public virtual DbSet<Cie10> Cie10 { get; set; }
 
-        foreach (var entrada in ChangeTracker.Entries<EntidadAuditable>())
-        {
-            if (entrada.State == EntityState.Added)
-            {
-                entrada.Entity.FechaCreacion = ahora;
-                entrada.Entity.UsuarioCreacion = usuario;
-                entrada.Entity.FechaActualizacion = null;
-                entrada.Entity.UsuarioActualizacion = null;
-            }
-            else if (entrada.State == EntityState.Modified)
-            {
-                entrada.Property(e => e.FechaCreacion).IsModified = false;
-                entrada.Property(e => e.UsuarioCreacion).IsModified = false;
-                entrada.Entity.FechaActualizacion = ahora;
-                entrada.Entity.UsuarioActualizacion = usuario;
-            }
-        }
-    }
+    public virtual DbSet<CitaMedica> CitaMedica { get; set; }
+
+    public virtual DbSet<Especialidad> Especialidad { get; set; }
+
+    public virtual DbSet<HistorialCita> HistorialCita { get; set; }
+
+    public virtual DbSet<HorarioMedico> HorarioMedico { get; set; }
+
+    public virtual DbSet<Medico> Medico { get; set; }
+
+    public virtual DbSet<MedicoEspecialidad> MedicoEspecialidad { get; set; }
+
+    public virtual DbSet<Paciente> Paciente { get; set; }
+
+    public virtual DbSet<PagoTransaccion> PagoTransaccion { get; set; }
+
+    public virtual DbSet<Persona> Persona { get; set; }
+
+    public virtual DbSet<RecetaDetalle> RecetaDetalle { get; set; }
+
+    public virtual DbSet<Rol> Rol { get; set; }
+
+    public virtual DbSet<Triaje> Triaje { get; set; }
+
+    public virtual DbSet<Usuario> Usuario { get; set; }
 
     protected override void OnModelCreating(ModelBuilder modelBuilder)
     {
-        modelBuilder.Entity<Rol>(e =>
+        modelBuilder.Entity<Aseguradora>(entity =>
         {
-            e.Property(r => r.Descripcion).HasMaxLength(200);
-            e.HasIndex(r => r.Nombre).IsUnique();
+            entity.ToTable("aseguradora");
+
+            entity.HasIndex(e => e.Nombre, "IX_aseguradora_nombre").IsUnique();
+
+            entity.Property(e => e.Id).HasColumnName("id");
+            entity.Property(e => e.Activo).HasColumnName("activo");
+            entity.Property(e => e.FechaActualizacion).HasColumnName("fecha_actualizacion");
+            entity.Property(e => e.FechaCreacion).HasColumnName("fecha_creacion");
+            entity.Property(e => e.Nombre)
+                .HasMaxLength(100)
+                .HasColumnName("nombre");
+            entity.Property(e => e.UsuarioActualizacion)
+                .HasMaxLength(50)
+                .HasColumnName("usuario_actualizacion");
+            entity.Property(e => e.UsuarioCreacion)
+                .HasMaxLength(50)
+                .HasColumnName("usuario_creacion");
         });
 
-        modelBuilder.Entity<Usuario>(e =>
+        modelBuilder.Entity<AtencionDiagnostico>(entity =>
         {
-            e.Property(u => u.Username).HasMaxLength(50);
-            e.Property(u => u.ContrasenaHash).HasMaxLength(100);
-            e.Property(u => u.RefreshTokenHash).HasMaxLength(100);
-            e.HasIndex(u => u.Username).IsUnique();
-            e.HasIndex(u => u.PersonaId).IsUnique();
-            e.HasIndex(u => u.RefreshTokenHash);
-            e.HasOne<Persona>().WithOne().HasForeignKey<Usuario>(u => u.PersonaId);
-            e.HasOne<Rol>().WithMany().HasForeignKey(u => u.RolId);
-            e.ToTable(t => t.HasCheckConstraint("ck_usuario_intentos_fallidos", "intentos_fallidos >= 0"));
+            entity.ToTable("atencion_diagnostico");
+
+            entity.HasIndex(e => new { e.AtencionId, e.Cie10Id }, "IX_atencion_diagnostico_atencion_id_cie10_id").IsUnique();
+
+            entity.HasIndex(e => e.Cie10Id, "IX_atencion_diagnostico_cie10_id");
+
+            entity.Property(e => e.Id).HasColumnName("id");
+            entity.Property(e => e.AtencionId).HasColumnName("atencion_id");
+            entity.Property(e => e.Cie10Id).HasColumnName("cie10_id");
+            entity.Property(e => e.FechaActualizacion).HasColumnName("fecha_actualizacion");
+            entity.Property(e => e.FechaCreacion).HasColumnName("fecha_creacion");
+            entity.Property(e => e.Observacion)
+                .HasMaxLength(500)
+                .HasColumnName("observacion");
+            entity.Property(e => e.Principal).HasColumnName("principal");
+            entity.Property(e => e.UsuarioActualizacion)
+                .HasMaxLength(50)
+                .HasColumnName("usuario_actualizacion");
+            entity.Property(e => e.UsuarioCreacion)
+                .HasMaxLength(50)
+                .HasColumnName("usuario_creacion");
+
+            entity.HasOne(d => d.Atencion).WithMany(p => p.AtencionDiagnostico)
+                .HasForeignKey(d => d.AtencionId)
+                .OnDelete(DeleteBehavior.ClientSetNull);
+
+            entity.HasOne(d => d.Cie10).WithMany(p => p.AtencionDiagnostico)
+                .HasForeignKey(d => d.Cie10Id)
+                .OnDelete(DeleteBehavior.ClientSetNull);
         });
 
-        modelBuilder.Entity<Persona>(e =>
+        modelBuilder.Entity<AtencionMedica>(entity =>
         {
-            e.Ignore(p => p.NombreCompleto);
-            e.Property(p => p.NumeroDocumento).HasMaxLength(15);
-            e.Property(p => p.Nombres).HasMaxLength(100);
-            e.Property(p => p.Apellidos).HasMaxLength(100);
-            e.Property(p => p.FechaNacimiento).HasColumnType("date");
-            e.Property(p => p.Telefono).HasMaxLength(20);
-            e.Property(p => p.Email).HasMaxLength(120);
-            e.Property(p => p.Direccion).HasMaxLength(200);
-            e.HasIndex(p => new { p.TipoDocumento, p.NumeroDocumento }).IsUnique();
+            entity.ToTable("atencion_medica");
+
+            entity.HasIndex(e => e.CitaId, "IX_atencion_medica_cita_id").IsUnique();
+
+            entity.Property(e => e.Id).HasColumnName("id");
+            entity.Property(e => e.CitaId).HasColumnName("cita_id");
+            entity.Property(e => e.Estado)
+                .HasMaxLength(30)
+                .HasColumnName("estado");
+            entity.Property(e => e.Evolucion)
+                .HasMaxLength(1000)
+                .HasColumnName("evolucion");
+            entity.Property(e => e.FechaActualizacion).HasColumnName("fecha_actualizacion");
+            entity.Property(e => e.FechaCreacion).HasColumnName("fecha_creacion");
+            entity.Property(e => e.FechaHoraFin).HasColumnName("fecha_hora_fin");
+            entity.Property(e => e.FechaHoraInicio).HasColumnName("fecha_hora_inicio");
+            entity.Property(e => e.Tratamiento)
+                .HasMaxLength(1000)
+                .HasColumnName("tratamiento");
+            entity.Property(e => e.UsuarioActualizacion)
+                .HasMaxLength(50)
+                .HasColumnName("usuario_actualizacion");
+            entity.Property(e => e.UsuarioCreacion)
+                .HasMaxLength(50)
+                .HasColumnName("usuario_creacion");
+
+            entity.HasOne(d => d.Cita).WithOne(p => p.AtencionMedica)
+                .HasForeignKey<AtencionMedica>(d => d.CitaId)
+                .OnDelete(DeleteBehavior.ClientSetNull);
         });
 
-        modelBuilder.Entity<Aseguradora>(e =>
+        modelBuilder.Entity<Cie10>(entity =>
         {
-            e.Property(a => a.Nombre).HasMaxLength(100);
-            e.HasIndex(a => a.Nombre).IsUnique();
+            entity.ToTable("cie10");
+
+            entity.HasIndex(e => e.Codigo, "IX_cie10_codigo").IsUnique();
+
+            entity.Property(e => e.Id).HasColumnName("id");
+            entity.Property(e => e.Activo).HasColumnName("activo");
+            entity.Property(e => e.Codigo)
+                .HasMaxLength(8)
+                .HasColumnName("codigo");
+            entity.Property(e => e.Descripcion)
+                .HasMaxLength(300)
+                .HasColumnName("descripcion");
+            entity.Property(e => e.FechaActualizacion).HasColumnName("fecha_actualizacion");
+            entity.Property(e => e.FechaCreacion).HasColumnName("fecha_creacion");
+            entity.Property(e => e.UsuarioActualizacion)
+                .HasMaxLength(50)
+                .HasColumnName("usuario_actualizacion");
+            entity.Property(e => e.UsuarioCreacion)
+                .HasMaxLength(50)
+                .HasColumnName("usuario_creacion");
         });
 
-        modelBuilder.Entity<Paciente>(e =>
+        modelBuilder.Entity<CitaMedica>(entity =>
         {
-            e.Property(p => p.CodigoPaciente).HasMaxLength(13);
-            e.Property(p => p.NumeroPoliza).HasMaxLength(40);
-            e.Property(p => p.Alergias).HasMaxLength(500);
-            e.HasIndex(p => p.CodigoPaciente).IsUnique();
-            e.HasIndex(p => p.PersonaId).IsUnique();
-            e.HasOne<Persona>().WithOne().HasForeignKey<Paciente>(p => p.PersonaId);
-            e.HasOne<Aseguradora>().WithMany().HasForeignKey(p => p.AseguradoraId);
+            entity.ToTable("cita_medica");
+
+            entity.HasIndex(e => e.CodigoCita, "IX_cita_medica_codigo_cita").IsUnique();
+
+            entity.HasIndex(e => e.EspecialidadId, "IX_cita_medica_especialidad_id");
+
+            entity.HasIndex(e => new { e.MedicoId, e.FechaHoraCita }, "IX_cita_medica_medico_id_fecha_hora_cita");
+
+            entity.HasIndex(e => e.PacienteId, "IX_cita_medica_paciente_id");
+
+            entity.Property(e => e.Id).HasColumnName("id");
+            entity.Property(e => e.CodigoCita)
+                .HasMaxLength(13)
+                .HasColumnName("codigo_cita");
+            entity.Property(e => e.EspecialidadId).HasColumnName("especialidad_id");
+            entity.Property(e => e.Estado)
+                .HasMaxLength(30)
+                .HasColumnName("estado");
+            entity.Property(e => e.FechaActualizacion).HasColumnName("fecha_actualizacion");
+            entity.Property(e => e.FechaCreacion).HasColumnName("fecha_creacion");
+            entity.Property(e => e.FechaHoraCita).HasColumnName("fecha_hora_cita");
+            entity.Property(e => e.FechaHoraLlegada).HasColumnName("fecha_hora_llegada");
+            entity.Property(e => e.MedicoId).HasColumnName("medico_id");
+            entity.Property(e => e.MotivoConsulta)
+                .HasMaxLength(500)
+                .HasColumnName("motivo_consulta");
+            entity.Property(e => e.ObservacionCancelacion)
+                .HasMaxLength(500)
+                .HasColumnName("observacion_cancelacion");
+            entity.Property(e => e.PacienteId).HasColumnName("paciente_id");
+            entity.Property(e => e.PrecioConsulta)
+                .HasColumnType("decimal(21, 2)")
+                .HasColumnName("precio_consulta");
+            entity.Property(e => e.UsuarioActualizacion)
+                .HasMaxLength(50)
+                .HasColumnName("usuario_actualizacion");
+            entity.Property(e => e.UsuarioCreacion)
+                .HasMaxLength(50)
+                .HasColumnName("usuario_creacion");
+
+            entity.HasOne(d => d.Especialidad).WithMany(p => p.CitaMedica)
+                .HasForeignKey(d => d.EspecialidadId)
+                .OnDelete(DeleteBehavior.ClientSetNull);
+
+            entity.HasOne(d => d.Medico).WithMany(p => p.CitaMedica)
+                .HasForeignKey(d => d.MedicoId)
+                .OnDelete(DeleteBehavior.ClientSetNull);
+
+            entity.HasOne(d => d.Paciente).WithMany(p => p.CitaMedica)
+                .HasForeignKey(d => d.PacienteId)
+                .OnDelete(DeleteBehavior.ClientSetNull);
         });
 
-        modelBuilder.Entity<Especialidad>(e =>
+        modelBuilder.Entity<Especialidad>(entity =>
         {
-            e.Property(x => x.Nombre).HasMaxLength(100);
-            e.Property(x => x.Descripcion).HasMaxLength(300);
-            e.HasIndex(x => x.Nombre).IsUnique();
-            e.ToTable(t => t.HasCheckConstraint("ck_especialidad_precio_base", "precio_base >= 0"));
+            entity.ToTable("especialidad");
+
+            entity.HasIndex(e => e.Nombre, "IX_especialidad_nombre").IsUnique();
+
+            entity.Property(e => e.Id).HasColumnName("id");
+            entity.Property(e => e.Activo).HasColumnName("activo");
+            entity.Property(e => e.Descripcion)
+                .HasMaxLength(300)
+                .HasColumnName("descripcion");
+            entity.Property(e => e.FechaActualizacion).HasColumnName("fecha_actualizacion");
+            entity.Property(e => e.FechaCreacion).HasColumnName("fecha_creacion");
+            entity.Property(e => e.Nombre)
+                .HasMaxLength(100)
+                .HasColumnName("nombre");
+            entity.Property(e => e.PrecioBase)
+                .HasColumnType("decimal(21, 2)")
+                .HasColumnName("precio_base");
+            entity.Property(e => e.UsuarioActualizacion)
+                .HasMaxLength(50)
+                .HasColumnName("usuario_actualizacion");
+            entity.Property(e => e.UsuarioCreacion)
+                .HasMaxLength(50)
+                .HasColumnName("usuario_creacion");
         });
 
-        modelBuilder.Entity<Medico>(e =>
+        modelBuilder.Entity<HistorialCita>(entity =>
         {
-            e.Property(m => m.CodigoColegiatura).HasMaxLength(20);
-            e.Property(m => m.Rne).HasMaxLength(30);
-            e.HasIndex(m => m.CodigoColegiatura).IsUnique();
-            e.HasIndex(m => m.PersonaId).IsUnique();
-            e.HasOne<Persona>().WithOne().HasForeignKey<Medico>(m => m.PersonaId);
+            entity.ToTable("historial_cita");
+
+            entity.HasIndex(e => e.CitaId, "IX_historial_cita_cita_id");
+
+            entity.Property(e => e.Id).HasColumnName("id");
+            entity.Property(e => e.CitaId).HasColumnName("cita_id");
+            entity.Property(e => e.EstadoAnterior)
+                .HasMaxLength(30)
+                .HasColumnName("estado_anterior");
+            entity.Property(e => e.EstadoNuevo)
+                .HasMaxLength(30)
+                .HasColumnName("estado_nuevo");
+            entity.Property(e => e.FechaActualizacion).HasColumnName("fecha_actualizacion");
+            entity.Property(e => e.FechaCreacion).HasColumnName("fecha_creacion");
+            entity.Property(e => e.Observacion)
+                .HasMaxLength(500)
+                .HasColumnName("observacion");
+            entity.Property(e => e.UsuarioActualizacion)
+                .HasMaxLength(50)
+                .HasColumnName("usuario_actualizacion");
+            entity.Property(e => e.UsuarioCreacion)
+                .HasMaxLength(50)
+                .HasColumnName("usuario_creacion");
+
+            entity.HasOne(d => d.Cita).WithMany(p => p.HistorialCita)
+                .HasForeignKey(d => d.CitaId)
+                .OnDelete(DeleteBehavior.ClientSetNull);
         });
 
-        modelBuilder.Entity<MedicoEspecialidad>(e =>
+        modelBuilder.Entity<HorarioMedico>(entity =>
         {
-            e.HasIndex(me => new { me.MedicoId, me.EspecialidadId }).IsUnique();
-            e.HasOne<Medico>().WithMany().HasForeignKey(me => me.MedicoId);
-            e.HasOne<Especialidad>().WithMany().HasForeignKey(me => me.EspecialidadId);
+            entity.ToTable("horario_medico");
+
+            entity.HasIndex(e => new { e.MedicoId, e.DiaSemana }, "IX_horario_medico_medico_id_dia_semana");
+
+            entity.Property(e => e.Id).HasColumnName("id");
+            entity.Property(e => e.Activo).HasColumnName("activo");
+            entity.Property(e => e.Consultorio)
+                .HasMaxLength(20)
+                .HasColumnName("consultorio");
+            entity.Property(e => e.DiaSemana)
+                .HasMaxLength(30)
+                .HasColumnName("dia_semana");
+            entity.Property(e => e.DuracionCitaMinutos).HasColumnName("duracion_cita_minutos");
+            entity.Property(e => e.FechaActualizacion).HasColumnName("fecha_actualizacion");
+            entity.Property(e => e.FechaCreacion).HasColumnName("fecha_creacion");
+            entity.Property(e => e.HoraFin)
+                .HasMaxLength(5)
+                .HasColumnName("hora_fin");
+            entity.Property(e => e.HoraInicio)
+                .HasMaxLength(5)
+                .HasColumnName("hora_inicio");
+            entity.Property(e => e.MedicoId).HasColumnName("medico_id");
+            entity.Property(e => e.UsuarioActualizacion)
+                .HasMaxLength(50)
+                .HasColumnName("usuario_actualizacion");
+            entity.Property(e => e.UsuarioCreacion)
+                .HasMaxLength(50)
+                .HasColumnName("usuario_creacion");
+
+            entity.HasOne(d => d.Medico).WithMany(p => p.HorarioMedico)
+                .HasForeignKey(d => d.MedicoId)
+                .OnDelete(DeleteBehavior.ClientSetNull);
         });
 
-        modelBuilder.Entity<HorarioMedico>(e =>
+        modelBuilder.Entity<Medico>(entity =>
         {
-            e.Property(h => h.HoraInicio).HasMaxLength(5);
-            e.Property(h => h.HoraFin).HasMaxLength(5);
-            e.Property(h => h.Consultorio).HasMaxLength(20);
-            e.HasIndex(h => new { h.MedicoId, h.DiaSemana });
-            e.HasOne<Medico>().WithMany().HasForeignKey(h => h.MedicoId);
-            e.ToTable(t =>
-            {
-                t.HasCheckConstraint("ck_horario_medico_rango", "hora_inicio < hora_fin");
-                t.HasCheckConstraint("ck_horario_medico_duracion", "duracion_cita_minutos BETWEEN 5 AND 240");
-            });
+            entity.ToTable("medico");
+
+            entity.HasIndex(e => e.CodigoColegiatura, "IX_medico_codigo_colegiatura").IsUnique();
+
+            entity.HasIndex(e => e.PersonaId, "IX_medico_persona_id").IsUnique();
+
+            entity.Property(e => e.Id).HasColumnName("id");
+            entity.Property(e => e.Activo).HasColumnName("activo");
+            entity.Property(e => e.CodigoColegiatura)
+                .HasMaxLength(20)
+                .HasColumnName("codigo_colegiatura");
+            entity.Property(e => e.FechaActualizacion).HasColumnName("fecha_actualizacion");
+            entity.Property(e => e.FechaCreacion).HasColumnName("fecha_creacion");
+            entity.Property(e => e.PersonaId).HasColumnName("persona_id");
+            entity.Property(e => e.Rne)
+                .HasMaxLength(30)
+                .HasColumnName("rne");
+            entity.Property(e => e.UsuarioActualizacion)
+                .HasMaxLength(50)
+                .HasColumnName("usuario_actualizacion");
+            entity.Property(e => e.UsuarioCreacion)
+                .HasMaxLength(50)
+                .HasColumnName("usuario_creacion");
+
+            entity.HasOne(d => d.Persona).WithOne(p => p.Medico)
+                .HasForeignKey<Medico>(d => d.PersonaId)
+                .OnDelete(DeleteBehavior.ClientSetNull);
         });
 
-        modelBuilder.Entity<CitaMedica>(e =>
+        modelBuilder.Entity<MedicoEspecialidad>(entity =>
         {
-            e.Property(c => c.CodigoCita).HasMaxLength(13);
-            e.Property(c => c.MotivoConsulta).HasMaxLength(500);
-            e.Property(c => c.ObservacionCancelacion).HasMaxLength(500);
-            e.HasIndex(c => c.CodigoCita).IsUnique();
-            e.HasIndex(c => new { c.MedicoId, c.FechaHoraCita });
-            e.HasOne<Paciente>().WithMany().HasForeignKey(c => c.PacienteId);
-            e.HasOne<Medico>().WithMany().HasForeignKey(c => c.MedicoId);
-            e.HasOne<Especialidad>().WithMany().HasForeignKey(c => c.EspecialidadId);
-            e.ToTable(t => t.HasCheckConstraint("ck_cita_medica_precio", "precio_consulta >= 0"));
+            entity.ToTable("medico_especialidad");
+
+            entity.HasIndex(e => e.EspecialidadId, "IX_medico_especialidad_especialidad_id");
+
+            entity.HasIndex(e => new { e.MedicoId, e.EspecialidadId }, "IX_medico_especialidad_medico_id_especialidad_id").IsUnique();
+
+            entity.Property(e => e.Id).HasColumnName("id");
+            entity.Property(e => e.Activo).HasColumnName("activo");
+            entity.Property(e => e.EspecialidadId).HasColumnName("especialidad_id");
+            entity.Property(e => e.FechaActualizacion).HasColumnName("fecha_actualizacion");
+            entity.Property(e => e.FechaCreacion).HasColumnName("fecha_creacion");
+            entity.Property(e => e.MedicoId).HasColumnName("medico_id");
+            entity.Property(e => e.UsuarioActualizacion)
+                .HasMaxLength(50)
+                .HasColumnName("usuario_actualizacion");
+            entity.Property(e => e.UsuarioCreacion)
+                .HasMaxLength(50)
+                .HasColumnName("usuario_creacion");
+
+            entity.HasOne(d => d.Especialidad).WithMany(p => p.MedicoEspecialidad)
+                .HasForeignKey(d => d.EspecialidadId)
+                .OnDelete(DeleteBehavior.ClientSetNull);
+
+            entity.HasOne(d => d.Medico).WithMany(p => p.MedicoEspecialidad)
+                .HasForeignKey(d => d.MedicoId)
+                .OnDelete(DeleteBehavior.ClientSetNull);
         });
 
-        modelBuilder.Entity<HistorialCita>(e =>
+        modelBuilder.Entity<Paciente>(entity =>
         {
-            e.Property(h => h.Observacion).HasMaxLength(500);
-            e.HasOne<CitaMedica>().WithMany().HasForeignKey(h => h.CitaId);
+            entity.ToTable("paciente");
+
+            entity.HasIndex(e => e.AseguradoraId, "IX_paciente_aseguradora_id");
+
+            entity.HasIndex(e => e.CodigoPaciente, "IX_paciente_codigo_paciente").IsUnique();
+
+            entity.HasIndex(e => e.PersonaId, "IX_paciente_persona_id").IsUnique();
+
+            entity.Property(e => e.Id).HasColumnName("id");
+            entity.Property(e => e.Activo).HasColumnName("activo");
+            entity.Property(e => e.Alergias)
+                .HasMaxLength(500)
+                .HasColumnName("alergias");
+            entity.Property(e => e.AseguradoraId).HasColumnName("aseguradora_id");
+            entity.Property(e => e.CodigoPaciente)
+                .HasMaxLength(13)
+                .HasColumnName("codigo_paciente");
+            entity.Property(e => e.FechaActualizacion).HasColumnName("fecha_actualizacion");
+            entity.Property(e => e.FechaCreacion).HasColumnName("fecha_creacion");
+            entity.Property(e => e.NumeroPoliza)
+                .HasMaxLength(40)
+                .HasColumnName("numero_poliza");
+            entity.Property(e => e.PersonaId).HasColumnName("persona_id");
+            entity.Property(e => e.UsuarioActualizacion)
+                .HasMaxLength(50)
+                .HasColumnName("usuario_actualizacion");
+            entity.Property(e => e.UsuarioCreacion)
+                .HasMaxLength(50)
+                .HasColumnName("usuario_creacion");
+
+            entity.HasOne(d => d.Aseguradora).WithMany(p => p.Paciente).HasForeignKey(d => d.AseguradoraId);
+
+            entity.HasOne(d => d.Persona).WithOne(p => p.Paciente)
+                .HasForeignKey<Paciente>(d => d.PersonaId)
+                .OnDelete(DeleteBehavior.ClientSetNull);
         });
 
-        modelBuilder.Entity<Triaje>(e =>
+        modelBuilder.Entity<PagoTransaccion>(entity =>
         {
-            e.Property(t => t.Sintomas).HasMaxLength(500);
-            e.Property(t => t.PresionArterial).HasMaxLength(20);
-            e.HasIndex(t => t.CitaId).IsUnique();
-            e.HasOne<CitaMedica>().WithOne().HasForeignKey<Triaje>(t => t.CitaId);
+            entity.ToTable("pago_transaccion");
+
+            entity.HasIndex(e => e.CitaId, "IX_pago_transaccion_cita_id");
+
+            entity.HasIndex(e => e.CodigoTransaccion, "IX_pago_transaccion_codigo_transaccion").IsUnique();
+
+            entity.HasIndex(e => e.NumeroComprobante, "IX_pago_transaccion_numero_comprobante").IsUnique();
+
+            entity.Property(e => e.Id).HasColumnName("id");
+            entity.Property(e => e.CitaId).HasColumnName("cita_id");
+            entity.Property(e => e.CodigoTransaccion)
+                .HasMaxLength(19)
+                .HasColumnName("codigo_transaccion");
+            entity.Property(e => e.EstadoPago)
+                .HasMaxLength(30)
+                .HasColumnName("estado_pago");
+            entity.Property(e => e.FechaActualizacion).HasColumnName("fecha_actualizacion");
+            entity.Property(e => e.FechaCreacion).HasColumnName("fecha_creacion");
+            entity.Property(e => e.FechaHoraPago).HasColumnName("fecha_hora_pago");
+            entity.Property(e => e.MetodoPago)
+                .HasMaxLength(30)
+                .HasColumnName("metodo_pago");
+            entity.Property(e => e.MontoTotal)
+                .HasColumnType("decimal(21, 2)")
+                .HasColumnName("monto_total");
+            entity.Property(e => e.MotivoAnulacion)
+                .HasMaxLength(300)
+                .HasColumnName("motivo_anulacion");
+            entity.Property(e => e.NumeroComprobante)
+                .HasMaxLength(13)
+                .HasColumnName("numero_comprobante");
+            entity.Property(e => e.NumeroOperacion)
+                .HasMaxLength(40)
+                .HasColumnName("numero_operacion");
+            entity.Property(e => e.RazonSocialCliente)
+                .HasMaxLength(150)
+                .HasColumnName("razon_social_cliente");
+            entity.Property(e => e.RucCliente)
+                .HasMaxLength(11)
+                .HasColumnName("ruc_cliente");
+            entity.Property(e => e.TipoComprobante)
+                .HasMaxLength(30)
+                .HasColumnName("tipo_comprobante");
+            entity.Property(e => e.UsuarioActualizacion)
+                .HasMaxLength(50)
+                .HasColumnName("usuario_actualizacion");
+            entity.Property(e => e.UsuarioCreacion)
+                .HasMaxLength(50)
+                .HasColumnName("usuario_creacion");
+
+            entity.HasOne(d => d.Cita).WithMany(p => p.PagoTransaccion)
+                .HasForeignKey(d => d.CitaId)
+                .OnDelete(DeleteBehavior.ClientSetNull);
         });
 
-        modelBuilder.Entity<AtencionMedica>(e =>
+        modelBuilder.Entity<Persona>(entity =>
         {
-            e.Property(a => a.Evolucion).HasMaxLength(1000);
-            e.Property(a => a.Tratamiento).HasMaxLength(1000);
-            e.HasIndex(a => a.CitaId).IsUnique();
-            e.HasOne<CitaMedica>().WithOne().HasForeignKey<AtencionMedica>(a => a.CitaId);
+            entity.ToTable("persona");
+
+            entity.HasIndex(e => new { e.TipoDocumento, e.NumeroDocumento }, "IX_persona_tipo_documento_numero_documento").IsUnique();
+
+            entity.Property(e => e.Id).HasColumnName("id");
+            entity.Property(e => e.Apellidos)
+                .HasMaxLength(100)
+                .HasColumnName("apellidos");
+            entity.Property(e => e.Direccion)
+                .HasMaxLength(200)
+                .HasColumnName("direccion");
+            entity.Property(e => e.Email)
+                .HasMaxLength(120)
+                .HasColumnName("email");
+            entity.Property(e => e.FechaActualizacion).HasColumnName("fecha_actualizacion");
+            entity.Property(e => e.FechaCreacion).HasColumnName("fecha_creacion");
+            entity.Property(e => e.FechaNacimiento).HasColumnName("fecha_nacimiento");
+            entity.Property(e => e.Nombres)
+                .HasMaxLength(100)
+                .HasColumnName("nombres");
+            entity.Property(e => e.NumeroDocumento)
+                .HasMaxLength(15)
+                .HasColumnName("numero_documento");
+            entity.Property(e => e.Sexo)
+                .HasMaxLength(30)
+                .HasColumnName("sexo");
+            entity.Property(e => e.Telefono)
+                .HasMaxLength(20)
+                .HasColumnName("telefono");
+            entity.Property(e => e.TipoDocumento)
+                .HasMaxLength(30)
+                .HasColumnName("tipo_documento");
+            entity.Property(e => e.UsuarioActualizacion)
+                .HasMaxLength(50)
+                .HasColumnName("usuario_actualizacion");
+            entity.Property(e => e.UsuarioCreacion)
+                .HasMaxLength(50)
+                .HasColumnName("usuario_creacion");
         });
 
-        modelBuilder.Entity<Cie10>(e =>
+        modelBuilder.Entity<RecetaDetalle>(entity =>
         {
-            e.Property(c => c.Codigo).HasMaxLength(8);
-            e.Property(c => c.Descripcion).HasMaxLength(300);
-            e.HasIndex(c => c.Codigo).IsUnique();
+            entity.ToTable("receta_detalle");
+
+            entity.HasIndex(e => e.AtencionId, "IX_receta_detalle_atencion_id");
+
+            entity.Property(e => e.Id).HasColumnName("id");
+            entity.Property(e => e.AtencionId).HasColumnName("atencion_id");
+            entity.Property(e => e.Dosis)
+                .HasMaxLength(50)
+                .HasColumnName("dosis");
+            entity.Property(e => e.DuracionDias).HasColumnName("duracion_dias");
+            entity.Property(e => e.FechaActualizacion).HasColumnName("fecha_actualizacion");
+            entity.Property(e => e.FechaCreacion).HasColumnName("fecha_creacion");
+            entity.Property(e => e.Frecuencia)
+                .HasMaxLength(50)
+                .HasColumnName("frecuencia");
+            entity.Property(e => e.Indicaciones)
+                .HasMaxLength(500)
+                .HasColumnName("indicaciones");
+            entity.Property(e => e.Medicamento)
+                .HasMaxLength(150)
+                .HasColumnName("medicamento");
+            entity.Property(e => e.UsuarioActualizacion)
+                .HasMaxLength(50)
+                .HasColumnName("usuario_actualizacion");
+            entity.Property(e => e.UsuarioCreacion)
+                .HasMaxLength(50)
+                .HasColumnName("usuario_creacion");
+
+            entity.HasOne(d => d.Atencion).WithMany(p => p.RecetaDetalle)
+                .HasForeignKey(d => d.AtencionId)
+                .OnDelete(DeleteBehavior.ClientSetNull);
         });
 
-        modelBuilder.Entity<AtencionDiagnostico>(e =>
+        modelBuilder.Entity<Rol>(entity =>
         {
-            e.Property(d => d.Observacion).HasMaxLength(500);
-            e.HasIndex(d => new { d.AtencionId, d.Cie10Id }).IsUnique();
-            e.HasOne<AtencionMedica>().WithMany().HasForeignKey(d => d.AtencionId);
-            e.HasOne<Cie10>().WithMany().HasForeignKey(d => d.Cie10Id);
+            entity.ToTable("rol");
+
+            entity.HasIndex(e => e.Nombre, "IX_rol_nombre").IsUnique();
+
+            entity.Property(e => e.Id).HasColumnName("id");
+            entity.Property(e => e.Activo).HasColumnName("activo");
+            entity.Property(e => e.Descripcion)
+                .HasMaxLength(200)
+                .HasColumnName("descripcion");
+            entity.Property(e => e.FechaActualizacion).HasColumnName("fecha_actualizacion");
+            entity.Property(e => e.FechaCreacion).HasColumnName("fecha_creacion");
+            entity.Property(e => e.Nombre)
+                .HasMaxLength(30)
+                .HasColumnName("nombre");
+            entity.Property(e => e.UsuarioActualizacion)
+                .HasMaxLength(50)
+                .HasColumnName("usuario_actualizacion");
+            entity.Property(e => e.UsuarioCreacion)
+                .HasMaxLength(50)
+                .HasColumnName("usuario_creacion");
         });
 
-        modelBuilder.Entity<RecetaDetalle>(e =>
+        modelBuilder.Entity<Triaje>(entity =>
         {
-            e.Property(r => r.Medicamento).HasMaxLength(150);
-            e.Property(r => r.Dosis).HasMaxLength(50);
-            e.Property(r => r.Frecuencia).HasMaxLength(50);
-            e.Property(r => r.Indicaciones).HasMaxLength(500);
-            e.HasOne<AtencionMedica>().WithMany().HasForeignKey(r => r.AtencionId);
-            e.ToTable(t => t.HasCheckConstraint("ck_receta_detalle_duracion", "duracion_dias BETWEEN 1 AND 365"));
+            entity.ToTable("triaje");
+
+            entity.HasIndex(e => e.CitaId, "IX_triaje_cita_id").IsUnique();
+
+            entity.Property(e => e.Id).HasColumnName("id");
+            entity.Property(e => e.CitaId).HasColumnName("cita_id");
+            entity.Property(e => e.FechaActualizacion).HasColumnName("fecha_actualizacion");
+            entity.Property(e => e.FechaCreacion).HasColumnName("fecha_creacion");
+            entity.Property(e => e.FechaHoraTriaje).HasColumnName("fecha_hora_triaje");
+            entity.Property(e => e.FrecuenciaCardiaca).HasColumnName("frecuencia_cardiaca");
+            entity.Property(e => e.FrecuenciaRespiratoria).HasColumnName("frecuencia_respiratoria");
+            entity.Property(e => e.PesoKg)
+                .HasColumnType("decimal(21, 2)")
+                .HasColumnName("peso_kg");
+            entity.Property(e => e.PresionArterial)
+                .HasMaxLength(20)
+                .HasColumnName("presion_arterial");
+            entity.Property(e => e.Prioridad)
+                .HasMaxLength(30)
+                .HasColumnName("prioridad");
+            entity.Property(e => e.SaturacionOxigeno).HasColumnName("saturacion_oxigeno");
+            entity.Property(e => e.Sintomas)
+                .HasMaxLength(500)
+                .HasColumnName("sintomas");
+            entity.Property(e => e.TallaCm)
+                .HasColumnType("decimal(21, 2)")
+                .HasColumnName("talla_cm");
+            entity.Property(e => e.Temperatura)
+                .HasColumnType("decimal(21, 2)")
+                .HasColumnName("temperatura");
+            entity.Property(e => e.UsuarioActualizacion)
+                .HasMaxLength(50)
+                .HasColumnName("usuario_actualizacion");
+            entity.Property(e => e.UsuarioCreacion)
+                .HasMaxLength(50)
+                .HasColumnName("usuario_creacion");
+
+            entity.HasOne(d => d.Cita).WithOne(p => p.Triaje)
+                .HasForeignKey<Triaje>(d => d.CitaId)
+                .OnDelete(DeleteBehavior.ClientSetNull);
         });
 
-        modelBuilder.Entity<PagoTransaccion>(e =>
+        modelBuilder.Entity<Usuario>(entity =>
         {
-            e.Property(p => p.CodigoTransaccion).HasMaxLength(19);
-            e.Property(p => p.NumeroOperacion).HasMaxLength(40);
-            e.Property(p => p.NumeroComprobante).HasMaxLength(13);
-            e.Property(p => p.RucCliente).HasMaxLength(11);
-            e.Property(p => p.RazonSocialCliente).HasMaxLength(150);
-            e.Property(p => p.MotivoAnulacion).HasMaxLength(300);
-            e.HasIndex(p => p.CodigoTransaccion).IsUnique();
-            e.HasIndex(p => p.NumeroComprobante).IsUnique();
-            e.HasOne<CitaMedica>().WithMany().HasForeignKey(p => p.CitaId);
-            e.ToTable(t => t.HasCheckConstraint("ck_pago_transaccion_monto", "monto_total > 0"));
+            entity.ToTable("usuario");
+
+            entity.HasIndex(e => e.PersonaId, "IX_usuario_persona_id").IsUnique();
+
+            entity.HasIndex(e => e.RefreshTokenHash, "IX_usuario_refresh_token_hash");
+
+            entity.HasIndex(e => e.RolId, "IX_usuario_rol_id");
+
+            entity.HasIndex(e => e.Username, "IX_usuario_username").IsUnique();
+
+            entity.Property(e => e.Id).HasColumnName("id");
+            entity.Property(e => e.Activo).HasColumnName("activo");
+            entity.Property(e => e.BloqueadoHasta).HasColumnName("bloqueado_hasta");
+            entity.Property(e => e.ContrasenaHash)
+                .HasMaxLength(100)
+                .HasColumnName("contrasena_hash");
+            entity.Property(e => e.FechaActualizacion).HasColumnName("fecha_actualizacion");
+            entity.Property(e => e.FechaCreacion).HasColumnName("fecha_creacion");
+            entity.Property(e => e.IntentosFallidos).HasColumnName("intentos_fallidos");
+            entity.Property(e => e.PersonaId).HasColumnName("persona_id");
+            entity.Property(e => e.RefreshTokenExpira).HasColumnName("refresh_token_expira");
+            entity.Property(e => e.RefreshTokenHash)
+                .HasMaxLength(100)
+                .HasColumnName("refresh_token_hash");
+            entity.Property(e => e.RolId).HasColumnName("rol_id");
+            entity.Property(e => e.UltimoAcceso).HasColumnName("ultimo_acceso");
+            entity.Property(e => e.Username)
+                .HasMaxLength(50)
+                .HasColumnName("username");
+            entity.Property(e => e.UsuarioActualizacion)
+                .HasMaxLength(50)
+                .HasColumnName("usuario_actualizacion");
+            entity.Property(e => e.UsuarioCreacion)
+                .HasMaxLength(50)
+                .HasColumnName("usuario_creacion");
+
+            entity.HasOne(d => d.Persona).WithOne(p => p.Usuario)
+                .HasForeignKey<Usuario>(d => d.PersonaId)
+                .OnDelete(DeleteBehavior.ClientSetNull);
+
+            entity.HasOne(d => d.Rol).WithMany(p => p.Usuario)
+                .HasForeignKey(d => d.RolId)
+                .OnDelete(DeleteBehavior.ClientSetNull);
         });
 
-        AplicarConvencionesJhipster(modelBuilder);
+        OnModelCreatingPartial(modelBuilder);
     }
 
-    // Tablas y columnas en snake_case, auditoría obligatoria, enums en texto y sin borrado en cascada.
-    private static void AplicarConvencionesJhipster(ModelBuilder modelBuilder)
-    {
-        foreach (var entidad in modelBuilder.Model.GetEntityTypes())
-        {
-            var builder = modelBuilder.Entity(entidad.ClrType);
-            entidad.SetTableName(SnakeCase(entidad.ClrType.Name));
-
-            foreach (var propiedad in entidad.GetProperties())
-            {
-                propiedad.SetColumnName(SnakeCase(propiedad.Name));
-
-                var tipo = Nullable.GetUnderlyingType(propiedad.ClrType) ?? propiedad.ClrType;
-                if (tipo.IsEnum)
-                {
-                    propiedad.SetValueConverter((ValueConverter)Activator.CreateInstance(
-                        typeof(EnumMayusculasConverter<>).MakeGenericType(tipo))!);
-                    propiedad.SetMaxLength(30);
-                }
-                else if (tipo == typeof(decimal))
-                {
-                    propiedad.SetPrecision(21);
-                    propiedad.SetScale(2);
-                }
-                else if (tipo == typeof(string) && propiedad.GetMaxLength() is null)
-                {
-                    propiedad.SetMaxLength(50);
-                }
-            }
-
-            if (typeof(EntidadAuditable).IsAssignableFrom(entidad.ClrType))
-            {
-                builder.Property(nameof(EntidadAuditable.UsuarioCreacion)).IsRequired().HasMaxLength(50);
-                builder.Property(nameof(EntidadAuditable.UsuarioActualizacion)).HasMaxLength(50);
-            }
-
-            foreach (var fk in entidad.GetForeignKeys())
-            {
-                fk.DeleteBehavior = DeleteBehavior.Restrict;
-            }
-        }
-    }
-
-    private static string SnakeCase(string nombre) =>
-        RegexSnake().Replace(nombre, "$1_$2").ToLowerInvariant();
-
-    [GeneratedRegex("([a-z0-9])([A-Z])")]
-    private static partial Regex RegexSnake();
-}
-
-/// <summary>
-/// Guarda el enum como JHipster: EnTriaje se escribe EN_TRIAJE y se lee de vuelta.
-/// </summary>
-public class EnumMayusculasConverter<TEnum> : ValueConverter<TEnum, string> where TEnum : struct, Enum
-{
-    public EnumMayusculasConverter()
-        : base(v => AMayusculas(v), v => DesdeMayusculas(v))
-    {
-    }
-
-    private static string AMayusculas(TEnum valor) =>
-        Regex.Replace(valor.ToString(), "([a-z0-9])([A-Z])", "$1_$2").ToUpperInvariant();
-
-    private static TEnum DesdeMayusculas(string valor) =>
-        Enum.Parse<TEnum>(valor.Replace("_", string.Empty), ignoreCase: true);
+    partial void OnModelCreatingPartial(ModelBuilder modelBuilder);
 }
