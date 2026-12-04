@@ -1,0 +1,76 @@
+{
+  "annotations": {
+    "changelogDate": "20231206215013"
+  },
+  "name": "Paciente",
+  "fields": [
+    {
+      "fieldName": "codigoPaciente",
+      "fieldType": "String",
+      "fieldValidateRulesPattern": "^PAC-[0-9]{4}-[0-9]{4}$",
+      "fieldValidateRules": ["required", "unique", "pattern"]
+    },
+    {
+      "fieldName": "numeroPoliza",
+      "fieldType": "String",
+      "fieldValidateRulesMaxlength": "40",
+      "fieldValidateRules": ["maxlength"]
+    },
+    {
+      "fieldName": "alergias",
+      "fieldType": "String",
+      "fieldValidateRulesMaxlength": "500",
+      "fieldValidateRules": ["maxlength"]
+    },
+    {
+      "fieldName": "activo",
+      "fieldType": "Boolean",
+      "fieldValidateRules": ["required"]
+    },
+    {
+      "fieldName": "fechaCreacion",
+      "fieldType": "Instant",
+      "fieldValidateRules": ["required"]
+    },
+    {
+      "fieldName": "usuarioCreacion",
+      "fieldType": "String",
+      "fieldValidateRulesMaxlength": "50",
+      "fieldValidateRules": ["required", "maxlength"]
+    },
+    {
+      "fieldName": "fechaActualizacion",
+      "fieldType": "Instant"
+    },
+    {
+      "fieldName": "usuarioActualizacion",
+      "fieldType": "String",
+      "fieldValidateRulesMaxlength": "50",
+      "fieldValidateRules": ["maxlength"]
+    }
+  ],
+  "relationships": [
+    {
+      "relationshipSide": "left",
+      "relationshipType": "one-to-one",
+      "otherEntityName": "persona",
+      "otherEntityRelationshipName": "paciente",
+      "relationshipValidateRules": "required",
+      "relationshipName": "persona",
+      "otherEntityField": "numeroDocumento"
+    },
+    {
+      "relationshipSide": "left",
+      "relationshipType": "many-to-one",
+      "otherEntityName": "aseguradora",
+      "relationshipName": "aseguradora",
+      "otherEntityField": "nombre"
+    }
+  ],
+  "documentation": "Paciente de la clínica. codigoPaciente es su número de historia clínica.",
+  "dto": "mapstruct",
+  "pagination": "pagination",
+  "service": "serviceImpl",
+  "applications": ["citasync"],
+  "searchEngine": "no"
+}

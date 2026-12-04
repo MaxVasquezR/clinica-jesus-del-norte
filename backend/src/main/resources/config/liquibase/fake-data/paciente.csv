@@ -1,0 +1,13 @@
+id;codigo_paciente;numero_poliza;alergias;activo;fecha_creacion;usuario_creacion;fecha_actualizacion;usuario_actualizacion;persona_id;aseguradora_id
+1;PAC-2026-0001;null;null;true;2026-11-02T13:00:00;SISTEMA;null;null;4;null
+2;PAC-2026-0002;POL-7788;Penicilina;true;2026-11-02T13:00:00;SISTEMA;null;null;5;2
+3;PAC-2026-0003;RIM-55120;null;true;2026-11-02T13:00:00;SISTEMA;null;null;13;1
+4;PAC-2026-0004;SAN-2201;Ibuprofeno;true;2026-11-02T13:00:00;SISTEMA;null;null;14;3
+5;PAC-2026-0005;POS-88021;null;true;2026-11-02T13:00:00;SISTEMA;null;null;15;4
+6;PAC-2026-0006;null;Mariscos;true;2026-11-02T13:00:00;SISTEMA;null;null;16;null
+7;PAC-2026-0007;null;null;true;2026-11-02T13:00:00;SISTEMA;null;null;17;null
+8;PAC-2026-0008;POL-9910;null;true;2026-11-02T13:00:00;SISTEMA;null;null;18;2
+9;PAC-2026-0009;null;Látex;true;2026-11-02T13:00:00;SISTEMA;null;null;19;null
+10;PAC-2026-0010;null;null;false;2026-11-02T13:00:00;SISTEMA;2026-11-25T16:00:00;recepcion;20;null
+11;PAC-2026-0011;RIM-60233;null;true;2026-11-02T13:00:00;SISTEMA;null;null;25;1
+12;PAC-2026-0012;null;null;true;2026-11-02T13:00:00;SISTEMA;null;null;9;null

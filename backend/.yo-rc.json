@@ -1,0 +1,42 @@
+{
+  "generator-jhipster": {
+    "baseName": "citasync",
+    "applicationType": "monolith",
+    "packageName": "pe.jesusdelnorte.citasync",
+    "authenticationType": "jwt",
+    "buildTool": "maven",
+    "databaseType": "sql",
+    "devDatabaseType": "h2Disk",
+    "prodDatabaseType": "mysql",
+    "cacheProvider": "no",
+    "enableHibernateCache": false,
+    "skipClient": true,
+    "skipUserManagement": true,
+    "serverPort": "9999",
+    "nativeLanguage": "es",
+    "languages": ["es"],
+    "entities": [
+      "Rol",
+      "Usuario",
+      "Persona",
+      "Aseguradora",
+      "Paciente",
+      "Especialidad",
+      "Medico",
+      "MedicoEspecialidad",
+      "HorarioMedico",
+      "CitaMedica",
+      "HistorialCita",
+      "Triaje",
+      "AtencionMedica",
+      "Cie10",
+      "AtencionDiagnostico",
+      "RecetaDetalle",
+      "PagoTransaccion"
+    ],
+    "jhipsterVersion": "9.4.0",
+    "creationTimestamp": 1701899113661,
+    "jwtSecretKey": "M2Y2MDY0ZTFmMTkyM2M4OTdiYmYwZGZmZDQxNTFlYjI4NTRhMTBhOTIwN2Y5NjNkMzNkY2E0YzNkMGRmZmQxYmIyYWZmNzQ5MTJjODk0ZjQxNjc3MTM2NGE3NWYwNDljYWZlOGYyY2NjM2Q3YjI1MzI1NWRkMGZkZWIxMTA1NWM=",
+    "lastLiquibaseTimestamp": 1701900133000
+  }
+}

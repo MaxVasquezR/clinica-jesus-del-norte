@@ -1,0 +1,54 @@
+{
+  "annotations": {
+    "changelogDate": "20231206215913"
+  },
+  "name": "Cie10",
+  "fields": [
+    {
+      "fieldName": "codigo",
+      "fieldType": "String",
+      "fieldValidateRulesPattern": "^[A-Z][0-9]{2}([.][0-9A-Z]{1,4})?$",
+      "fieldValidateRules": ["required", "unique", "pattern"]
+    },
+    {
+      "fieldName": "descripcion",
+      "fieldType": "String",
+      "fieldValidateRulesMaxlength": "300",
+      "fieldValidateRules": ["required", "maxlength"]
+    },
+    {
+      "fieldName": "activo",
+      "fieldType": "Boolean",
+      "fieldValidateRules": ["required"]
+    },
+    {
+      "fieldName": "fechaCreacion",
+      "fieldType": "Instant",
+      "fieldValidateRules": ["required"]
+    },
+    {
+      "fieldName": "usuarioCreacion",
+      "fieldType": "String",
+      "fieldValidateRulesMaxlength": "50",
+      "fieldValidateRules": ["required", "maxlength"]
+    },
+    {
+      "fieldName": "fechaActualizacion",
+      "fieldType": "Instant"
+    },
+    {
+      "fieldName": "usuarioActualizacion",
+      "fieldType": "String",
+      "fieldValidateRulesMaxlength": "50",
+      "fieldValidateRules": ["maxlength"]
+    }
+  ],
+  "relationships": [],
+  "documentation": "Catálogo de diagnósticos de la clasificación CIE-10.",
+  "dto": "mapstruct",
+  "pagination": "pagination",
+  "service": "serviceImpl",
+  "jpaMetamodelFiltering": true,
+  "applications": ["citasync"],
+  "searchEngine": "no"
+}

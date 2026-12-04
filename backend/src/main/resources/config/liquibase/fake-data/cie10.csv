@@ -1,0 +1,19 @@
+id;codigo;descripcion;activo;fecha_creacion;usuario_creacion;fecha_actualizacion;usuario_actualizacion
+1;I10;Hipertensión esencial (primaria);true;2026-11-02T13:00:00;SISTEMA;null;null
+2;R07.4;Dolor en el pecho, no especificado;true;2026-11-02T13:00:00;SISTEMA;null;null
+3;I20.9;Angina de pecho, no especificada;true;2026-11-02T13:00:00;SISTEMA;null;null
+4;J06.9;Infección aguda de las vías respiratorias superiores, no especificada;true;2026-11-02T13:00:00;SISTEMA;null;null
+5;E11.9;Diabetes mellitus tipo 2 sin complicaciones;true;2026-11-02T13:00:00;SISTEMA;null;null
+6;K29.7;Gastritis, no especificada;true;2026-11-02T13:00:00;SISTEMA;null;null
+7;M54.5;Lumbago no especificado;true;2026-11-02T13:00:00;SISTEMA;null;null
+8;R51;Cefalea;true;2026-11-02T13:00:00;SISTEMA;null;null
+9;J18.9;Neumonía, no especificada;true;2026-11-02T13:00:00;SISTEMA;null;null
+10;N39.0;Infección de vías urinarias, sitio no especificado;true;2026-11-02T13:00:00;SISTEMA;null;null
+11;A09;Diarrea y gastroenteritis de presunto origen infeccioso;true;2026-11-02T13:00:00;SISTEMA;null;null
+12;S93.4;Esguince y torcedura del tobillo;true;2026-11-02T13:00:00;SISTEMA;null;null
+13;M17.9;Gonartrosis, no especificada;true;2026-11-02T13:00:00;SISTEMA;null;null
+14;Z00.0;Examen médico general;true;2026-11-02T13:00:00;SISTEMA;null;null
+15;J45.9;Asma, no especificada;true;2026-11-02T13:00:00;SISTEMA;null;null
+16;H10.9;Conjuntivitis, no especificada;true;2026-11-02T13:00:00;SISTEMA;null;null
+17;N94.6;Dismenorrea, no especificada;true;2026-11-02T13:00:00;SISTEMA;null;null
+18;B34.9;Infección viral, no especificada;false;2026-11-02T13:00:00;SISTEMA;2026-11-20T15:00:00;admin

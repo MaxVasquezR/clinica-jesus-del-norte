@@ -1,0 +1,7 @@
+id;nombre;descripcion;precio_base;activo;fecha_creacion;usuario_creacion;fecha_actualizacion;usuario_actualizacion
+1;Cardiología;Atención del sistema cardiovascular;120.00;true;2026-11-02T13:00:00;SISTEMA;null;null
+2;Pediatría;Atención médica infantil;90.00;true;2026-11-02T13:00:00;SISTEMA;null;null
+3;Traumatología;Lesiones óseas y articulares;110.00;true;2026-11-02T13:00:00;SISTEMA;null;null
+4;Medicina General;Consulta general y derivaciones;60.00;true;2026-11-02T13:00:00;SISTEMA;null;null
+5;Ginecología;Salud de la mujer y control prenatal;100.00;true;2026-11-02T13:00:00;SISTEMA;null;null
+6;Oftalmología;Salud visual (servicio suspendido);95.00;false;2026-11-02T13:00:00;SISTEMA;2026-11-20T15:00:00;admin

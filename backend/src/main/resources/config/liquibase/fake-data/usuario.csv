@@ -1,0 +1,14 @@
+id;username;contrasena_hash;activo;intentos_fallidos;bloqueado_hasta;ultimo_acceso;refresh_token_hash;refresh_token_expira;fecha_creacion;usuario_creacion;fecha_actualizacion;usuario_actualizacion;persona_id;rol_id
+1;admin;$2a$10$PqyXxVCDBXxpL6PZAdWfX.aCeBhyF8WpzCnwj7h9FvhYEk5HDi8Um;true;0;null;null;null;null;2026-11-02T13:00:00;SISTEMA;null;null;6;1
+2;recepcion;$2a$10$PqyXxVCDBXxpL6PZAdWfX.aCeBhyF8WpzCnwj7h9FvhYEk5HDi8Um;true;0;null;null;null;null;2026-11-02T13:00:00;SISTEMA;null;null;7;2
+3;enfermeria;$2a$10$PqyXxVCDBXxpL6PZAdWfX.aCeBhyF8WpzCnwj7h9FvhYEk5HDi8Um;true;0;null;null;null;null;2026-11-02T13:00:00;SISTEMA;null;null;8;3
+4;cmendoza;$2a$10$PqyXxVCDBXxpL6PZAdWfX.aCeBhyF8WpzCnwj7h9FvhYEk5HDi8Um;true;0;null;null;null;null;2026-11-02T13:00:00;SISTEMA;null;null;1;4
+5;jsalazar;$2a$10$PqyXxVCDBXxpL6PZAdWfX.aCeBhyF8WpzCnwj7h9FvhYEk5HDi8Um;true;0;null;null;null;null;2026-11-02T13:00:00;SISTEMA;null;null;2;4
+6;caja;$2a$10$PqyXxVCDBXxpL6PZAdWfX.aCeBhyF8WpzCnwj7h9FvhYEk5HDi8Um;true;0;null;null;null;null;2026-11-02T13:00:00;SISTEMA;null;null;9;5
+7;atorres;$2a$10$PqyXxVCDBXxpL6PZAdWfX.aCeBhyF8WpzCnwj7h9FvhYEk5HDi8Um;true;0;null;null;null;null;2026-11-02T13:00:00;SISTEMA;null;null;3;4
+8;pgomez;$2a$10$PqyXxVCDBXxpL6PZAdWfX.aCeBhyF8WpzCnwj7h9FvhYEk5HDi8Um;true;0;null;null;null;null;2026-11-02T13:00:00;SISTEMA;null;null;10;4
+9;mcastillo;$2a$10$PqyXxVCDBXxpL6PZAdWfX.aCeBhyF8WpzCnwj7h9FvhYEk5HDi8Um;true;0;null;null;null;null;2026-11-02T13:00:00;SISTEMA;null;null;11;4
+10;lvargas;$2a$10$PqyXxVCDBXxpL6PZAdWfX.aCeBhyF8WpzCnwj7h9FvhYEk5HDi8Um;true;0;null;null;null;null;2026-11-02T13:00:00;SISTEMA;null;null;21;2
+11;rhuanca;$2a$10$PqyXxVCDBXxpL6PZAdWfX.aCeBhyF8WpzCnwj7h9FvhYEk5HDi8Um;true;0;null;null;null;null;2026-11-02T13:00:00;SISTEMA;null;null;22;3
+12;mrojas;$2a$10$PqyXxVCDBXxpL6PZAdWfX.aCeBhyF8WpzCnwj7h9FvhYEk5HDi8Um;false;0;null;null;null;null;2026-11-02T13:00:00;SISTEMA;2026-11-25T16:00:00;admin;23;5
+13;kleon;$2a$10$PqyXxVCDBXxpL6PZAdWfX.aCeBhyF8WpzCnwj7h9FvhYEk5HDi8Um;true;0;null;null;null;null;2026-11-02T13:00:00;SISTEMA;null;null;24;2

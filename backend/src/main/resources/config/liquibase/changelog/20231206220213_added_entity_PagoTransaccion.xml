@@ -1,0 +1,106 @@
+<?xml version="1.0" encoding="utf-8"?>
+<databaseChangeLog
+    xmlns="http://www.liquibase.org/xml/ns/dbchangelog"
+    xmlns:ext="http://www.liquibase.org/xml/ns/dbchangelog-ext"
+    xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+    xsi:schemaLocation="http://www.liquibase.org/xml/ns/dbchangelog http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-latest.xsd
+                        http://www.liquibase.org/xml/ns/dbchangelog-ext http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-ext.xsd">
+
+    <!--
+        Added the entity PagoTransaccion.
+    -->
+    <changeSet id="20231206220213-1" author="jhipster">
+        <createTable tableName="pago_transaccion" remarks="Transacción de pago. Una cita acepta varias: un pago anulado se reemplaza por otro.">
+            <column name="id" type="bigint" autoIncrement="true" startWith="1050">
+                <constraints primaryKey="true" nullable="false"/>
+            </column>
+            <column name="codigo_transaccion" type="varchar(255)">
+                <constraints nullable="false" unique="true" uniqueConstraintName="ux_pago_transaccion__codigo_transaccion" />
+            </column>
+            <column name="monto_total" type="decimal(21,2)">
+                <constraints nullable="false" />
+            </column>
+            <column name="metodo_pago" type="varchar(255)">
+                <constraints nullable="false" />
+            </column>
+            <column name="estado_pago" type="varchar(255)">
+                <constraints nullable="false" />
+            </column>
+            <column name="numero_operacion" type="varchar(40)">
+                <constraints nullable="true" />
+            </column>
+            <column name="tipo_comprobante" type="varchar(255)">
+                <constraints nullable="false" />
+            </column>
+            <column name="numero_comprobante" type="varchar(255)">
+                <constraints nullable="false" unique="true" uniqueConstraintName="ux_pago_transaccion__numero_comprobante" />
+            </column>
+            <column name="ruc_cliente" type="varchar(255)">
+                <constraints nullable="true" />
+            </column>
+            <column name="razon_social_cliente" type="varchar(150)">
+                <constraints nullable="true" />
+            </column>
+            <column name="motivo_anulacion" type="varchar(300)">
+                <constraints nullable="true" />
+            </column>
+            <column name="fecha_hora_pago" type="${datetimeType}">
+                <constraints nullable="false" />
+            </column>
+            <column name="fecha_creacion" type="${datetimeType}">
+                <constraints nullable="false" />
+            </column>
+            <column name="usuario_creacion" type="varchar(50)">
+                <constraints nullable="false" />
+            </column>
+            <column name="fecha_actualizacion" type="${datetimeType}">
+                <constraints nullable="true" />
+            </column>
+            <column name="usuario_actualizacion" type="varchar(50)">
+                <constraints nullable="true" />
+            </column>
+            <column name="cita_id" type="bigint">
+                <constraints nullable="false" />
+            </column>
+            <!-- jhipster-needle-liquibase-add-column - JHipster will add columns here -->
+        </createTable>
+        <dropDefaultValue tableName="pago_transaccion" columnName="fecha_hora_pago" columnDataType="${datetimeType}"/>
+        <dropDefaultValue tableName="pago_transaccion" columnName="fecha_creacion" columnDataType="${datetimeType}"/>
+        <dropDefaultValue tableName="pago_transaccion" columnName="fecha_actualizacion" columnDataType="${datetimeType}"/>
+    </changeSet>
+
+    <!-- jhipster-needle-liquibase-add-changeset - JHipster will add changesets here -->
+
+    <!--
+        Datos iniciales de la clínica (roles, catálogos, médicos, horarios, pacientes, usuarios y la cita demo).
+        - Están en src/main/resources/config/liquibase/fake-data y se pueden editar como CSV.
+        - Se cargan con el perfil 'dev' de JHipster, que incluye el contexto 'faker' en spring.liquibase.contexts.
+    -->
+    <changeSet id="20231206220213-1-data" author="jhipster" context="faker">
+        <loadData
+                  file="../fake-data/pago_transaccion.csv"
+                  relativeToChangelogFile="true"
+                  separator=";"
+                  tableName="pago_transaccion"
+                  usePreparedStatements="true">
+            <column name="id" type="numeric"/>
+            <column name="codigo_transaccion" type="string"/>
+            <column name="monto_total" type="numeric"/>
+            <column name="metodo_pago" type="string"/>
+            <column name="estado_pago" type="string"/>
+            <column name="numero_operacion" type="string"/>
+            <column name="tipo_comprobante" type="string"/>
+            <column name="numero_comprobante" type="string"/>
+            <column name="ruc_cliente" type="string"/>
+            <column name="razon_social_cliente" type="string"/>
+            <column name="motivo_anulacion" type="string"/>
+            <column name="fecha_hora_pago" type="date"/>
+            <column name="fecha_creacion" type="date"/>
+            <column name="usuario_creacion" type="string"/>
+            <column name="fecha_actualizacion" type="date"/>
+            <column name="usuario_actualizacion" type="string"/>
+            <column name="cita_id" type="numeric"/>
+            <!-- jhipster-needle-liquibase-add-loadcolumn - JHipster (and/or extensions) can add load columns here -->
+        </loadData>
+    </changeSet>
+</databaseChangeLog>

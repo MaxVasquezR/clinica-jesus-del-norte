@@ -1,0 +1,9 @@
+id;activo;fecha_creacion;usuario_creacion;fecha_actualizacion;usuario_actualizacion;medico_id;especialidad_id
+1;true;2026-11-02T13:00:00;SISTEMA;null;null;1;1
+2;true;2026-11-02T13:00:00;SISTEMA;null;null;2;2
+3;true;2026-11-02T13:00:00;SISTEMA;null;null;3;3
+4;true;2026-11-02T13:00:00;SISTEMA;null;null;3;4
+5;true;2026-11-02T13:00:00;SISTEMA;null;null;4;5
+6;true;2026-11-02T13:00:00;SISTEMA;null;null;5;4
+7;false;2026-11-02T13:00:00;SISTEMA;2026-11-20T15:00:00;admin;6;6
+8;false;2026-11-02T13:00:00;SISTEMA;2026-11-10T15:00:00;admin;5;2

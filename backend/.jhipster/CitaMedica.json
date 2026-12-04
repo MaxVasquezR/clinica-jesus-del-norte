@@ -1,0 +1,130 @@
+{
+  "annotations": {
+    "changelogDate": "20231206215513"
+  },
+  "name": "CitaMedica",
+  "fields": [
+    {
+      "fieldName": "codigoCita",
+      "fieldType": "String",
+      "fieldValidateRulesPattern": "^CJN-[0-9]{4}-[0-9]{4}$",
+      "fieldValidateRules": ["required", "unique", "pattern"]
+    },
+    {
+      "fieldName": "fechaHoraCita",
+      "fieldType": "Instant",
+      "fieldValidateRules": ["required"]
+    },
+    {
+      "fieldName": "motivoConsulta",
+      "fieldType": "String",
+      "fieldValidateRulesMaxlength": "500",
+      "fieldValidateRules": ["maxlength"]
+    },
+    {
+      "fieldName": "precioConsulta",
+      "fieldType": "BigDecimal",
+      "fieldValidateRulesMin": "0",
+      "fieldValidateRulesMax": "99999.99",
+      "fieldValidateRules": ["required", "min", "max"]
+    },
+    {
+      "fieldName": "estado",
+      "fieldType": "EstadoCita",
+      "fieldValues": "SOLICITADA,CONFIRMADA,EN_TRIAJE,EN_ATENCION,FINALIZADA,CANCELADA,NO_ASISTIO",
+      "fieldValidateRules": ["required"]
+    },
+    {
+      "fieldName": "fechaHoraLlegada",
+      "fieldType": "Instant"
+    },
+    {
+      "fieldName": "observacionCancelacion",
+      "fieldType": "String",
+      "fieldValidateRulesMaxlength": "500",
+      "fieldValidateRules": ["maxlength"]
+    },
+    {
+      "fieldName": "fechaCreacion",
+      "fieldType": "Instant",
+      "fieldValidateRules": ["required"]
+    },
+    {
+      "fieldName": "usuarioCreacion",
+      "fieldType": "String",
+      "fieldValidateRulesMaxlength": "50",
+      "fieldValidateRules": ["required", "maxlength"]
+    },
+    {
+      "fieldName": "fechaActualizacion",
+      "fieldType": "Instant"
+    },
+    {
+      "fieldName": "usuarioActualizacion",
+      "fieldType": "String",
+      "fieldValidateRulesMaxlength": "50",
+      "fieldValidateRules": ["maxlength"]
+    }
+  ],
+  "relationships": [
+    {
+      "relationshipSide": "left",
+      "relationshipType": "one-to-many",
+      "otherEntityName": "historialCita",
+      "otherEntityRelationshipName": "cita",
+      "relationshipName": "historialCita"
+    },
+    {
+      "relationshipSide": "left",
+      "relationshipType": "one-to-many",
+      "otherEntityName": "pagoTransaccion",
+      "otherEntityRelationshipName": "cita",
+      "relationshipName": "pago"
+    },
+    {
+      "relationshipSide": "left",
+      "relationshipType": "many-to-one",
+      "otherEntityName": "paciente",
+      "relationshipValidateRules": "required",
+      "relationshipName": "paciente",
+      "otherEntityField": "codigoPaciente"
+    },
+    {
+      "relationshipSide": "left",
+      "relationshipType": "many-to-one",
+      "otherEntityName": "medico",
+      "relationshipValidateRules": "required",
+      "relationshipName": "medico",
+      "otherEntityField": "codigoColegiatura"
+    },
+    {
+      "relationshipSide": "left",
+      "relationshipType": "many-to-one",
+      "otherEntityName": "especialidad",
+      "relationshipValidateRules": "required",
+      "relationshipName": "especialidad",
+      "otherEntityField": "nombre"
+    },
+    {
+      "relationshipSide": "right",
+      "relationshipType": "one-to-one",
+      "otherEntityName": "triaje",
+      "otherEntityRelationshipName": "cita",
+      "relationshipName": "triaje"
+    },
+    {
+      "relationshipSide": "right",
+      "relationshipType": "one-to-one",
+      "otherEntityName": "atencionMedica",
+      "otherEntityRelationshipName": "cita",
+      "relationshipName": "atencion"
+    }
+  ],
+  "documentation": "Cita médica. precioConsulta congela la tarifa vigente al reservar.",
+  "dto": "mapstruct",
+  "pagination": "pagination",
+  "service": "serviceImpl",
+  "jpaMetamodelFiltering": true,
+  "applications": ["citasync"],
+  "searchEngine": "no"
+}

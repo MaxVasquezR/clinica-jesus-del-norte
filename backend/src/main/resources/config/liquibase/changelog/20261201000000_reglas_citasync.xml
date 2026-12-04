@@ -1,0 +1,128 @@
+<?xml version="1.0" encoding="utf-8"?>
+<databaseChangeLog
+    xmlns="http://www.liquibase.org/xml/ns/dbchangelog"
+    xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+    xsi:schemaLocation="http://www.liquibase.org/xml/ns/dbchangelog http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-latest.xsd">
+
+    <!--
+        Reglas de backend/citasync.jdl que JDL no puede expresar. Los servicios también las validan;
+        la base es la última barrera si dos solicitudes llegan a la vez.
+    -->
+    <changeSet id="20261201000000-1" author="citasync">
+        <comment>Unicidad compuesta e índices de búsqueda</comment>
+        <addUniqueConstraint tableName="persona" columnNames="tipo_documento, numero_documento"
+                             constraintName="ux_persona__documento"/>
+        <addUniqueConstraint tableName="medico_especialidad" columnNames="medico_id, especialidad_id"
+                             constraintName="ux_medico_especialidad__medico_especialidad"/>
+        <addUniqueConstraint tableName="atencion_diagnostico" columnNames="atencion_id, cie10_id"
+                             constraintName="ux_atencion_diagnostico__atencion_cie10"/>
+        <createIndex tableName="cita_medica" indexName="ix_cita_medica__medico_fecha">
+            <column name="medico_id"/>
+            <column name="fecha_hora_cita"/>
+        </createIndex>
+        <createIndex tableName="horario_medico" indexName="ix_horario_medico__medico_dia">
+            <column name="medico_id"/>
+            <column name="dia_semana"/>
+        </createIndex>
+        <createIndex tableName="usuario" indexName="ix_usuario__refresh_token_hash">
+            <column name="refresh_token_hash"/>
+        </createIndex>
+    </changeSet>
+
+    <changeSet id="20261201000000-2" author="citasync">
+        <comment>Restricciones CHECK de montos, duraciones y horas</comment>
+        <sql>ALTER TABLE especialidad ADD CONSTRAINT ck_especialidad__precio_base CHECK (precio_base &gt;= 0)</sql>
+        <sql>ALTER TABLE usuario ADD CONSTRAINT ck_usuario__intentos_fallidos CHECK (intentos_fallidos &gt;= 0)</sql>
+        <sql>ALTER TABLE horario_medico ADD CONSTRAINT ck_horario_medico__duracion CHECK (duracion_cita_minutos BETWEEN 5 AND 240)</sql>
+        <sql>ALTER TABLE horario_medico ADD CONSTRAINT ck_horario_medico__rango CHECK (hora_inicio &lt; hora_fin)</sql>
+        <sql>ALTER TABLE cita_medica ADD CONSTRAINT ck_cita_medica__precio CHECK (precio_consulta &gt;= 0)</sql>
+        <sql>ALTER TABLE pago_transaccion ADD CONSTRAINT ck_pago_transaccion__monto CHECK (monto_total &gt; 0)</sql>
+        <sql>ALTER TABLE receta_detalle ADD CONSTRAINT ck_receta_detalle__duracion CHECK (duracion_dias BETWEEN 1 AND 365)</sql>
+    </changeSet>
+
+    <!--
+        La cita demo queda para el próximo día con atención (lunes a sábado) a las 10:30 de Lima,
+        que en la base (UTC) son las 15:30. Se calcula al crear la base, no en el CSV.
+    -->
+    <changeSet id="20261201000000-3" author="citasync" context="faker" dbms="h2">
+        <comment>Fecha de la cita demo</comment>
+        <sql>
+            UPDATE cita_medica
+            SET fecha_hora_cita = DATEADD(MINUTE, 15 * 60 + 30, CAST(DATEADD(DAY,
+                CASE WHEN ISO_DAY_OF_WEEK(CAST(CURRENT_TIMESTAMP AT TIME ZONE 'America/Lima' AS DATE)) = 6 THEN 2 ELSE 1 END,
+                CAST(CURRENT_TIMESTAMP AT TIME ZONE 'America/Lima' AS DATE)) AS TIMESTAMP))
+            WHERE codigo_cita = 'CJN-2026-0001'
+        </sql>
+    </changeSet>
+
+    <!--
+        Las demás citas de los CSV están escritas alrededor del lunes 2026-11-30: la semana anterior (atendidas,
+        canceladas, no asistió), ese lunes (las de hoy: en triaje, en atención y esperando triaje) y la semana
+        siguiente (por confirmar y confirmadas). Al crear la base se mueven para que "hoy" sea el día actual:
+        las de la semana anterior y siguiente se corren semanas completas, así conservan el día de la semana
+        y caen dentro del horario de cada médico.
+    -->
+    <changeSet id="20261201000000-4" author="citasync" context="faker" dbms="h2">
+        <comment>Fechas de las citas de demostración relativas al día de creación de la base</comment>
+        <sql>
+            SET @hoy = CAST(CURRENT_TIMESTAMP AT TIME ZONE 'America/Lima' AS DATE);
+            SET @dias_hoy = DATEDIFF(DAY, DATE '2026-11-30', @hoy);
+            SET @dias_semana = DATEDIFF(DAY, DATE '2026-11-30', DATEADD(DAY, 1 - ISO_DAY_OF_WEEK(@hoy), @hoy));
+
+            UPDATE cita_medica SET
+                fecha_hora_cita = DATEADD(DAY, CASE WHEN id IN (10, 11, 12) THEN @dias_hoy ELSE @dias_semana END, fecha_hora_cita),
+                fecha_hora_llegada = DATEADD(DAY, CASE WHEN id IN (10, 11, 12) THEN @dias_hoy ELSE @dias_semana END, fecha_hora_llegada),
+                fecha_creacion = DATEADD(DAY, CASE WHEN id IN (10, 11, 12) THEN @dias_hoy ELSE @dias_semana END, fecha_creacion),
+                fecha_actualizacion = DATEADD(DAY, CASE WHEN id IN (10, 11, 12) THEN @dias_hoy ELSE @dias_semana END, fecha_actualizacion)
+            WHERE id &lt;&gt; 1;
+
+            UPDATE historial_cita SET
+                fecha_creacion = DATEADD(DAY, CASE WHEN cita_id IN (10, 11, 12) THEN @dias_hoy ELSE @dias_semana END, fecha_creacion)
+            WHERE cita_id &lt;&gt; 1;
+
+            UPDATE triaje SET
+                fecha_hora_triaje = DATEADD(DAY, CASE WHEN cita_id IN (10, 11, 12) THEN @dias_hoy ELSE @dias_semana END, fecha_hora_triaje),
+                fecha_creacion = DATEADD(DAY, CASE WHEN cita_id IN (10, 11, 12) THEN @dias_hoy ELSE @dias_semana END, fecha_creacion);
+
+            UPDATE atencion_medica SET
+                fecha_hora_inicio = DATEADD(DAY, CASE WHEN cita_id IN (10, 11, 12) THEN @dias_hoy ELSE @dias_semana END, fecha_hora_inicio),
+                fecha_hora_fin = DATEADD(DAY, CASE WHEN cita_id IN (10, 11, 12) THEN @dias_hoy ELSE @dias_semana END, fecha_hora_fin),
+                fecha_creacion = DATEADD(DAY, CASE WHEN cita_id IN (10, 11, 12) THEN @dias_hoy ELSE @dias_semana END, fecha_creacion),
+                fecha_actualizacion = DATEADD(DAY, CASE WHEN cita_id IN (10, 11, 12) THEN @dias_hoy ELSE @dias_semana END, fecha_actualizacion);
+
+            UPDATE atencion_diagnostico d SET
+                fecha_creacion = DATEADD(DAY,
+                    CASE WHEN (SELECT a.cita_id FROM atencion_medica a WHERE a.id = d.atencion_id) IN (10, 11, 12) THEN @dias_hoy ELSE @dias_semana END,
+                    fecha_creacion);
+
+            UPDATE receta_detalle r SET
+                fecha_creacion = DATEADD(DAY,
+                    CASE WHEN (SELECT a.cita_id FROM atencion_medica a WHERE a.id = r.atencion_id) IN (10, 11, 12) THEN @dias_hoy ELSE @dias_semana END,
+                    fecha_creacion);
+
+            UPDATE pago_transaccion SET
+                fecha_hora_pago = DATEADD(DAY, @dias_semana, fecha_hora_pago),
+                fecha_creacion = DATEADD(DAY, @dias_semana, fecha_creacion),
+                fecha_actualizacion = DATEADD(DAY, @dias_semana, fecha_actualizacion);
+
+            -- El código de transacción lleva la fecha del pago: TXN-yyyyMMdd-NNNNN.
+            UPDATE pago_transaccion SET
+                codigo_transaccion = CONCAT('TXN-', FORMATDATETIME(fecha_hora_pago, 'yyyyMMdd'), '-', RIGHT(codigo_transaccion, 5));
+        </sql>
+    </changeSet>
+
+    <!--
+        kleon queda bloqueada (tres intentos fallidos) hasta mañana a las 23:59 de Lima, que en la base (UTC)
+        son las 04:59 del día siguiente. Sirve para probar el desbloqueo desde Administración.
+    -->
+    <changeSet id="20261201000000-5" author="citasync" context="faker" dbms="h2">
+        <comment>Usuario bloqueado de demostración</comment>
+        <sql>
+            UPDATE usuario
+            SET intentos_fallidos = 3,
+                bloqueado_hasta = DATEADD(MINUTE, 4 * 60 + 59,
+                    CAST(DATEADD(DAY, 2, CAST(CURRENT_TIMESTAMP AT TIME ZONE 'America/Lima' AS DATE)) AS TIMESTAMP))
+            WHERE username = 'kleon'
+        </sql>
+    </changeSet>
+</databaseChangeLog>

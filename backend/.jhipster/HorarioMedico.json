@@ -1,0 +1,81 @@
+{
+  "annotations": {
+    "changelogDate": "20231206215413"
+  },
+  "name": "HorarioMedico",
+  "fields": [
+    {
+      "fieldName": "diaSemana",
+      "fieldType": "DiaSemana",
+      "fieldValues": "LUNES,MARTES,MIERCOLES,JUEVES,VIERNES,SABADO,DOMINGO",
+      "fieldValidateRules": ["required"]
+    },
+    {
+      "fieldName": "horaInicio",
+      "fieldType": "String",
+      "fieldValidateRulesPattern": "^([01][0-9]|2[0-3]):[0-5][0-9]$",
+      "fieldValidateRules": ["required", "pattern"]
+    },
+    {
+      "fieldName": "horaFin",
+      "fieldType": "String",
+      "fieldValidateRulesPattern": "^([01][0-9]|2[0-3]):[0-5][0-9]$",
+      "fieldValidateRules": ["required", "pattern"]
+    },
+    {
+      "fieldName": "duracionCitaMinutos",
+      "fieldType": "Integer",
+      "fieldValidateRulesMin": "5",
+      "fieldValidateRulesMax": "240",
+      "fieldValidateRules": ["required", "min", "max"]
+    },
+    {
+      "fieldName": "consultorio",
+      "fieldType": "String",
+      "fieldValidateRulesMaxlength": "20",
+      "fieldValidateRules": ["maxlength"]
+    },
+    {
+      "fieldName": "activo",
+      "fieldType": "Boolean",
+      "fieldValidateRules": ["required"]
+    },
+    {
+      "fieldName": "fechaCreacion",
+      "fieldType": "Instant",
+      "fieldValidateRules": ["required"]
+    },
+    {
+      "fieldName": "usuarioCreacion",
+      "fieldType": "String",
+      "fieldValidateRulesMaxlength": "50",
+      "fieldValidateRules": ["required", "maxlength"]
+    },
+    {
+      "fieldName": "fechaActualizacion",
+      "fieldType": "Instant"
+    },
+    {
+      "fieldName": "usuarioActualizacion",
+      "fieldType": "String",
+      "fieldValidateRulesMaxlength": "50",
+      "fieldValidateRules": ["maxlength"]
+    }
+  ],
+  "relationships": [
+    {
+      "relationshipSide": "right",
+      "relationshipType": "many-to-one",
+      "otherEntityName": "medico",
+      "otherEntityRelationshipName": "horario",
+      "relationshipValidateRules": "required",
+      "relationshipName": "medico",
+      "otherEntityField": "codigoColegiatura"
+    }
+  ],
+  "documentation": "Bloque semanal de atención de un médico, en HH:mm.",
+  "dto": "mapstruct",
+  "service": "serviceImpl",
+  "applications": ["citasync"],
+  "searchEngine": "no"
+}

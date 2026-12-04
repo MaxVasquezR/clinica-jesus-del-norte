@@ -1,0 +1,63 @@
+{
+  "annotations": {
+    "changelogDate": "20231206220013"
+  },
+  "name": "AtencionDiagnostico",
+  "fields": [
+    {
+      "fieldName": "principal",
+      "fieldType": "Boolean",
+      "fieldValidateRules": ["required"]
+    },
+    {
+      "fieldName": "observacion",
+      "fieldType": "String",
+      "fieldValidateRulesMaxlength": "500",
+      "fieldValidateRules": ["maxlength"]
+    },
+    {
+      "fieldName": "fechaCreacion",
+      "fieldType": "Instant",
+      "fieldValidateRules": ["required"]
+    },
+    {
+      "fieldName": "usuarioCreacion",
+      "fieldType": "String",
+      "fieldValidateRulesMaxlength": "50",
+      "fieldValidateRules": ["required", "maxlength"]
+    },
+    {
+      "fieldName": "fechaActualizacion",
+      "fieldType": "Instant"
+    },
+    {
+      "fieldName": "usuarioActualizacion",
+      "fieldType": "String",
+      "fieldValidateRulesMaxlength": "50",
+      "fieldValidateRules": ["maxlength"]
+    }
+  ],
+  "relationships": [
+    {
+      "relationshipSide": "left",
+      "relationshipType": "many-to-one",
+      "otherEntityName": "cie10",
+      "relationshipValidateRules": "required",
+      "relationshipName": "cie10",
+      "otherEntityField": "codigo"
+    },
+    {
+      "relationshipSide": "right",
+      "relationshipType": "many-to-one",
+      "otherEntityName": "atencionMedica",
+      "otherEntityRelationshipName": "diagnostico",
+      "relationshipValidateRules": "required",
+      "relationshipName": "atencion"
+    }
+  ],
+  "documentation": "Diagnóstico CIE-10 registrado en una atención.",
+  "dto": "mapstruct",
+  "service": "serviceImpl",
+  "applications": ["citasync"],
+  "searchEngine": "no"
+}

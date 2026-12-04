@@ -1,0 +1,59 @@
+{
+  "annotations": {
+    "changelogDate": "20231206215313"
+  },
+  "name": "MedicoEspecialidad",
+  "fields": [
+    {
+      "fieldName": "activo",
+      "fieldType": "Boolean",
+      "fieldValidateRules": ["required"]
+    },
+    {
+      "fieldName": "fechaCreacion",
+      "fieldType": "Instant",
+      "fieldValidateRules": ["required"]
+    },
+    {
+      "fieldName": "usuarioCreacion",
+      "fieldType": "String",
+      "fieldValidateRulesMaxlength": "50",
+      "fieldValidateRules": ["required", "maxlength"]
+    },
+    {
+      "fieldName": "fechaActualizacion",
+      "fieldType": "Instant"
+    },
+    {
+      "fieldName": "usuarioActualizacion",
+      "fieldType": "String",
+      "fieldValidateRulesMaxlength": "50",
+      "fieldValidateRules": ["maxlength"]
+    }
+  ],
+  "relationships": [
+    {
+      "relationshipSide": "right",
+      "relationshipType": "many-to-one",
+      "otherEntityName": "medico",
+      "otherEntityRelationshipName": "especialidadAsignada",
+      "relationshipValidateRules": "required",
+      "relationshipName": "medico",
+      "otherEntityField": "codigoColegiatura"
+    },
+    {
+      "relationshipSide": "right",
+      "relationshipType": "many-to-one",
+      "otherEntityName": "especialidad",
+      "otherEntityRelationshipName": "medicoAsignado",
+      "relationshipValidateRules": "required",
+      "relationshipName": "especialidad",
+      "otherEntityField": "nombre"
+    }
+  ],
+  "documentation": "Especialidad que atiende un médico.",
+  "dto": "mapstruct",
+  "service": "serviceImpl",
+  "applications": ["citasync"],
+  "searchEngine": "no"
+}

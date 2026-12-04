@@ -1,0 +1,75 @@
+{
+  "annotations": {
+    "changelogDate": "20231206220113"
+  },
+  "name": "RecetaDetalle",
+  "fields": [
+    {
+      "fieldName": "medicamento",
+      "fieldType": "String",
+      "fieldValidateRulesMaxlength": "150",
+      "fieldValidateRules": ["required", "maxlength"]
+    },
+    {
+      "fieldName": "dosis",
+      "fieldType": "String",
+      "fieldValidateRulesMaxlength": "50",
+      "fieldValidateRules": ["required", "maxlength"]
+    },
+    {
+      "fieldName": "frecuencia",
+      "fieldType": "String",
+      "fieldValidateRulesMaxlength": "50",
+      "fieldValidateRules": ["required", "maxlength"]
+    },
+    {
+      "fieldName": "duracionDias",
+      "fieldType": "Integer",
+      "fieldValidateRulesMin": "1",
+      "fieldValidateRulesMax": "365",
+      "fieldValidateRules": ["required", "min", "max"]
+    },
+    {
+      "fieldName": "indicaciones",
+      "fieldType": "String",
+      "fieldValidateRulesMaxlength": "500",
+      "fieldValidateRules": ["maxlength"]
+    },
+    {
+      "fieldName": "fechaCreacion",
+      "fieldType": "Instant",
+      "fieldValidateRules": ["required"]
+    },
+    {
+      "fieldName": "usuarioCreacion",
+      "fieldType": "String",
+      "fieldValidateRulesMaxlength": "50",
+      "fieldValidateRules": ["required", "maxlength"]
+    },
+    {
+      "fieldName": "fechaActualizacion",
+      "fieldType": "Instant"
+    },
+    {
+      "fieldName": "usuarioActualizacion",
+      "fieldType": "String",
+      "fieldValidateRulesMaxlength": "50",
+      "fieldValidateRules": ["maxlength"]
+    }
+  ],
+  "relationships": [
+    {
+      "relationshipSide": "right",
+      "relationshipType": "many-to-one",
+      "otherEntityName": "atencionMedica",
+      "otherEntityRelationshipName": "recetaDetalle",
+      "relationshipValidateRules": "required",
+      "relationshipName": "atencion"
+    }
+  ],
+  "documentation": "Medicamento recetado en una atención.",
+  "dto": "mapstruct",
+  "service": "serviceImpl",
+  "applications": ["citasync"],
+  "searchEngine": "no"
+}

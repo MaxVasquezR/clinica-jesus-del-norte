@@ -1,0 +1,96 @@
+{
+  "annotations": {
+    "changelogDate": "20231206214713"
+  },
+  "name": "Usuario",
+  "fields": [
+    {
+      "fieldName": "username",
+      "fieldType": "String",
+      "fieldValidateRulesMinlength": "4",
+      "fieldValidateRulesMaxlength": "50",
+      "fieldValidateRules": ["required", "unique", "minlength", "maxlength"]
+    },
+    {
+      "fieldName": "contrasenaHash",
+      "fieldType": "String",
+      "fieldValidateRulesMaxlength": "100",
+      "fieldValidateRules": ["required", "maxlength"]
+    },
+    {
+      "fieldName": "activo",
+      "fieldType": "Boolean",
+      "fieldValidateRules": ["required"]
+    },
+    {
+      "fieldName": "intentosFallidos",
+      "fieldType": "Integer",
+      "fieldValidateRulesMin": "0",
+      "fieldValidateRules": ["required", "min"]
+    },
+    {
+      "fieldName": "bloqueadoHasta",
+      "fieldType": "Instant"
+    },
+    {
+      "fieldName": "ultimoAcceso",
+      "fieldType": "Instant"
+    },
+    {
+      "fieldName": "refreshTokenHash",
+      "fieldType": "String",
+      "fieldValidateRulesMaxlength": "100",
+      "fieldValidateRules": ["maxlength"]
+    },
+    {
+      "fieldName": "refreshTokenExpira",
+      "fieldType": "Instant"
+    },
+    {
+      "fieldName": "fechaCreacion",
+      "fieldType": "Instant",
+      "fieldValidateRules": ["required"]
+    },
+    {
+      "fieldName": "usuarioCreacion",
+      "fieldType": "String",
+      "fieldValidateRulesMaxlength": "50",
+      "fieldValidateRules": ["required", "maxlength"]
+    },
+    {
+      "fieldName": "fechaActualizacion",
+      "fieldType": "Instant"
+    },
+    {
+      "fieldName": "usuarioActualizacion",
+      "fieldType": "String",
+      "fieldValidateRulesMaxlength": "50",
+      "fieldValidateRules": ["maxlength"]
+    }
+  ],
+  "relationships": [
+    {
+      "relationshipSide": "left",
+      "relationshipType": "one-to-one",
+      "otherEntityName": "persona",
+      "otherEntityRelationshipName": "usuario",
+      "relationshipValidateRules": "required",
+      "relationshipName": "persona",
+      "otherEntityField": "numeroDocumento"
+    },
+    {
+      "relationshipSide": "left",
+      "relationshipType": "many-to-one",
+      "otherEntityName": "rol",
+      "relationshipValidateRules": "required",
+      "relationshipName": "rol",
+      "otherEntityField": "nombre"
+    }
+  ],
+  "documentation": "Cuenta con la que el personal inicia sesión. La contraseña nunca se guarda en texto plano.",
+  "dto": "mapstruct",
+  "pagination": "pagination",
+  "service": "serviceImpl",
+  "applications": ["citasync"],
+  "searchEngine": "no"
+}

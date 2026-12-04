@@ -1,0 +1,17 @@
+@using System.Globalization
+
+@* Quién creó y quién modificó por última vez el registro (campos de auditoría de toda tabla). *@
+<span class="auditoria">
+    @Dato.UsuarioCreacion · @Dato.FechaCreacion.ToString("dd/MM/yy HH:mm", Cultura)
+    @if (Dato.UsuarioActualizacion is not null && Dato.FechaActualizacion is { } modificado)
+    {
+        <br /><span>mod. @Dato.UsuarioActualizacion · @modificado.ToString("dd/MM/yy HH:mm", Cultura)</span>
+    }
+</span>
+
+@code {
+    private static readonly CultureInfo Cultura = CultureInfo.GetCultureInfo("es-PE");
+
+    [Parameter, EditorRequired]
+    public AuditoriaResponseDto Dato { get; set; } = default!;
+}

@@ -1,0 +1,52 @@
+{
+  "annotations": {
+    "changelogDate": "20231206214613"
+  },
+  "name": "Rol",
+  "fields": [
+    {
+      "fieldName": "nombre",
+      "fieldType": "TipoRol",
+      "fieldValues": "ADMINISTRADOR,RECEPCIONISTA,ENFERMERA,MEDICO,CAJERO",
+      "fieldValidateRules": ["required", "unique"]
+    },
+    {
+      "fieldName": "descripcion",
+      "fieldType": "String",
+      "fieldValidateRulesMaxlength": "200",
+      "fieldValidateRules": ["maxlength"]
+    },
+    {
+      "fieldName": "activo",
+      "fieldType": "Boolean",
+      "fieldValidateRules": ["required"]
+    },
+    {
+      "fieldName": "fechaCreacion",
+      "fieldType": "Instant",
+      "fieldValidateRules": ["required"]
+    },
+    {
+      "fieldName": "usuarioCreacion",
+      "fieldType": "String",
+      "fieldValidateRulesMaxlength": "50",
+      "fieldValidateRules": ["required", "maxlength"]
+    },
+    {
+      "fieldName": "fechaActualizacion",
+      "fieldType": "Instant"
+    },
+    {
+      "fieldName": "usuarioActualizacion",
+      "fieldType": "String",
+      "fieldValidateRulesMaxlength": "50",
+      "fieldValidateRules": ["maxlength"]
+    }
+  ],
+  "relationships": [],
+  "documentation": "Perfil de acceso: define qué puede hacer un usuario en el sistema.",
+  "dto": "mapstruct",
+  "service": "serviceImpl",
+  "applications": ["citasync"],
+  "searchEngine": "no"
+}

@@ -1,0 +1,7 @@
+id;principal;observacion;fecha_creacion;usuario_creacion;fecha_actualizacion;usuario_actualizacion;cie10_id;atencion_id
+1;true;null;2026-11-23T14:35:00;cmendoza;null;null;1;1
+2;false;Descartar angina en el control;2026-11-23T14:40:00;cmendoza;null;null;2;1
+3;true;null;2026-11-24T15:15:00;jsalazar;null;null;4;2
+4;true;Grado I;2026-11-25T20:20:00;atorres;null;null;12;3
+5;true;null;2026-11-26T13:15:00;mcastillo;null;null;11;4
+6;true;Probable origen viral;2026-11-30T12:45:00;mcastillo;null;null;4;6

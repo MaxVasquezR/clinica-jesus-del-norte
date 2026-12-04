@@ -1,0 +1,7 @@
+id;codigo_colegiatura;rne;activo;fecha_creacion;usuario_creacion;fecha_actualizacion;usuario_actualizacion;persona_id
+1;CMP-45871;RNE-11223;true;2026-11-02T13:00:00;SISTEMA;null;null;1
+2;CMP-56210;RNE-33445;true;2026-11-02T13:00:00;SISTEMA;null;null;2
+3;CMP-67890;RNE-55667;true;2026-11-02T13:00:00;SISTEMA;null;null;3
+4;CMP-71234;RNE-22110;true;2026-11-02T13:00:00;SISTEMA;null;null;10
+5;CMP-72345;null;true;2026-11-02T13:00:00;SISTEMA;null;null;11
+6;CMP-38810;RNE-09876;false;2026-11-02T13:00:00;SISTEMA;2026-11-20T15:00:00;admin;12

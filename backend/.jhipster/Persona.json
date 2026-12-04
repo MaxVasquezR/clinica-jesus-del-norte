@@ -1,0 +1,116 @@
+{
+  "annotations": {
+    "changelogDate": "20231206214813"
+  },
+  "name": "Persona",
+  "fields": [
+    {
+      "fieldName": "tipoDocumento",
+      "fieldType": "TipoDocumento",
+      "fieldValues": "DNI,CARNET_EXTRANJERIA,PASAPORTE",
+      "fieldValidateRules": ["required"]
+    },
+    {
+      "fieldName": "numeroDocumento",
+      "fieldType": "String",
+      "fieldValidateRulesMinlength": "5",
+      "fieldValidateRulesMaxlength": "15",
+      "fieldValidateRules": ["required", "minlength", "maxlength"]
+    },
+    {
+      "fieldName": "nombres",
+      "fieldType": "String",
+      "fieldValidateRulesMinlength": "2",
+      "fieldValidateRulesMaxlength": "100",
+      "fieldValidateRules": ["required", "minlength", "maxlength"]
+    },
+    {
+      "fieldName": "apellidos",
+      "fieldType": "String",
+      "fieldValidateRulesMinlength": "2",
+      "fieldValidateRulesMaxlength": "100",
+      "fieldValidateRules": ["required", "minlength", "maxlength"]
+    },
+    {
+      "fieldName": "fechaNacimiento",
+      "fieldType": "LocalDate"
+    },
+    {
+      "fieldName": "sexo",
+      "fieldType": "Sexo",
+      "fieldValues": "FEMENINO,MASCULINO"
+    },
+    {
+      "fieldName": "telefono",
+      "fieldType": "String",
+      "fieldValidateRulesMaxlength": "20",
+      "fieldValidateRulesPattern": "^[+]?[0-9]{7,15}$",
+      "fieldValidateRules": ["maxlength", "pattern"]
+    },
+    {
+      "fieldName": "email",
+      "fieldType": "String",
+      "fieldValidateRulesMaxlength": "120",
+      "fieldValidateRulesPattern": "^[^@\\s]+@[^@\\s]+\\.[^@\\s]+$",
+      "fieldValidateRules": ["maxlength", "pattern"]
+    },
+    {
+      "fieldName": "direccion",
+      "fieldType": "String",
+      "fieldValidateRulesMaxlength": "200",
+      "fieldValidateRules": ["maxlength"]
+    },
+    {
+      "fieldName": "fechaCreacion",
+      "fieldType": "Instant",
+      "fieldValidateRules": ["required"]
+    },
+    {
+      "fieldName": "usuarioCreacion",
+      "fieldType": "String",
+      "fieldValidateRulesMaxlength": "50",
+      "fieldValidateRules": ["required", "maxlength"]
+    },
+    {
+      "fieldName": "fechaActualizacion",
+      "fieldType": "Instant"
+    },
+    {
+      "fieldName": "usuarioActualizacion",
+      "fieldType": "String",
+      "fieldValidateRulesMaxlength": "50",
+      "fieldValidateRules": ["maxlength"]
+    }
+  ],
+  "relationships": [
+    {
+      "relationshipSide": "right",
+      "relationshipType": "one-to-one",
+      "otherEntityName": "usuario",
+      "otherEntityRelationshipName": "persona",
+      "relationshipName": "usuario",
+      "otherEntityField": "username"
+    },
+    {
+      "relationshipSide": "right",
+      "relationshipType": "one-to-one",
+      "otherEntityName": "paciente",
+      "otherEntityRelationshipName": "persona",
+      "relationshipName": "paciente",
+      "otherEntityField": "codigoPaciente"
+    },
+    {
+      "relationshipSide": "right",
+      "relationshipType": "one-to-one",
+      "otherEntityName": "medico",
+      "otherEntityRelationshipName": "persona",
+      "relationshipName": "medico",
+      "otherEntityField": "codigoColegiatura"
+    }
+  ],
+  "documentation": "Datos demográficos de cualquier persona: paciente, médico o personal.",
+  "dto": "mapstruct",
+  "service": "serviceImpl",
+  "applications": ["citasync"],
+  "searchEngine": "no"
+}

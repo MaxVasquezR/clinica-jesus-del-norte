@@ -1,0 +1,6 @@
+id;nombre;activo;fecha_creacion;usuario_creacion;fecha_actualizacion;usuario_actualizacion
+1;Rímac Seguros;true;2026-11-02T13:00:00;SISTEMA;null;null
+2;Pacífico Seguros;true;2026-11-02T13:00:00;SISTEMA;null;null
+3;Sanitas Perú;true;2026-11-02T13:00:00;SISTEMA;null;null
+4;La Positiva Seguros;true;2026-11-02T13:00:00;SISTEMA;null;null
+5;Oncosalud;false;2026-11-02T13:00:00;SISTEMA;2026-11-20T15:00:00;admin

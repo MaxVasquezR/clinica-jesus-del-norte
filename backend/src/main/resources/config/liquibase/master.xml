@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="utf-8"?>
+<databaseChangeLog
+    xmlns="http://www.liquibase.org/xml/ns/dbchangelog"
+    xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+    xsi:schemaLocation="http://www.liquibase.org/xml/ns/dbchangelog http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-latest.xsd">
+    <property name="now" value="now()" dbms="h2"/>
+    <property name="floatType" value="float4" dbms="h2"/>
+    <property name="uuidType" value="uuid" dbms="h2"/>
+    <property name="datetimeType" value="datetime(6)" dbms="h2"/>
+    <property name="timeType" value="time(6)" dbms="h2"/>
+    <property name="clobType" value="longvarchar" dbms="h2"/>
+    <property name="blobType" value="blob" dbms="h2"/>
+
+    <include file="config/liquibase/changelog/00000000000000_initial_schema.xml" relativeToChangelogFile="false"/>
+    <include file="config/liquibase/changelog/20231206214613_added_entity_Rol.xml" relativeToChangelogFile="false"/>
+    <include file="config/liquibase/changelog/20231206214713_added_entity_Usuario.xml" relativeToChangelogFile="false"/>
+    <include file="config/liquibase/changelog/20231206214813_added_entity_Persona.xml" relativeToChangelogFile="false"/>
+    <include file="config/liquibase/changelog/20231206214913_added_entity_Aseguradora.xml" relativeToChangelogFile="false"/>
+    <include file="config/liquibase/changelog/20231206215013_added_entity_Paciente.xml" relativeToChangelogFile="false"/>
+    <include file="config/liquibase/changelog/20231206215113_added_entity_Especialidad.xml" relativeToChangelogFile="false"/>
+    <include file="config/liquibase/changelog/20231206215213_added_entity_Medico.xml" relativeToChangelogFile="false"/>
+    <include file="config/liquibase/changelog/20231206215313_added_entity_MedicoEspecialidad.xml" relativeToChangelogFile="false"/>
+    <include file="config/liquibase/changelog/20231206215413_added_entity_HorarioMedico.xml" relativeToChangelogFile="false"/>
+    <include file="config/liquibase/changelog/20231206215513_added_entity_CitaMedica.xml" relativeToChangelogFile="false"/>
+    <include file="config/liquibase/changelog/20231206215613_added_entity_HistorialCita.xml" relativeToChangelogFile="false"/>
+    <include file="config/liquibase/changelog/20231206215713_added_entity_Triaje.xml" relativeToChangelogFile="false"/>
+    <include file="config/liquibase/changelog/20231206215813_added_entity_AtencionMedica.xml" relativeToChangelogFile="false"/>
+    <include file="config/liquibase/changelog/20231206215913_added_entity_Cie10.xml" relativeToChangelogFile="false"/>
+    <include file="config/liquibase/changelog/20231206220013_added_entity_AtencionDiagnostico.xml" relativeToChangelogFile="false"/>
+    <include file="config/liquibase/changelog/20231206220113_added_entity_RecetaDetalle.xml" relativeToChangelogFile="false"/>
+    <include file="config/liquibase/changelog/20231206220213_added_entity_PagoTransaccion.xml" relativeToChangelogFile="false"/>
+    <!-- jhipster-needle-liquibase-add-changelog - JHipster will add liquibase changelogs here -->
+    <include file="config/liquibase/changelog/20231206214713_added_entity_constraints_Usuario.xml" relativeToChangelogFile="false"/>
+    <include file="config/liquibase/changelog/20231206215013_added_entity_constraints_Paciente.xml" relativeToChangelogFile="false"/>
+    <include file="config/liquibase/changelog/20231206215213_added_entity_constraints_Medico.xml" relativeToChangelogFile="false"/>
+    <include file="config/liquibase/changelog/20231206215313_added_entity_constraints_MedicoEspecialidad.xml" relativeToChangelogFile="false"/>
+    <include file="config/liquibase/changelog/20231206215413_added_entity_constraints_HorarioMedico.xml" relativeToChangelogFile="false"/>
+    <include file="config/liquibase/changelog/20231206215513_added_entity_constraints_CitaMedica.xml" relativeToChangelogFile="false"/>
+    <include file="config/liquibase/changelog/20231206215613_added_entity_constraints_HistorialCita.xml" relativeToChangelogFile="false"/>
+    <include file="config/liquibase/changelog/20231206215713_added_entity_constraints_Triaje.xml" relativeToChangelogFile="false"/>
+    <include file="config/liquibase/changelog/20231206215813_added_entity_constraints_AtencionMedica.xml" relativeToChangelogFile="false"/>
+    <include file="config/liquibase/changelog/20231206220013_added_entity_constraints_AtencionDiagnostico.xml" relativeToChangelogFile="false"/>
+    <include file="config/liquibase/changelog/20231206220113_added_entity_constraints_RecetaDetalle.xml" relativeToChangelogFile="false"/>
+    <include file="config/liquibase/changelog/20231206220213_added_entity_constraints_PagoTransaccion.xml" relativeToChangelogFile="false"/>
+    <!-- jhipster-needle-liquibase-add-constraints-changelog - JHipster will add liquibase constraints changelogs here -->
+    <include file="config/liquibase/changelog/20261201000000_reglas_citasync.xml" relativeToChangelogFile="false"/>
+    <!-- jhipster-needle-liquibase-add-incremental-changelog - JHipster will add incremental liquibase changelogs here -->
+</databaseChangeLog>

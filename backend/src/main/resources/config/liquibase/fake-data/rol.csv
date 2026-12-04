@@ -1,0 +1,6 @@
+id;nombre;descripcion;activo;fecha_creacion;usuario_creacion;fecha_actualizacion;usuario_actualizacion
+1;ADMINISTRADOR;Gestiona usuarios, médicos, horarios y catálogos;true;2026-11-02T13:00:00;SISTEMA;null;null
+2;RECEPCIONISTA;Registra pacientes y reserva, confirma o cancela citas;true;2026-11-02T13:00:00;SISTEMA;null;null
+3;ENFERMERA;Registra el triaje;true;2026-11-02T13:00:00;SISTEMA;null;null
+4;MEDICO;Registra la atención, diagnósticos y recetas;true;2026-11-02T13:00:00;SISTEMA;null;null
+5;CAJERO;Registra y anula pagos;true;2026-11-02T13:00:00;SISTEMA;null;null

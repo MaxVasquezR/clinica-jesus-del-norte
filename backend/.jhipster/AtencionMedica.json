@@ -1,0 +1,86 @@
+{
+  "annotations": {
+    "changelogDate": "20231206215813"
+  },
+  "name": "AtencionMedica",
+  "fields": [
+    {
+      "fieldName": "fechaHoraInicio",
+      "fieldType": "Instant",
+      "fieldValidateRules": ["required"]
+    },
+    {
+      "fieldName": "fechaHoraFin",
+      "fieldType": "Instant"
+    },
+    {
+      "fieldName": "evolucion",
+      "fieldType": "String",
+      "fieldValidateRulesMaxlength": "1000",
+      "fieldValidateRules": ["maxlength"]
+    },
+    {
+      "fieldName": "tratamiento",
+      "fieldType": "String",
+      "fieldValidateRulesMaxlength": "1000",
+      "fieldValidateRules": ["maxlength"]
+    },
+    {
+      "fieldName": "estado",
+      "fieldType": "EstadoAtencion",
+      "fieldValues": "EN_CURSO,COMPLETADA,SUSPENDIDA",
+      "fieldValidateRules": ["required"]
+    },
+    {
+      "fieldName": "fechaCreacion",
+      "fieldType": "Instant",
+      "fieldValidateRules": ["required"]
+    },
+    {
+      "fieldName": "usuarioCreacion",
+      "fieldType": "String",
+      "fieldValidateRulesMaxlength": "50",
+      "fieldValidateRules": ["required", "maxlength"]
+    },
+    {
+      "fieldName": "fechaActualizacion",
+      "fieldType": "Instant"
+    },
+    {
+      "fieldName": "usuarioActualizacion",
+      "fieldType": "String",
+      "fieldValidateRulesMaxlength": "50",
+      "fieldValidateRules": ["maxlength"]
+    }
+  ],
+  "relationships": [
+    {
+      "relationshipSide": "left",
+      "relationshipType": "one-to-one",
+      "otherEntityName": "citaMedica",
+      "otherEntityRelationshipName": "atencion",
+      "relationshipValidateRules": "required",
+      "relationshipName": "cita",
+      "otherEntityField": "codigoCita"
+    },
+    {
+      "relationshipSide": "left",
+      "relationshipType": "one-to-many",
+      "otherEntityName": "atencionDiagnostico",
+      "otherEntityRelationshipName": "atencion",
+      "relationshipName": "diagnostico"
+    },
+    {
+      "relationshipSide": "left",
+      "relationshipType": "one-to-many",
+      "otherEntityName": "recetaDetalle",
+      "otherEntityRelationshipName": "atencion",
+      "relationshipName": "recetaDetalle"
+    }
+  ],
+  "documentation": "Atención médica de una cita: la historia clínica es el conjunto de atenciones del paciente.",
+  "dto": "mapstruct",
+  "service": "serviceImpl",
+  "applications": ["citasync"],
+  "searchEngine": "no"
+}

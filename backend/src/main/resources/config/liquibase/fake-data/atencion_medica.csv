@@ -1,0 +1,7 @@
+id;fecha_hora_inicio;fecha_hora_fin;evolucion;tratamiento;estado;fecha_creacion;usuario_creacion;fecha_actualizacion;usuario_actualizacion;cita_id
+1;2026-11-23T14:20:00;2026-11-23T14:50:00;"Hipertensión no controlada; dolor torácico atípico, ECG sin cambios agudos.";Losartán 50 mg diario, dieta baja en sal y control en 2 semanas.;COMPLETADA;2026-11-23T14:20:00;cmendoza;2026-11-23T14:50:00;cmendoza;2
+2;2026-11-24T15:05:00;2026-11-24T15:25:00;Rinofaringitis viral, buen estado general.;Antipirético, hidratación y control si la fiebre persiste.;COMPLETADA;2026-11-24T15:05:00;jsalazar;2026-11-24T15:25:00;jsalazar;3
+3;2026-11-25T20:05:00;2026-11-25T20:30:00;Esguince de tobillo grado I, sin signos de fractura.;Reposo relativo, hielo local y antiinflamatorio por 5 días.;COMPLETADA;2026-11-25T20:05:00;atorres;2026-11-25T20:30:00;atorres;4
+4;2026-11-26T13:05:00;2026-11-26T13:20:00;Gastroenteritis aguda sin deshidratación.;Hidratación oral y dieta blanda.;COMPLETADA;2026-11-26T13:05:00;mcastillo;2026-11-26T13:20:00;mcastillo;5
+5;2026-11-27T15:00:00;2026-11-27T15:10:00;"Paciente con fiebre de 39 °C; se suspende el control y se deriva a emergencia.";null;SUSPENDIDA;2026-11-27T15:00:00;pgomez;2026-11-27T15:10:00;pgomez;6
+6;2026-11-30T12:40:00;null;Faringe congestiva, sin placas.;null;EN_CURSO;2026-11-30T12:40:00;mcastillo;null;null;11

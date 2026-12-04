@@ -1,0 +1,26 @@
+id;tipo_documento;numero_documento;nombres;apellidos;fecha_nacimiento;sexo;telefono;email;direccion;fecha_creacion;usuario_creacion;fecha_actualizacion;usuario_actualizacion
+1;DNI;10203040;Carla;Mendoza Ruiz;1982-03-14;FEMENINO;999111222;carla.mendoza@jesusdelnorte.pe;null;2026-11-02T13:00:00;SISTEMA;null;null
+2;DNI;20304050;Jorge;Salazar Quispe;1978-07-22;MASCULINO;999333444;jorge.salazar@jesusdelnorte.pe;null;2026-11-02T13:00:00;SISTEMA;null;null
+3;DNI;30405060;Ana;Torres Vidal;1985-11-02;FEMENINO;999555666;ana.torres@jesusdelnorte.pe;null;2026-11-02T13:00:00;SISTEMA;null;null
+4;DNI;40000001;Juan Carlos;Pérez Rojas;1975-05-10;MASCULINO;900000001;juan.perez@example.com;Av. Túpac Amaru 1520, Independencia;2026-11-02T13:00:00;SISTEMA;null;null
+5;DNI;40000002;María Elena;Flores Díaz;1988-09-21;FEMENINO;900000002;maria.flores@example.com;Jr. Las Begonias 230, Los Olivos;2026-11-02T13:00:00;SISTEMA;null;null
+6;DNI;41234567;Pedro;Ramírez Soto;null;MASCULINO;987100200;null;null;2026-11-02T13:00:00;SISTEMA;null;null
+7;DNI;42345678;María;Torres Vega;null;FEMENINO;987100201;null;null;2026-11-02T13:00:00;SISTEMA;null;null
+8;DNI;43456789;Elena;Flores Ríos;null;FEMENINO;987100202;null;null;2026-11-02T13:00:00;SISTEMA;null;null
+9;DNI;44567890;Julio;Palacios Ñique;1990-01-15;MASCULINO;987100203;julio.palacios@jesusdelnorte.pe;null;2026-11-02T13:00:00;SISTEMA;null;null
+10;DNI;31122334;Patricia;Gómez Herrera;1980-04-18;FEMENINO;999777888;patricia.gomez@jesusdelnorte.pe;null;2026-11-02T13:00:00;SISTEMA;null;null
+11;DNI;32233445;Miguel Ángel;Castillo Rojas;1976-12-05;MASCULINO;999888999;miguel.castillo@jesusdelnorte.pe;null;2026-11-02T13:00:00;SISTEMA;null;null
+12;DNI;33344556;Hugo;Ramírez Paz;1965-06-30;MASCULINO;999000111;null;null;2026-11-02T13:00:00;SISTEMA;null;null
+13;DNI;40000004;Luis Alberto;Huamán Cárdenas;1958-02-11;MASCULINO;900000004;null;Jr. Los Pinos 345, Independencia;2026-11-02T13:00:00;SISTEMA;null;null
+14;DNI;40000005;Sofía Valentina;Paredes Ríos;2019-08-03;FEMENINO;900000005;familia.paredes@example.com;Calle Los Tulipanes 112, Comas;2026-11-02T13:00:00;SISTEMA;null;null
+15;DNI;40000006;Carmen Rosa;Gutiérrez Salas;1969-10-27;FEMENINO;900000006;carmen.gutierrez@example.com;null;2026-11-02T13:00:00;SISTEMA;null;null
+16;DNI;40000007;Diego Fernando;Chávez Muñoz;1996-03-30;MASCULINO;900000007;diego.chavez@example.com;null;2026-11-02T13:00:00;SISTEMA;null;null
+17;DNI;40000008;Valeria Alejandra;Ramos Cueva;1993-12-12;FEMENINO;900000008;valeria.ramos@example.com;null;2026-11-02T13:00:00;SISTEMA;null;null
+18;CARNET_EXTRANJERIA;001234567;Andrés Felipe;Morales Gil;1987-07-07;MASCULINO;900000013;andres.morales@example.com;null;2026-11-02T13:00:00;SISTEMA;null;null
+19;PASAPORTE;P12345678;Emily;Johnson;1991-04-25;FEMENINO;+14155550123;emily.johnson@example.com;null;2026-11-02T13:00:00;SISTEMA;null;null
+20;DNI;40000011;Ricardo;Salinas Vera;1980-08-08;MASCULINO;900000011;null;null;2026-11-02T13:00:00;SISTEMA;null;null
+21;DNI;45678901;Lucía;Vargas Soto;null;FEMENINO;987100204;null;null;2026-11-02T13:00:00;SISTEMA;null;null
+22;DNI;46789123;Rosa;Huanca Flores;null;FEMENINO;987100205;null;null;2026-11-02T13:00:00;SISTEMA;null;null
+23;DNI;47890123;Marco;Rojas Díaz;null;MASCULINO;987100206;null;null;2026-11-02T13:00:00;SISTEMA;null;null
+24;DNI;48901234;Karina;León Paz;null;FEMENINO;987100207;null;null;2026-11-02T13:00:00;SISTEMA;null;null
+25;DNI;40000012;Gabriela;Soto Medina;2001-06-19;FEMENINO;900000012;gabriela.soto@example.com;null;2026-11-02T13:00:00;SISTEMA;null;null

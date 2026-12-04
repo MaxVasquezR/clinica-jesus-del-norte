@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<databaseChangeLog
+    xmlns="http://www.liquibase.org/xml/ns/dbchangelog"
+    xmlns:ext="http://www.liquibase.org/xml/ns/dbchangelog-ext"
+    xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+    xsi:schemaLocation="http://www.liquibase.org/xml/ns/dbchangelog http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-latest.xsd
+                        http://www.liquibase.org/xml/ns/dbchangelog-ext http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-ext.xsd">
+    <!--
+        Added the constraints for entity AtencionDiagnostico.
+    -->
+    <changeSet id="20231206220013-2" author="jhipster">
+
+        <addForeignKeyConstraint baseColumnNames="cie10_id"
+                                 baseTableName="atencion_diagnostico"
+                                 constraintName="fk_atencion_diagnostico__cie10_id"
+                                 referencedColumnNames="id"
+                                 referencedTableName="cie10"
+                                 />
+
+        <addForeignKeyConstraint baseColumnNames="atencion_id"
+                                 baseTableName="atencion_diagnostico"
+                                 constraintName="fk_atencion_diagnostico__atencion_id"
+                                 referencedColumnNames="id"
+                                 referencedTableName="atencion_medica"
+                                 />
+    </changeSet>
+</databaseChangeLog>

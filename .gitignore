@@ -1,4 +1,4 @@
-## .NET
+## .NET (interfaz Blazor)
 bin/
 obj/
 *.user
@@ -20,13 +20,10 @@ Desktop.ini
 
 ## Secrets
 appsettings.*.local.json
-.env
-
-## Base local de la presentación
-*.db
-*.db-shm
-*.db-wal
 
 ## Postman (archivos locales que genera la app)
 .postman/
 postman/globals/
+
+## Zips de entrega (se generan aparte)
+entrega/

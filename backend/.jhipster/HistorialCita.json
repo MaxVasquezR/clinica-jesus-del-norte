@@ -1,0 +1,62 @@
+{
+  "annotations": {
+    "changelogDate": "20231206215613"
+  },
+  "name": "HistorialCita",
+  "fields": [
+    {
+      "fieldName": "estadoAnterior",
+      "fieldType": "EstadoCita",
+      "fieldValues": "SOLICITADA,CONFIRMADA,EN_TRIAJE,EN_ATENCION,FINALIZADA,CANCELADA,NO_ASISTIO"
+    },
+    {
+      "fieldName": "estadoNuevo",
+      "fieldType": "EstadoCita",
+      "fieldValues": "SOLICITADA,CONFIRMADA,EN_TRIAJE,EN_ATENCION,FINALIZADA,CANCELADA,NO_ASISTIO",
+      "fieldValidateRules": ["required"]
+    },
+    {
+      "fieldName": "observacion",
+      "fieldType": "String",
+      "fieldValidateRulesMaxlength": "500",
+      "fieldValidateRules": ["maxlength"]
+    },
+    {
+      "fieldName": "fechaCreacion",
+      "fieldType": "Instant",
+      "fieldValidateRules": ["required"]
+    },
+    {
+      "fieldName": "usuarioCreacion",
+      "fieldType": "String",
+      "fieldValidateRulesMaxlength": "50",
+      "fieldValidateRules": ["required", "maxlength"]
+    },
+    {
+      "fieldName": "fechaActualizacion",
+      "fieldType": "Instant"
+    },
+    {
+      "fieldName": "usuarioActualizacion",
+      "fieldType": "String",
+      "fieldValidateRulesMaxlength": "50",
+      "fieldValidateRules": ["maxlength"]
+    }
+  ],
+  "relationships": [
+    {
+      "relationshipSide": "right",
+      "relationshipType": "many-to-one",
+      "otherEntityName": "citaMedica",
+      "otherEntityRelationshipName": "historialCita",
+      "relationshipValidateRules": "required",
+      "relationshipName": "cita",
+      "otherEntityField": "codigoCita"
+    }
+  ],
+  "documentation": "Cada cambio de estado de una cita. Cuándo y quién: fechaCreacion y usuarioCreacion.",
+  "dto": "mapstruct",
+  "service": "serviceImpl",
+  "applications": ["citasync"],
+  "searchEngine": "no"
+}

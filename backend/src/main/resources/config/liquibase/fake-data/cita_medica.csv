@@ -1,0 +1,18 @@
+id;codigo_cita;fecha_hora_cita;motivo_consulta;precio_consulta;estado;fecha_hora_llegada;observacion_cancelacion;fecha_creacion;usuario_creacion;fecha_actualizacion;usuario_actualizacion;paciente_id;medico_id;especialidad_id
+1;CJN-2026-0001;2026-12-02T15:30:00;Control de presión arterial;120.00;CONFIRMADA;null;null;2026-12-01T13:00:00;SISTEMA;2026-12-01T13:00:00;SISTEMA;1;1;1
+2;CJN-2026-0002;2026-11-23T14:00:00;Dolor en el pecho al subir escaleras;120.00;FINALIZADA;2026-11-23T13:50:00;null;2026-11-20T15:00:00;recepcion;2026-11-23T14:50:00;cmendoza;3;1;1
+3;CJN-2026-0003;2026-11-24T15:00:00;Fiebre y tos desde hace 3 días;90.00;FINALIZADA;2026-11-24T14:45:00;null;2026-11-23T17:00:00;lvargas;2026-11-24T15:25:00;jsalazar;4;2;2
+4;CJN-2026-0004;2026-11-25T20:00:00;Dolor en tobillo derecho tras una caída;110.00;FINALIZADA;2026-11-25T19:45:00;null;2026-11-24T14:00:00;recepcion;2026-11-25T20:30:00;atorres;5;3;3
+5;CJN-2026-0005;2026-11-26T13:00:00;Diarrea y dolor abdominal;60.00;FINALIZADA;2026-11-26T12:50:00;null;2026-11-25T16:00:00;lvargas;2026-11-26T13:20:00;mcastillo;6;5;4
+6;CJN-2026-0006;2026-11-27T15:00:00;Control ginecológico anual;100.00;FINALIZADA;2026-11-27T14:40:00;null;2026-11-24T20:00:00;recepcion;2026-11-27T15:10:00;pgomez;7;4;5
+7;CJN-2026-0007;2026-11-23T16:00:00;Chequeo general;60.00;NO_ASISTIO;null;null;2026-11-21T15:00:00;recepcion;2026-11-23T17:30:00;recepcion;1;5;4
+8;CJN-2026-0008;2026-11-24T17:00:00;Evaluación cardiológica preoperatoria;120.00;CANCELADA;null;Paciente viajó fuera de Lima;2026-11-21T16:00:00;lvargas;2026-11-23T22:00:00;lvargas;8;1;1
+9;CJN-2026-0009;2026-11-25T14:30:00;Control de planificación familiar;100.00;CANCELADA;null;No respondió a la confirmación;2026-11-22T20:00:00;recepcion;2026-11-24T23:00:00;recepcion;2;4;5
+10;CJN-2026-0010;2026-11-30T13:00:00;Palpitaciones ocasionales;120.00;EN_TRIAJE;2026-11-30T12:50:00;null;2026-11-27T21:00:00;recepcion;2026-11-30T12:55:00;enfermeria;9;1;1
+11;CJN-2026-0011;2026-11-30T12:30:00;Dolor de garganta;60.00;EN_ATENCION;2026-11-30T12:20:00;null;2026-11-29T22:00:00;lvargas;2026-11-30T12:40:00;mcastillo;12;5;4
+12;CJN-2026-0012;2026-11-30T13:30:00;Control de presión arterial;120.00;CONFIRMADA;2026-11-30T13:20:00;null;2026-11-28T16:00:00;recepcion;2026-11-29T14:00:00;recepcion;11;1;1
+13;CJN-2026-0013;2026-12-07T14:00:00;Control pediátrico;90.00;CONFIRMADA;null;null;2026-11-24T15:30:00;lvargas;2026-11-29T16:00:00;lvargas;4;2;2
+14;CJN-2026-0014;2026-12-08T20:30:00;Dolor lumbar persistente;110.00;SOLICITADA;null;null;2026-11-29T20:00:00;recepcion;null;null;6;3;3
+15;CJN-2026-0015;2026-12-10T21:00:00;Control ginecológico;100.00;SOLICITADA;null;null;2026-11-29T21:00:00;lvargas;null;null;5;4;5
+16;CJN-2026-0016;2026-12-11T13:15:00;Control después de la derivación a emergencia;60.00;CONFIRMADA;null;null;2026-11-28T17:00:00;recepcion;2026-11-29T17:00:00;recepcion;7;5;4
+17;CJN-2026-0017;2026-12-09T14:00:00;Control de presión arterial a las dos semanas;120.00;CONFIRMADA;null;null;2026-11-23T15:00:00;recepcion;2026-11-23T15:01:00;recepcion;3;1;1

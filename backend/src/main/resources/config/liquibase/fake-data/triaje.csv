@@ -1,0 +1,8 @@
+id;fecha_hora_triaje;sintomas;presion_arterial;frecuencia_cardiaca;frecuencia_respiratoria;saturacion_oxigeno;temperatura;peso_kg;talla_cm;prioridad;fecha_creacion;usuario_creacion;fecha_actualizacion;usuario_actualizacion;cita_id
+1;2026-11-23T14:05:00;Dolor opresivo en el pecho al esfuerzo;150/95;92;18;96;36.90;82.00;168.00;ALTA;2026-11-23T14:05:00;enfermeria;null;null;2
+2;2026-11-24T14:50:00;Fiebre, tos y congestión nasal;95/60;110;24;97;38.20;18.00;110.00;BAJA;2026-11-24T14:50:00;enfermeria;null;null;3
+3;2026-11-25T19:50:00;Dolor e hinchazón en el tobillo derecho;125/80;80;16;98;36.60;70.00;160.00;MEDIA;2026-11-25T19:50:00;rhuanca;null;null;4
+4;2026-11-26T12:55:00;Deposiciones líquidas y cólicos;110/70;96;18;98;37.50;74.00;175.00;MEDIA;2026-11-26T12:55:00;enfermeria;null;null;5
+5;2026-11-27T14:45:00;Fiebre alta y escalofríos;100/65;118;22;95;39.10;58.00;162.00;ALTA;2026-11-27T14:45:00;enfermeria;null;null;6
+6;2026-11-30T12:55:00;Palpitaciones al acostarse;130/85;98;17;98;36.70;61.00;165.00;MEDIA;2026-11-30T12:55:00;enfermeria;null;null;10
+7;2026-11-30T12:25:00;Dolor al tragar desde ayer;118/76;84;16;99;37.80;78.00;172.00;BAJA;2026-11-30T12:25:00;rhuanca;null;null;11

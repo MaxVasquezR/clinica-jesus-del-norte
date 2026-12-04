@@ -1,0 +1,99 @@
+<?xml version="1.0" encoding="utf-8"?>
+<databaseChangeLog
+    xmlns="http://www.liquibase.org/xml/ns/dbchangelog"
+    xmlns:ext="http://www.liquibase.org/xml/ns/dbchangelog-ext"
+    xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+    xsi:schemaLocation="http://www.liquibase.org/xml/ns/dbchangelog http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-latest.xsd
+                        http://www.liquibase.org/xml/ns/dbchangelog-ext http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-ext.xsd">
+
+    <!--
+        Added the entity CitaMedica.
+    -->
+    <changeSet id="20231206215513-1" author="jhipster">
+        <createTable tableName="cita_medica" remarks="Cita médica. precioConsulta congela la tarifa vigente al reservar.">
+            <column name="id" type="bigint" autoIncrement="true" startWith="1050">
+                <constraints primaryKey="true" nullable="false"/>
+            </column>
+            <column name="codigo_cita" type="varchar(255)">
+                <constraints nullable="false" unique="true" uniqueConstraintName="ux_cita_medica__codigo_cita" />
+            </column>
+            <column name="fecha_hora_cita" type="${datetimeType}">
+                <constraints nullable="false" />
+            </column>
+            <column name="motivo_consulta" type="varchar(500)">
+                <constraints nullable="true" />
+            </column>
+            <column name="precio_consulta" type="decimal(21,2)">
+                <constraints nullable="false" />
+            </column>
+            <column name="estado" type="varchar(255)">
+                <constraints nullable="false" />
+            </column>
+            <column name="fecha_hora_llegada" type="${datetimeType}">
+                <constraints nullable="true" />
+            </column>
+            <column name="observacion_cancelacion" type="varchar(500)">
+                <constraints nullable="true" />
+            </column>
+            <column name="fecha_creacion" type="${datetimeType}">
+                <constraints nullable="false" />
+            </column>
+            <column name="usuario_creacion" type="varchar(50)">
+                <constraints nullable="false" />
+            </column>
+            <column name="fecha_actualizacion" type="${datetimeType}">
+                <constraints nullable="true" />
+            </column>
+            <column name="usuario_actualizacion" type="varchar(50)">
+                <constraints nullable="true" />
+            </column>
+            <column name="paciente_id" type="bigint">
+                <constraints nullable="false" />
+            </column>
+            <column name="medico_id" type="bigint">
+                <constraints nullable="false" />
+            </column>
+            <column name="especialidad_id" type="bigint">
+                <constraints nullable="false" />
+            </column>
+            <!-- jhipster-needle-liquibase-add-column - JHipster will add columns here -->
+        </createTable>
+        <dropDefaultValue tableName="cita_medica" columnName="fecha_hora_cita" columnDataType="${datetimeType}"/>
+        <dropDefaultValue tableName="cita_medica" columnName="fecha_hora_llegada" columnDataType="${datetimeType}"/>
+        <dropDefaultValue tableName="cita_medica" columnName="fecha_creacion" columnDataType="${datetimeType}"/>
+        <dropDefaultValue tableName="cita_medica" columnName="fecha_actualizacion" columnDataType="${datetimeType}"/>
+    </changeSet>
+
+    <!-- jhipster-needle-liquibase-add-changeset - JHipster will add changesets here -->
+
+    <!--
+        Datos iniciales de la clínica (roles, catálogos, médicos, horarios, pacientes, usuarios y la cita demo).
+        - Están en src/main/resources/config/liquibase/fake-data y se pueden editar como CSV.
+        - Se cargan con el perfil 'dev' de JHipster, que incluye el contexto 'faker' en spring.liquibase.contexts.
+    -->
+    <changeSet id="20231206215513-1-data" author="jhipster" context="faker">
+        <loadData
+                  file="../fake-data/cita_medica.csv"
+                  relativeToChangelogFile="true"
+                  separator=";"
+                  tableName="cita_medica"
+                  usePreparedStatements="true">
+            <column name="id" type="numeric"/>
+            <column name="codigo_cita" type="string"/>
+            <column name="fecha_hora_cita" type="date"/>
+            <column name="motivo_consulta" type="string"/>
+            <column name="precio_consulta" type="numeric"/>
+            <column name="estado" type="string"/>
+            <column name="fecha_hora_llegada" type="date"/>
+            <column name="observacion_cancelacion" type="string"/>
+            <column name="fecha_creacion" type="date"/>
+            <column name="usuario_creacion" type="string"/>
+            <column name="fecha_actualizacion" type="date"/>
+            <column name="usuario_actualizacion" type="string"/>
+            <column name="paciente_id" type="numeric"/>
+            <column name="medico_id" type="numeric"/>
+            <column name="especialidad_id" type="numeric"/>
+            <!-- jhipster-needle-liquibase-add-loadcolumn - JHipster (and/or extensions) can add load columns here -->
+        </loadData>
+    </changeSet>
+</databaseChangeLog>

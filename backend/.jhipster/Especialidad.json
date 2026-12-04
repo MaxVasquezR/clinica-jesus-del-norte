@@ -1,0 +1,69 @@
+{
+  "annotations": {
+    "changelogDate": "20231206215113"
+  },
+  "name": "Especialidad",
+  "fields": [
+    {
+      "fieldName": "nombre",
+      "fieldType": "String",
+      "fieldValidateRulesMinlength": "3",
+      "fieldValidateRulesMaxlength": "100",
+      "fieldValidateRules": ["required", "unique", "minlength", "maxlength"]
+    },
+    {
+      "fieldName": "descripcion",
+      "fieldType": "String",
+      "fieldValidateRulesMaxlength": "300",
+      "fieldValidateRules": ["maxlength"]
+    },
+    {
+      "fieldName": "precioBase",
+      "fieldType": "BigDecimal",
+      "fieldValidateRulesMin": "0",
+      "fieldValidateRulesMax": "99999.99",
+      "fieldValidateRules": ["required", "min", "max"]
+    },
+    {
+      "fieldName": "activo",
+      "fieldType": "Boolean",
+      "fieldValidateRules": ["required"]
+    },
+    {
+      "fieldName": "fechaCreacion",
+      "fieldType": "Instant",
+      "fieldValidateRules": ["required"]
+    },
+    {
+      "fieldName": "usuarioCreacion",
+      "fieldType": "String",
+      "fieldValidateRulesMaxlength": "50",
+      "fieldValidateRules": ["required", "maxlength"]
+    },
+    {
+      "fieldName": "fechaActualizacion",
+      "fieldType": "Instant"
+    },
+    {
+      "fieldName": "usuarioActualizacion",
+      "fieldType": "String",
+      "fieldValidateRulesMaxlength": "50",
+      "fieldValidateRules": ["maxlength"]
+    }
+  ],
+  "relationships": [
+    {
+      "relationshipSide": "left",
+      "relationshipType": "one-to-many",
+      "otherEntityName": "medicoEspecialidad",
+      "otherEntityRelationshipName": "especialidad",
+      "relationshipName": "medicoAsignado"
+    }
+  ],
+  "documentation": "Especialidad médica con tarifa base de consulta.",
+  "dto": "mapstruct",
+  "pagination": "pagination",
+  "service": "serviceImpl",
+  "applications": ["citasync"],
+  "searchEngine": "no"
+}

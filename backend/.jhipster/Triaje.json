@@ -1,0 +1,111 @@
+{
+  "annotations": {
+    "changelogDate": "20231206215713"
+  },
+  "name": "Triaje",
+  "fields": [
+    {
+      "fieldName": "fechaHoraTriaje",
+      "fieldType": "Instant",
+      "fieldValidateRules": ["required"]
+    },
+    {
+      "fieldName": "sintomas",
+      "fieldType": "String",
+      "fieldValidateRulesMaxlength": "500",
+      "fieldValidateRules": ["maxlength"]
+    },
+    {
+      "fieldName": "presionArterial",
+      "fieldType": "String",
+      "fieldValidateRulesMaxlength": "20",
+      "fieldValidateRulesPattern": "^[0-9]{2,3}[/][0-9]{2,3}$",
+      "fieldValidateRules": ["maxlength", "pattern"]
+    },
+    {
+      "fieldName": "frecuenciaCardiaca",
+      "fieldType": "Integer",
+      "fieldValidateRulesMin": "30",
+      "fieldValidateRulesMax": "250",
+      "fieldValidateRules": ["min", "max"]
+    },
+    {
+      "fieldName": "frecuenciaRespiratoria",
+      "fieldType": "Integer",
+      "fieldValidateRulesMin": "5",
+      "fieldValidateRulesMax": "70",
+      "fieldValidateRules": ["min", "max"]
+    },
+    {
+      "fieldName": "saturacionOxigeno",
+      "fieldType": "Integer",
+      "fieldValidateRulesMin": "0",
+      "fieldValidateRulesMax": "100",
+      "fieldValidateRules": ["min", "max"]
+    },
+    {
+      "fieldName": "temperatura",
+      "fieldType": "BigDecimal",
+      "fieldValidateRulesMin": "30",
+      "fieldValidateRulesMax": "45",
+      "fieldValidateRules": ["min", "max"]
+    },
+    {
+      "fieldName": "pesoKg",
+      "fieldType": "BigDecimal",
+      "fieldValidateRulesMin": "1",
+      "fieldValidateRulesMax": "300",
+      "fieldValidateRules": ["min", "max"]
+    },
+    {
+      "fieldName": "tallaCm",
+      "fieldType": "BigDecimal",
+      "fieldValidateRulesMin": "30",
+      "fieldValidateRulesMax": "250",
+      "fieldValidateRules": ["min", "max"]
+    },
+    {
+      "fieldName": "prioridad",
+      "fieldType": "PrioridadTriaje",
+      "fieldValues": "BAJA,MEDIA,ALTA,CRITICA",
+      "fieldValidateRules": ["required"]
+    },
+    {
+      "fieldName": "fechaCreacion",
+      "fieldType": "Instant",
+      "fieldValidateRules": ["required"]
+    },
+    {
+      "fieldName": "usuarioCreacion",
+      "fieldType": "String",
+      "fieldValidateRulesMaxlength": "50",
+      "fieldValidateRules": ["required", "maxlength"]
+    },
+    {
+      "fieldName": "fechaActualizacion",
+      "fieldType": "Instant"
+    },
+    {
+      "fieldName": "usuarioActualizacion",
+      "fieldType": "String",
+      "fieldValidateRulesMaxlength": "50",
+      "fieldValidateRules": ["maxlength"]
+    }
+  ],
+  "relationships": [
+    {
+      "relationshipSide": "left",
+      "relationshipType": "one-to-one",
+      "otherEntityName": "citaMedica",
+      "otherEntityRelationshipName": "triaje",
+      "relationshipValidateRules": "required",
+      "relationshipName": "cita",
+      "otherEntityField": "codigoCita"
+    }
+  ],
+  "documentation": "Registro de triaje de una cita.",
+  "dto": "mapstruct",
+  "service": "serviceImpl",
+  "applications": ["citasync"],
+  "searchEngine": "no"
+}

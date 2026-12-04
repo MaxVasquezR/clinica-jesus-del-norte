@@ -1,0 +1,111 @@
+{
+  "annotations": {
+    "changelogDate": "20231206220213"
+  },
+  "name": "PagoTransaccion",
+  "fields": [
+    {
+      "fieldName": "codigoTransaccion",
+      "fieldType": "String",
+      "fieldValidateRulesPattern": "^TXN-[0-9]{8}-[0-9]{5}$",
+      "fieldValidateRules": ["required", "unique", "pattern"]
+    },
+    {
+      "fieldName": "montoTotal",
+      "fieldType": "BigDecimal",
+      "fieldValidateRulesMin": "0.01",
+      "fieldValidateRulesMax": "99999.99",
+      "fieldValidateRules": ["required", "min", "max"]
+    },
+    {
+      "fieldName": "metodoPago",
+      "fieldType": "MetodoPago",
+      "fieldValues": "YAPE,PLIN,TARJETA,EFECTIVO",
+      "fieldValidateRules": ["required"]
+    },
+    {
+      "fieldName": "estadoPago",
+      "fieldType": "EstadoPago",
+      "fieldValues": "PAGADO,ANULADO,REEMBOLSADO",
+      "fieldValidateRules": ["required"]
+    },
+    {
+      "fieldName": "numeroOperacion",
+      "fieldType": "String",
+      "fieldValidateRulesMaxlength": "40",
+      "fieldValidateRules": ["maxlength"]
+    },
+    {
+      "fieldName": "tipoComprobante",
+      "fieldType": "TipoComprobante",
+      "fieldValues": "BOLETA,FACTURA",
+      "fieldValidateRules": ["required"]
+    },
+    {
+      "fieldName": "numeroComprobante",
+      "fieldType": "String",
+      "fieldValidateRulesPattern": "^[BF][0-9]{3}-[0-9]{6,8}$",
+      "fieldValidateRules": ["required", "unique", "pattern"]
+    },
+    {
+      "fieldName": "rucCliente",
+      "fieldType": "String",
+      "fieldValidateRulesPattern": "^(10|15|17|20)[0-9]{9}$",
+      "fieldValidateRules": ["pattern"]
+    },
+    {
+      "fieldName": "razonSocialCliente",
+      "fieldType": "String",
+      "fieldValidateRulesMaxlength": "150",
+      "fieldValidateRules": ["maxlength"]
+    },
+    {
+      "fieldName": "motivoAnulacion",
+      "fieldType": "String",
+      "fieldValidateRulesMaxlength": "300",
+      "fieldValidateRules": ["maxlength"]
+    },
+    {
+      "fieldName": "fechaHoraPago",
+      "fieldType": "Instant",
+      "fieldValidateRules": ["required"]
+    },
+    {
+      "fieldName": "fechaCreacion",
+      "fieldType": "Instant",
+      "fieldValidateRules": ["required"]
+    },
+    {
+      "fieldName": "usuarioCreacion",
+      "fieldType": "String",
+      "fieldValidateRulesMaxlength": "50",
+      "fieldValidateRules": ["required", "maxlength"]
+    },
+    {
+      "fieldName": "fechaActualizacion",
+      "fieldType": "Instant"
+    },
+    {
+      "fieldName": "usuarioActualizacion",
+      "fieldType": "String",
+      "fieldValidateRulesMaxlength": "50",
+      "fieldValidateRules": ["maxlength"]
+    }
+  ],
+  "relationships": [
+    {
+      "relationshipSide": "right",
+      "relationshipType": "many-to-one",
+      "otherEntityName": "citaMedica",
+      "otherEntityRelationshipName": "pago",
+      "relationshipValidateRules": "required",
+      "relationshipName": "cita",
+      "otherEntityField": "codigoCita"
+    }
+  ],
+  "documentation": "Transacción de pago. Una cita acepta varias: un pago anulado se reemplaza por otro.",
+  "dto": "mapstruct",
+  "service": "serviceImpl",
+  "applications": ["citasync"],
+  "searchEngine": "no"
+}

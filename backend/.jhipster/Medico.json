@@ -1,0 +1,79 @@
+{
+  "annotations": {
+    "changelogDate": "20231206215213"
+  },
+  "name": "Medico",
+  "fields": [
+    {
+      "fieldName": "codigoColegiatura",
+      "fieldType": "String",
+      "fieldValidateRulesMinlength": "3",
+      "fieldValidateRulesMaxlength": "20",
+      "fieldValidateRules": ["required", "unique", "minlength", "maxlength"]
+    },
+    {
+      "fieldName": "rne",
+      "fieldType": "String",
+      "fieldValidateRulesMaxlength": "30",
+      "fieldValidateRules": ["maxlength"]
+    },
+    {
+      "fieldName": "activo",
+      "fieldType": "Boolean",
+      "fieldValidateRules": ["required"]
+    },
+    {
+      "fieldName": "fechaCreacion",
+      "fieldType": "Instant",
+      "fieldValidateRules": ["required"]
+    },
+    {
+      "fieldName": "usuarioCreacion",
+      "fieldType": "String",
+      "fieldValidateRulesMaxlength": "50",
+      "fieldValidateRules": ["required", "maxlength"]
+    },
+    {
+      "fieldName": "fechaActualizacion",
+      "fieldType": "Instant"
+    },
+    {
+      "fieldName": "usuarioActualizacion",
+      "fieldType": "String",
+      "fieldValidateRulesMaxlength": "50",
+      "fieldValidateRules": ["maxlength"]
+    }
+  ],
+  "relationships": [
+    {
+      "relationshipSide": "left",
+      "relationshipType": "one-to-one",
+      "otherEntityName": "persona",
+      "otherEntityRelationshipName": "medico",
+      "relationshipValidateRules": "required",
+      "relationshipName": "persona",
+      "otherEntityField": "numeroDocumento"
+    },
+    {
+      "relationshipSide": "left",
+      "relationshipType": "one-to-many",
+      "otherEntityName": "medicoEspecialidad",
+      "otherEntityRelationshipName": "medico",
+      "relationshipName": "especialidadAsignada"
+    },
+    {
+      "relationshipSide": "left",
+      "relationshipType": "one-to-many",
+      "otherEntityName": "horarioMedico",
+      "otherEntityRelationshipName": "medico",
+      "relationshipName": "horario"
+    }
+  ],
+  "documentation": "Médico colegiado; puede atender más de una especialidad.",
+  "dto": "mapstruct",
+  "pagination": "pagination",
+  "service": "serviceImpl",
+  "jpaMetamodelFiltering": true,
+  "applications": ["citasync"],
+  "searchEngine": "no"
+}
