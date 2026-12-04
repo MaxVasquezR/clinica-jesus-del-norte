@@ -1,38 +1,17 @@
-using System.ComponentModel.DataAnnotations;
-using ClinicaJesusDelNorte.Web.Models.Common;
 using ClinicaJesusDelNorte.Web.Models.Enums;
 
 namespace ClinicaJesusDelNorte.Web.Models.DTOs;
 
 public class CrearTriajeDto
 {
-    [StringLength(500, ErrorMessage = ValidationMessages.LongitudMaxima)]
     public string? Sintomas { get; set; }
-
-    [StringLength(20, ErrorMessage = ValidationMessages.LongitudMaxima)]
-    [RegularExpression("^[0-9]{2,3}/[0-9]{2,3}$", ErrorMessage = "El campo {0} debe tener el formato 120/80.")]
     public string? PresionArterial { get; set; }
-
-    [Range(30, 250, ErrorMessage = ValidationMessages.Rango)]
     public int? FrecuenciaCardiaca { get; set; }
-
-    [Range(5, 70, ErrorMessage = ValidationMessages.Rango)]
     public int? FrecuenciaRespiratoria { get; set; }
-
-    [Range(0, 100, ErrorMessage = ValidationMessages.Rango)]
     public int? SaturacionOxigeno { get; set; }
-
-    [Range(30, 45, ErrorMessage = ValidationMessages.Rango)]
     public decimal? Temperatura { get; set; }
-
-    [Range(1, 300, ErrorMessage = ValidationMessages.Rango)]
     public decimal? PesoKg { get; set; }
-
-    [Range(30, 250, ErrorMessage = ValidationMessages.Rango)]
     public decimal? TallaCm { get; set; }
-
-    [Required(ErrorMessage = ValidationMessages.Obligatorio)]
-    [EnumDataType(typeof(PrioridadTriaje), ErrorMessage = ValidationMessages.ValorNoPermitido)]
     public PrioridadTriaje Prioridad { get; set; } = PrioridadTriaje.Media;
 }
 
@@ -54,23 +33,14 @@ public class TriajeResponseDto : AuditoriaResponseDto
 
 public class IniciarAtencionDto
 {
-    [StringLength(1000, ErrorMessage = ValidationMessages.LongitudMaxima)]
     public string? Evolucion { get; set; }
-
-    [StringLength(1000, ErrorMessage = ValidationMessages.LongitudMaxima)]
     public string? Tratamiento { get; set; }
 }
 
 public class ActualizarAtencionDto
 {
-    [StringLength(1000, ErrorMessage = ValidationMessages.LongitudMaxima)]
     public string? Evolucion { get; set; }
-
-    [StringLength(1000, ErrorMessage = ValidationMessages.LongitudMaxima)]
     public string? Tratamiento { get; set; }
-
-    [Required(ErrorMessage = ValidationMessages.Obligatorio)]
-    [EnumDataType(typeof(EstadoAtencion), ErrorMessage = ValidationMessages.ValorNoPermitido)]
     public EstadoAtencion Estado { get; set; } = EstadoAtencion.EnCurso;
 }
 
@@ -89,12 +59,8 @@ public class AtencionResponseDto : AuditoriaResponseDto
 
 public class CrearDiagnosticoDto
 {
-    [Range(1, int.MaxValue, ErrorMessage = "Debe indicar un diagnóstico CIE-10 válido.")]
     public int Cie10Id { get; set; }
-
     public bool Principal { get; set; }
-
-    [StringLength(500, ErrorMessage = ValidationMessages.LongitudMaxima)]
     public string? Observacion { get; set; }
 }
 
@@ -111,22 +77,10 @@ public class AtencionDiagnosticoResponseDto : AuditoriaResponseDto
 
 public class CrearRecetaDetalleDto
 {
-    [Required(ErrorMessage = ValidationMessages.Obligatorio)]
-    [StringLength(150, ErrorMessage = ValidationMessages.LongitudMaxima)]
     public string Medicamento { get; set; } = string.Empty;
-
-    [Required(ErrorMessage = ValidationMessages.Obligatorio)]
-    [StringLength(50, ErrorMessage = ValidationMessages.LongitudMaxima)]
     public string Dosis { get; set; } = string.Empty;
-
-    [Required(ErrorMessage = ValidationMessages.Obligatorio)]
-    [StringLength(50, ErrorMessage = ValidationMessages.LongitudMaxima)]
     public string Frecuencia { get; set; } = string.Empty;
-
-    [Range(1, 365, ErrorMessage = ValidationMessages.Rango)]
     public int DuracionDias { get; set; }
-
-    [StringLength(500, ErrorMessage = ValidationMessages.LongitudMaxima)]
     public string? Indicaciones { get; set; }
 }
 
@@ -141,42 +95,14 @@ public class RecetaDetalleResponseDto : AuditoriaResponseDto
     public string? Indicaciones { get; set; }
 }
 
-public class CrearPagoDto : IValidatableObject
+public class CrearPagoDto
 {
-    [Range(0.01, 99999.99, ErrorMessage = "El monto debe ser mayor a 0.")]
     public decimal MontoTotal { get; set; }
-
-    [Required(ErrorMessage = ValidationMessages.Obligatorio)]
-    [EnumDataType(typeof(MetodoPago), ErrorMessage = ValidationMessages.ValorNoPermitido)]
     public MetodoPago MetodoPago { get; set; }
-
-    [StringLength(40, ErrorMessage = ValidationMessages.LongitudMaxima)]
     public string? NumeroOperacion { get; set; }
-
-    [EnumDataType(typeof(TipoComprobante), ErrorMessage = ValidationMessages.ValorNoPermitido)]
     public TipoComprobante TipoComprobante { get; set; } = TipoComprobante.Boleta;
-
-    [RegularExpression("^(10|15|17|20)[0-9]{9}$", ErrorMessage = "El campo {0} debe ser un RUC de 11 dígitos que empiece en 10, 15, 17 o 20.")]
     public string? RucCliente { get; set; }
-
-    [StringLength(150, ErrorMessage = ValidationMessages.LongitudMaxima)]
     public string? RazonSocialCliente { get; set; }
-
-    public IEnumerable<ValidationResult> Validate(ValidationContext validationContext)
-    {
-        if (MetodoPago != MetodoPago.Efectivo && string.IsNullOrWhiteSpace(NumeroOperacion))
-        {
-            yield return new ValidationResult("El número de operación es obligatorio salvo en pagos en efectivo.", [nameof(NumeroOperacion)]);
-        }
-
-        if (TipoComprobante == TipoComprobante.Factura)
-        {
-            if (string.IsNullOrWhiteSpace(RucCliente))
-                yield return new ValidationResult("El RUC del cliente es obligatorio en una factura.", [nameof(RucCliente)]);
-            if (string.IsNullOrWhiteSpace(RazonSocialCliente))
-                yield return new ValidationResult("La razón social del cliente es obligatoria en una factura.", [nameof(RazonSocialCliente)]);
-        }
-    }
 }
 
 /// <summary>
@@ -184,12 +110,7 @@ public class CrearPagoDto : IValidatableObject
 /// </summary>
 public class CambiarEstadoPagoDto
 {
-    [Required(ErrorMessage = ValidationMessages.Obligatorio)]
-    [EnumDataType(typeof(EstadoPago), ErrorMessage = ValidationMessages.ValorNoPermitido)]
     public EstadoPago Estado { get; set; }
-
-    [Required(ErrorMessage = "El motivo es obligatorio.")]
-    [StringLength(300, MinimumLength = 5, ErrorMessage = ValidationMessages.LongitudRango)]
     public string Motivo { get; set; } = string.Empty;
 }
 

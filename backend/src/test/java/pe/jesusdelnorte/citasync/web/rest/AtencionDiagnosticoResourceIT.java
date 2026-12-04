@@ -260,7 +260,6 @@ class AtencionDiagnosticoResourceIT {
             .andExpect(jsonPath("$.[*].observacion").value(hasItem(DEFAULT_OBSERVACION)));
     }
 
-    @SuppressWarnings({ "unchecked" })
     void getAllAtencionDiagnosticosWithEagerRelationshipsIsEnabled() throws Exception {
         when(atencionDiagnosticoServiceMock.findAllWithEagerRelationships()).thenReturn(new ArrayList<>());
 
@@ -269,7 +268,6 @@ class AtencionDiagnosticoResourceIT {
         verify(atencionDiagnosticoServiceMock, times(1)).findAllWithEagerRelationships();
     }
 
-    @SuppressWarnings({ "unchecked" })
     void getAllAtencionDiagnosticosWithEagerRelationshipsIsNotEnabled() throws Exception {
         when(atencionDiagnosticoServiceMock.findAllWithEagerRelationships()).thenReturn(new ArrayList<>());
 

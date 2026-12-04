@@ -397,7 +397,6 @@ class PagoTransaccionResourceIT {
             .andExpect(jsonPath("$.[*].fechaHoraPago").value(hasItem(DEFAULT_FECHA_HORA_PAGO.toString())));
     }
 
-    @SuppressWarnings({ "unchecked" })
     void getAllPagoTransaccionsWithEagerRelationshipsIsEnabled() throws Exception {
         when(pagoTransaccionServiceMock.findAllWithEagerRelationships()).thenReturn(new ArrayList<>());
 
@@ -406,7 +405,6 @@ class PagoTransaccionResourceIT {
         verify(pagoTransaccionServiceMock, times(1)).findAllWithEagerRelationships();
     }
 
-    @SuppressWarnings({ "unchecked" })
     void getAllPagoTransaccionsWithEagerRelationshipsIsNotEnabled() throws Exception {
         when(pagoTransaccionServiceMock.findAllWithEagerRelationships()).thenReturn(new ArrayList<>());
 

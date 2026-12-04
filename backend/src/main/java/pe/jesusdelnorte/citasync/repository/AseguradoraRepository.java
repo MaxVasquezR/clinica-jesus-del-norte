@@ -7,7 +7,6 @@ import pe.jesusdelnorte.citasync.domain.Aseguradora;
 /**
  * Spring Data JPA repository for the Aseguradora entity.
  */
-@SuppressWarnings("unused")
 @Repository
 public interface AseguradoraRepository extends JpaRepository<Aseguradora, Long> {
     boolean existsByNombre(String nombre);

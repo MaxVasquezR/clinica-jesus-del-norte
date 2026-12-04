@@ -30,7 +30,6 @@ import pe.jesusdelnorte.citasync.IntegrationTest;
 import pe.jesusdelnorte.citasync.domain.CitaMedica;
 import pe.jesusdelnorte.citasync.domain.HistorialCita;
 import pe.jesusdelnorte.citasync.domain.enumeration.EstadoCita;
-import pe.jesusdelnorte.citasync.domain.enumeration.EstadoCita;
 import pe.jesusdelnorte.citasync.repository.HistorialCitaRepository;
 import pe.jesusdelnorte.citasync.security.AuthoritiesConstants;
 import pe.jesusdelnorte.citasync.service.HistorialCitaService;
@@ -244,7 +243,6 @@ class HistorialCitaResourceIT {
             .andExpect(jsonPath("$.[*].observacion").value(hasItem(DEFAULT_OBSERVACION)));
     }
 
-    @SuppressWarnings({ "unchecked" })
     void getAllHistorialCitasWithEagerRelationshipsIsEnabled() throws Exception {
         when(historialCitaServiceMock.findAllWithEagerRelationships()).thenReturn(new ArrayList<>());
 
@@ -253,7 +251,6 @@ class HistorialCitaResourceIT {
         verify(historialCitaServiceMock, times(1)).findAllWithEagerRelationships();
     }
 
-    @SuppressWarnings({ "unchecked" })
     void getAllHistorialCitasWithEagerRelationshipsIsNotEnabled() throws Exception {
         when(historialCitaServiceMock.findAllWithEagerRelationships()).thenReturn(new ArrayList<>());
 

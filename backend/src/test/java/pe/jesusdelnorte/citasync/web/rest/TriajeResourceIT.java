@@ -304,7 +304,6 @@ class TriajeResourceIT {
             .andExpect(jsonPath("$.[*].prioridad").value(hasItem(TestUtil.jsonEnum(DEFAULT_PRIORIDAD))));
     }
 
-    @SuppressWarnings({ "unchecked" })
     void getAllTriajesWithEagerRelationshipsIsEnabled() throws Exception {
         when(triajeServiceMock.findAllWithEagerRelationships()).thenReturn(new ArrayList<>());
 
@@ -313,7 +312,6 @@ class TriajeResourceIT {
         verify(triajeServiceMock, times(1)).findAllWithEagerRelationships();
     }
 
-    @SuppressWarnings({ "unchecked" })
     void getAllTriajesWithEagerRelationshipsIsNotEnabled() throws Exception {
         when(triajeServiceMock.findAllWithEagerRelationships()).thenReturn(new ArrayList<>());
 

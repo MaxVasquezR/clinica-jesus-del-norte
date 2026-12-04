@@ -350,18 +350,16 @@ class UsuarioResourceIT {
             .andExpect(jsonPath("$.[*].refreshTokenExpira").value(hasItem(DEFAULT_REFRESH_TOKEN_EXPIRA.toString())));
     }
 
-    @SuppressWarnings({ "unchecked" })
     void getAllUsuariosWithEagerRelationshipsIsEnabled() throws Exception {
-        when(usuarioServiceMock.findAllWithEagerRelationships(any())).thenReturn(new PageImpl(new ArrayList<>()));
+        when(usuarioServiceMock.findAllWithEagerRelationships(any())).thenReturn(new PageImpl<>(new ArrayList<>()));
 
         restUsuarioMockMvc.perform(get(ENTITY_API_URL + "?eagerload=true")).andExpect(status().isOk());
 
         verify(usuarioServiceMock, times(1)).findAllWithEagerRelationships(any());
     }
 
-    @SuppressWarnings({ "unchecked" })
     void getAllUsuariosWithEagerRelationshipsIsNotEnabled() throws Exception {
-        when(usuarioServiceMock.findAllWithEagerRelationships(any())).thenReturn(new PageImpl(new ArrayList<>()));
+        when(usuarioServiceMock.findAllWithEagerRelationships(any())).thenReturn(new PageImpl<>(new ArrayList<>()));
 
         restUsuarioMockMvc.perform(get(ENTITY_API_URL + "?eagerload=false")).andExpect(status().isOk());
         verify(usuarioRepositoryMock, times(1)).findAll(any(Pageable.class));

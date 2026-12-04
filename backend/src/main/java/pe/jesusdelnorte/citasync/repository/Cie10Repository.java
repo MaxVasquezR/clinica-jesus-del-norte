@@ -10,7 +10,6 @@ import pe.jesusdelnorte.citasync.domain.Cie10;
 /**
  * Spring Data JPA repository for the Cie10 entity.
  */
-@SuppressWarnings("unused")
 @Repository
 public interface Cie10Repository extends JpaRepository<Cie10, Long>, JpaSpecificationExecutor<Cie10> {
     boolean existsByCodigo(String codigo);

@@ -38,7 +38,7 @@ spring:
     oauth2:
       resourceserver:
         jwt:
-          authority-prefix: ""
+          authority-prefix: ''
           authorities-claim-name: auth
   task:
     execution:

@@ -9,7 +9,7 @@ import pe.jesusdelnorte.citasync.service.dto.PagoTransaccionDTO;
 /**
  * Mapper for the entity {@link PagoTransaccion} and its DTO {@link PagoTransaccionDTO}.
  */
-@Mapper(componentModel = "spring")
+@Mapper(componentModel = "spring", unmappedTargetPolicy = ReportingPolicy.IGNORE)
 public interface PagoTransaccionMapper extends EntityMapper<PagoTransaccionDTO, PagoTransaccion> {
     @Mapping(target = "cita", source = "cita", qualifiedByName = "citaMedicaCodigoCita")
     PagoTransaccionDTO toDto(PagoTransaccion s);

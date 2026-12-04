@@ -11,7 +11,7 @@ import pe.jesusdelnorte.citasync.service.dto.UsuarioDTO;
 /**
  * Mapper for the entity {@link Usuario} and its DTO {@link UsuarioDTO}.
  */
-@Mapper(componentModel = "spring")
+@Mapper(componentModel = "spring", unmappedTargetPolicy = ReportingPolicy.IGNORE)
 public interface UsuarioMapper extends EntityMapper<UsuarioDTO, Usuario> {
     @Mapping(target = "persona", source = "persona", qualifiedByName = "personaNumeroDocumento")
     @Mapping(target = "rol", source = "rol", qualifiedByName = "rolNombre")

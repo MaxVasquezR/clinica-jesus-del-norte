@@ -7,5 +7,5 @@ import pe.jesusdelnorte.citasync.service.dto.PersonaDTO;
 /**
  * Mapper for the entity {@link Persona} and its DTO {@link PersonaDTO}.
  */
-@Mapper(componentModel = "spring")
+@Mapper(componentModel = "spring", unmappedTargetPolicy = ReportingPolicy.IGNORE)
 public interface PersonaMapper extends EntityMapper<PersonaDTO, Persona> {}

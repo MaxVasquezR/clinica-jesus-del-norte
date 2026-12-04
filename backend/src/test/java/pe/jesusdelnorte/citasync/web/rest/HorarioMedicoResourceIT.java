@@ -329,7 +329,6 @@ class HorarioMedicoResourceIT {
             .andExpect(jsonPath("$.[*].activo").value(hasItem(DEFAULT_ACTIVO)));
     }
 
-    @SuppressWarnings({ "unchecked" })
     void getAllHorarioMedicosWithEagerRelationshipsIsEnabled() throws Exception {
         when(horarioMedicoServiceMock.findAllWithEagerRelationships()).thenReturn(new ArrayList<>());
 
@@ -338,7 +337,6 @@ class HorarioMedicoResourceIT {
         verify(horarioMedicoServiceMock, times(1)).findAllWithEagerRelationships();
     }
 
-    @SuppressWarnings({ "unchecked" })
     void getAllHorarioMedicosWithEagerRelationshipsIsNotEnabled() throws Exception {
         when(horarioMedicoServiceMock.findAllWithEagerRelationships()).thenReturn(new ArrayList<>());
 

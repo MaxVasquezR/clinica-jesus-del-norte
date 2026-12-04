@@ -6,8 +6,6 @@ import java.security.Principal;
 import java.util.Map;
 import java.util.Set;
 import java.util.stream.Collectors;
-import org.slf4j.Logger;
-import org.slf4j.LoggerFactory;
 import org.springframework.security.authentication.AbstractAuthenticationToken;
 import org.springframework.security.core.GrantedAuthority;
 import org.springframework.security.oauth2.server.resource.authentication.JwtAuthenticationToken;
@@ -19,8 +17,6 @@ import pe.jesusdelnorte.citasync.security.SecurityUtils;
 @RestController
 @RequestMapping("/api")
 public class AccountResource {
-
-    private static final Logger LOG = LoggerFactory.getLogger(AccountResource.class);
 
     private static class AccountResourceException extends RuntimeException {
 
@@ -48,7 +44,7 @@ public class AccountResource {
         }
     }
 
-    private static class UserVM {
+    public static class UserVM {
 
         private String login;
         private Set<String> authorities;

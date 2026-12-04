@@ -9,7 +9,6 @@ import pe.jesusdelnorte.citasync.domain.enumeration.TipoDocumento;
 /**
  * Spring Data JPA repository for the Persona entity.
  */
-@SuppressWarnings("unused")
 @Repository
 public interface PersonaRepository extends JpaRepository<Persona, Long> {
     Optional<Persona> findOneByTipoDocumentoAndNumeroDocumento(TipoDocumento tipoDocumento, String numeroDocumento);

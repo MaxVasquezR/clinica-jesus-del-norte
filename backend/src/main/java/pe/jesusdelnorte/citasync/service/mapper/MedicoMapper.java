@@ -9,7 +9,7 @@ import pe.jesusdelnorte.citasync.service.dto.PersonaDTO;
 /**
  * Mapper for the entity {@link Medico} and its DTO {@link MedicoDTO}.
  */
-@Mapper(componentModel = "spring")
+@Mapper(componentModel = "spring", unmappedTargetPolicy = ReportingPolicy.IGNORE)
 public interface MedicoMapper extends EntityMapper<MedicoDTO, Medico> {
     @Mapping(target = "persona", source = "persona", qualifiedByName = "personaNumeroDocumento")
     MedicoDTO toDto(Medico s);

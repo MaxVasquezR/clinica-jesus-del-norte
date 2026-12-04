@@ -1,5 +1,3 @@
-using System.ComponentModel.DataAnnotations;
-using ClinicaJesusDelNorte.Web.Models.Common;
 using ClinicaJesusDelNorte.Web.Models.Enums;
 
 namespace ClinicaJesusDelNorte.Web.Models.DTOs;
@@ -9,28 +7,12 @@ namespace ClinicaJesusDelNorte.Web.Models.DTOs;
 /// </summary>
 public class ActualizarPersonaDto
 {
-    [Required(ErrorMessage = ValidationMessages.Obligatorio)]
-    [StringLength(100, MinimumLength = 2, ErrorMessage = ValidationMessages.LongitudRango)]
     public string Nombres { get; set; } = string.Empty;
-
-    [Required(ErrorMessage = ValidationMessages.Obligatorio)]
-    [StringLength(100, MinimumLength = 2, ErrorMessage = ValidationMessages.LongitudRango)]
     public string Apellidos { get; set; } = string.Empty;
-
     public DateTime? FechaNacimiento { get; set; }
-
-    [EnumDataType(typeof(Sexo), ErrorMessage = ValidationMessages.ValorNoPermitido)]
     public Sexo? Sexo { get; set; }
-
-    [StringLength(20, ErrorMessage = ValidationMessages.LongitudMaxima)]
-    [RegularExpression(@"^\+?[0-9]{7,15}$", ErrorMessage = ValidationMessages.Telefono)]
     public string? Telefono { get; set; }
-
-    [EmailAddress(ErrorMessage = ValidationMessages.Correo)]
-    [StringLength(120, ErrorMessage = ValidationMessages.LongitudMaxima)]
     public string? Email { get; set; }
-
-    [StringLength(200, ErrorMessage = ValidationMessages.LongitudMaxima)]
     public string? Direccion { get; set; }
 }
 
@@ -39,12 +21,7 @@ public class ActualizarPersonaDto
 /// </summary>
 public class DatosPersonaDto : ActualizarPersonaDto
 {
-    [Required(ErrorMessage = "El tipo de documento es obligatorio.")]
-    [EnumDataType(typeof(TipoDocumento), ErrorMessage = ValidationMessages.ValorNoPermitido)]
     public TipoDocumento TipoDocumento { get; set; }
-
-    [Required(ErrorMessage = "El número de documento es obligatorio.")]
-    [StringLength(15, MinimumLength = 5, ErrorMessage = "El número de documento debe tener entre 5 y 15 caracteres.")]
     public string NumeroDocumento { get; set; } = string.Empty;
 }
 

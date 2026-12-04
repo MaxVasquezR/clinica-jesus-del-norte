@@ -1,58 +1,14 @@
-using System.ComponentModel.DataAnnotations;
-using ClinicaJesusDelNorte.Web.Models.Common;
 using ClinicaJesusDelNorte.Web.Models.Enums;
 
 namespace ClinicaJesusDelNorte.Web.Models.DTOs;
 
-public class CrearPacienteDto : IValidatableObject
+public class CrearPacienteDto
 {
-    [Required(ErrorMessage = ValidationMessages.Obligatorio)]
     public DatosPersonaDto Persona { get; set; } = new();
-
-    [Range(1, int.MaxValue, ErrorMessage = "Debe indicar una aseguradora válida.")]
     public int? AseguradoraId { get; set; }
-
-    [StringLength(40, ErrorMessage = ValidationMessages.LongitudMaxima)]
     public string? NumeroPoliza { get; set; }
-
-    [StringLength(500, ErrorMessage = ValidationMessages.LongitudMaxima)]
     public string? Alergias { get; set; }
-
     public bool Activo { get; set; } = true;
-
-    public IEnumerable<ValidationResult> Validate(ValidationContext validationContext) =>
-        PacienteReglas.Poliza(AseguradoraId, NumeroPoliza);
-}
-
-public class ActualizarPacienteDto : IValidatableObject
-{
-    [Required(ErrorMessage = ValidationMessages.Obligatorio)]
-    public ActualizarPersonaDto Persona { get; set; } = new();
-
-    [Range(1, int.MaxValue, ErrorMessage = "Debe indicar una aseguradora válida.")]
-    public int? AseguradoraId { get; set; }
-
-    [StringLength(40, ErrorMessage = ValidationMessages.LongitudMaxima)]
-    public string? NumeroPoliza { get; set; }
-
-    [StringLength(500, ErrorMessage = ValidationMessages.LongitudMaxima)]
-    public string? Alergias { get; set; }
-
-    public bool Activo { get; set; } = true;
-
-    public IEnumerable<ValidationResult> Validate(ValidationContext validationContext) =>
-        PacienteReglas.Poliza(AseguradoraId, NumeroPoliza);
-}
-
-internal static class PacienteReglas
-{
-    public static IEnumerable<ValidationResult> Poliza(int? aseguradoraId, string? numeroPoliza)
-    {
-        if (aseguradoraId.HasValue && string.IsNullOrWhiteSpace(numeroPoliza))
-        {
-            yield return new ValidationResult("El número de póliza es obligatorio si el paciente tiene aseguradora.", [nameof(numeroPoliza)]);
-        }
-    }
 }
 
 public class PacienteResponseDto : AuditoriaResponseDto

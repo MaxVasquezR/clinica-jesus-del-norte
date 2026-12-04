@@ -9,7 +9,7 @@ import pe.jesusdelnorte.citasync.service.dto.HistorialCitaDTO;
 /**
  * Mapper for the entity {@link HistorialCita} and its DTO {@link HistorialCitaDTO}.
  */
-@Mapper(componentModel = "spring")
+@Mapper(componentModel = "spring", unmappedTargetPolicy = ReportingPolicy.IGNORE)
 public interface HistorialCitaMapper extends EntityMapper<HistorialCitaDTO, HistorialCita> {
     @Mapping(target = "cita", source = "cita", qualifiedByName = "citaMedicaCodigoCita")
     HistorialCitaDTO toDto(HistorialCita s);

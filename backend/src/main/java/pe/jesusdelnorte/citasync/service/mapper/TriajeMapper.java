@@ -9,7 +9,7 @@ import pe.jesusdelnorte.citasync.service.dto.TriajeDTO;
 /**
  * Mapper for the entity {@link Triaje} and its DTO {@link TriajeDTO}.
  */
-@Mapper(componentModel = "spring")
+@Mapper(componentModel = "spring", unmappedTargetPolicy = ReportingPolicy.IGNORE)
 public interface TriajeMapper extends EntityMapper<TriajeDTO, Triaje> {
     @Mapping(target = "cita", source = "cita", qualifiedByName = "citaMedicaCodigoCita")
     TriajeDTO toDto(Triaje s);

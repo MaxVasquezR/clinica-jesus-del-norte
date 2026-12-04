@@ -33,7 +33,7 @@ public class ClinicaWebConfiguration implements WebMvcConfigurer {
         registry.addConverterFactory(new EnumFlexibleConverterFactory());
     }
 
-    @SuppressWarnings({ "rawtypes", "unchecked" })
+    @SuppressWarnings("rawtypes")
     private static final class EnumFlexibleConverterFactory implements ConverterFactory<String, Enum> {
 
         @Override

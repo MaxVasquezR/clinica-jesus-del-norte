@@ -9,7 +9,7 @@ import pe.jesusdelnorte.citasync.service.dto.MedicoDTO;
 /**
  * Mapper for the entity {@link HorarioMedico} and its DTO {@link HorarioMedicoDTO}.
  */
-@Mapper(componentModel = "spring")
+@Mapper(componentModel = "spring", unmappedTargetPolicy = ReportingPolicy.IGNORE)
 public interface HorarioMedicoMapper extends EntityMapper<HorarioMedicoDTO, HorarioMedico> {
     @Mapping(target = "medico", source = "medico", qualifiedByName = "medicoCodigoColegiatura")
     HorarioMedicoDTO toDto(HorarioMedico s);

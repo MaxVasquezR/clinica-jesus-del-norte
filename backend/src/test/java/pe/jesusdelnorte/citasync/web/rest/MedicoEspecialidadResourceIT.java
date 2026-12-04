@@ -254,7 +254,6 @@ class MedicoEspecialidadResourceIT {
             .andExpect(jsonPath("$.[*].activo").value(hasItem(DEFAULT_ACTIVO)));
     }
 
-    @SuppressWarnings({ "unchecked" })
     void getAllMedicoEspecialidadsWithEagerRelationshipsIsEnabled() throws Exception {
         when(medicoEspecialidadServiceMock.findAllWithEagerRelationships()).thenReturn(new ArrayList<>());
 
@@ -263,7 +262,6 @@ class MedicoEspecialidadResourceIT {
         verify(medicoEspecialidadServiceMock, times(1)).findAllWithEagerRelationships();
     }
 
-    @SuppressWarnings({ "unchecked" })
     void getAllMedicoEspecialidadsWithEagerRelationshipsIsNotEnabled() throws Exception {
         when(medicoEspecialidadServiceMock.findAllWithEagerRelationships()).thenReturn(new ArrayList<>());
 

@@ -6,7 +6,6 @@ import java.io.Serializable;
 import java.time.Instant;
 import java.util.Objects;
 import pe.jesusdelnorte.citasync.domain.enumeration.EstadoCita;
-import pe.jesusdelnorte.citasync.domain.enumeration.EstadoCita;
 
 /**
  * A DTO for the {@link pe.jesusdelnorte.citasync.domain.HistorialCita} entity.

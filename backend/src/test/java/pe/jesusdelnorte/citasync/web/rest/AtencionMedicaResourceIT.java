@@ -272,7 +272,6 @@ class AtencionMedicaResourceIT {
             .andExpect(jsonPath("$.[*].estado").value(hasItem(TestUtil.jsonEnum(DEFAULT_ESTADO))));
     }
 
-    @SuppressWarnings({ "unchecked" })
     void getAllAtencionMedicasWithEagerRelationshipsIsEnabled() throws Exception {
         when(atencionMedicaServiceMock.findAllWithEagerRelationships()).thenReturn(new ArrayList<>());
 
@@ -281,7 +280,6 @@ class AtencionMedicaResourceIT {
         verify(atencionMedicaServiceMock, times(1)).findAllWithEagerRelationships();
     }
 
-    @SuppressWarnings({ "unchecked" })
     void getAllAtencionMedicasWithEagerRelationshipsIsNotEnabled() throws Exception {
         when(atencionMedicaServiceMock.findAllWithEagerRelationships()).thenReturn(new ArrayList<>());
 

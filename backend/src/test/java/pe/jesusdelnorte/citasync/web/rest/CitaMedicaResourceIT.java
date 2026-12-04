@@ -364,18 +364,16 @@ class CitaMedicaResourceIT {
             .andExpect(jsonPath("$.[*].observacionCancelacion").value(hasItem(DEFAULT_OBSERVACION_CANCELACION)));
     }
 
-    @SuppressWarnings({ "unchecked" })
     void getAllCitaMedicasWithEagerRelationshipsIsEnabled() throws Exception {
-        when(citaMedicaServiceMock.findAllWithEagerRelationships(any())).thenReturn(new PageImpl(new ArrayList<>()));
+        when(citaMedicaServiceMock.findAllWithEagerRelationships(any())).thenReturn(new PageImpl<>(new ArrayList<>()));
 
         restCitaMedicaMockMvc.perform(get(ENTITY_API_URL + "?eagerload=true")).andExpect(status().isOk());
 
         verify(citaMedicaServiceMock, times(1)).findAllWithEagerRelationships(any());
     }
 
-    @SuppressWarnings({ "unchecked" })
     void getAllCitaMedicasWithEagerRelationshipsIsNotEnabled() throws Exception {
-        when(citaMedicaServiceMock.findAllWithEagerRelationships(any())).thenReturn(new PageImpl(new ArrayList<>()));
+        when(citaMedicaServiceMock.findAllWithEagerRelationships(any())).thenReturn(new PageImpl<>(new ArrayList<>()));
 
         restCitaMedicaMockMvc.perform(get(ENTITY_API_URL + "?eagerload=false")).andExpect(status().isOk());
         verify(citaMedicaRepositoryMock, times(1)).findAll(any(Pageable.class));
