@@ -1,19 +1,17 @@
 # Clínica Jesús del Norte - CitaSync
 
-Sistema de citas médicas para la Clínica Jesús del Norte.
+Sistema de citas médicas para la Clínica Jesús del Norte. Proyecto final del curso Desarrollo de Servicios Web (IDAT, 2026).
 
-- **Backend:** **Java con Spring Boot y JHipster**, mediante una **API REST** con seguridad JWT por roles. JHipster genera el proyecto desde el modelo JDL, guarda los datos en su base **H2** (visible en http://localhost:9999/h2-console) y con **Liquibase** crea las tablas y carga los datos de ejemplo.
-- **Frontend:** **Blazor con C#, HTML y CSS**, para el personal de la clínica. Consume la API REST de JHipster y no tiene base de datos propia.
-- **Interfaz de JHipster:** la página de inicio de JHipster (Angular) en http://localhost:9999, con el CRUD de las 17 entidades para el administrador.
+- **Backend:** **Java con Spring Boot y JHipster**, mediante una **API REST** con seguridad JWT por roles. JHipster genera el proyecto desde el modelo JDL, guarda los datos en su base **H2** y con **Liquibase** crea las tablas y carga los datos de ejemplo.
+- **Interfaz web de JHipster:** la interfaz Angular que genera JHipster, servida por el mismo backend: página de inicio, CRUD de las 17 entidades y menú de administración (incluida la consola H2).
+- **Frontend:** **Blazor con C#, HTML y CSS**, para el trabajo diario del personal de la clínica. Consume la API REST de JHipster y no tiene base de datos propia.
 
-| Capa | Tecnologías | Carpeta | Dirección |
-|------|-------------|---------|-----------|
-| Backend | Java 21, Spring Boot y JHipster; API REST con JWT | `backend` | http://localhost:9999/api |
-| Interfaz JHipster | Angular generado por JHipster | `backend/src/main/webapp` | http://localhost:9999 |
+| Componente | Tecnologías | Carpeta | Dirección |
+|------------|-------------|---------|-----------|
+| Backend (API REST) | Java 21, Spring Boot y JHipster; JWT | `backend` | http://localhost:9999/api |
+| Interfaz web de JHipster | Angular generado por JHipster | `backend/src/main/webapp` | http://localhost:9999 |
 | Base de datos | H2 (dentro de JHipster), creada con Liquibase | `backend/h2db` | http://localhost:9999/h2-console |
 | Frontend | Blazor con C#, HTML y CSS | `frontend` | http://localhost:5080 |
-
-Proyecto final del curso Desarrollo de Servicios Web (IDAT, 2026).
 
 ## Integrantes
 
@@ -29,34 +27,45 @@ Repositorio: https://github.com/MaxVasquezR/clinica-jesus-del-norte
 
 ## Contenido
 
-1. [Proceso resumido](#proceso-resumido)
-2. [Requisitos](#requisitos)
-3. [Comandos de ejecución](#comandos-de-ejecución)
-4. [Usuarios y contraseñas](#usuarios-y-contraseñas)
-5. [Datos de ejemplo en la base](#datos-de-ejemplo-en-la-base)
-6. [Escenarios para probar](#escenarios-para-probar)
-7. [Dónde están los datos](#dónde-están-los-datos)
-8. [Arquitectura](#arquitectura)
-9. [Modelo de datos](#modelo-de-datos)
-10. [Flujo de la cita y reglas](#flujo-de-la-cita-y-reglas)
-11. [Seguridad](#seguridad)
-12. [Endpoints](#endpoints)
-13. [Pruebas con Postman](#pruebas-con-postman) y [pruebas automáticas de JHipster](#pruebas-automáticas-de-jhipster)
-14. [Capturas](#capturas)
-15. [Estructura del proyecto](#estructura-del-proyecto)
-16. [Problemas frecuentes](#problemas-frecuentes)
+**Usar el sistema**
 
-## Proceso resumido
+1. [Descripción](#descripción)
+2. [Requisitos](#requisitos)
+3. [Cómo levantar el proyecto](#cómo-levantar-el-proyecto)
+4. [Direcciones del sistema](#direcciones-del-sistema)
+5. [Usuarios y contraseñas](#usuarios-y-contraseñas)
+6. [Recorrido por las interfaces](#recorrido-por-las-interfaces)
+7. [Datos de prueba](#datos-de-prueba)
+8. [Escenarios para probar](#escenarios-para-probar)
+
+**Cómo está hecho**
+
+9. [Arquitectura](#arquitectura)
+10. [Modelo de datos](#modelo-de-datos)
+11. [Flujo de la cita y reglas](#flujo-de-la-cita-y-reglas)
+12. [Seguridad](#seguridad)
+13. [Endpoints](#endpoints)
+
+**Calidad y referencia**
+
+14. [Pruebas](#pruebas)
+15. [Capturas](#capturas)
+16. [Estructura del proyecto](#estructura-del-proyecto)
+17. [Problemas frecuentes](#problemas-frecuentes)
+
+---
+
+## Descripción
 
 ### El negocio
 
 La clínica llevaba sus citas en agendas y hojas de cálculo: había citas cruzadas con el mismo médico, pacientes duplicados y ningún registro de quién reservó, atendió o cobró. CitaSync cubre el recorrido completo del paciente:
 
 ```text
-1. Recepción     registra al paciente, reserva la cita, la confirma y marca la llegada
-2. Enfermería    registra el triaje (signos vitales y prioridad)
-3. Médico        atiende: evolución, diagnósticos CIE-10 y receta; completa la atención
-4. Caja          cobra con boleta o factura; puede anular o reembolsar
+1. Recepción      registra al paciente, reserva la cita, la confirma y marca la llegada
+2. Enfermería     registra el triaje (signos vitales y prioridad)
+3. Médico         atiende: evolución, diagnósticos CIE-10 y receta; completa la atención
+4. Caja           cobra con boleta o factura; puede anular o reembolsar
 5. Administración gestiona médicos, horarios, catálogos, usuarios y reportes
 ```
 
@@ -67,14 +76,15 @@ Cada registro guarda quién lo creó y quién lo modificó (auditoría en las 17
 ```text
 backend/citasync.jdl ──(jhipster jdl)──► Backend JHipster ──(Liquibase)──► Base H2 con 17 tablas y datos de ejemplo
                                            │
-                                           └── API REST + JWT ◄──(HTTP)── Interfaz Blazor (personal de la clínica)
+                                           ├── API REST + JWT ◄──(HTTP)── Interfaz Blazor (personal de la clínica)
+                                           └── Interfaz web de JHipster (Angular, http://localhost:9999)
 ```
 
 1. El modelo de datos (17 entidades, 10 enumeraciones y la configuración de la aplicación) está en [`backend/citasync.jdl`](backend/citasync.jdl).
-2. JHipster genera desde ese archivo el backend completo: entidades JPA, repositorios, servicios, la API CRUD y los changelogs de Liquibase.
-3. Sobre lo generado se agregaron las reglas de la clínica (horarios, flujo de la cita, pagos), el inicio de sesión con las tablas `usuario` y `rol`, y la API que usa la interfaz.
+2. JHipster genera desde ese archivo el backend completo: entidades JPA, repositorios, servicios, la API CRUD, los changelogs de Liquibase y la interfaz web en Angular (`clientFramework angular`).
+3. Sobre lo generado se agregaron las reglas de la clínica (horarios, flujo de la cita, pagos), el inicio de sesión con las tablas `usuario` y `rol`, y la API que usa Blazor.
 4. Al arrancar JHipster por primera vez, Liquibase crea la base H2 y carga los datos de ejemplo de la clínica.
-5. Blazor muestra las pantallas y hace todas sus lecturas y escrituras en la API de JHipster.
+5. Blazor muestra las pantallas de la clínica y hace todas sus lecturas y escrituras en la API de JHipster.
 
 ## Requisitos
 
@@ -83,21 +93,30 @@ backend/citasync.jdl ──(jhipster jdl)──► Backend JHipster ──(Liqui
 | Java JDK | 21 | Ejecutar el backend JHipster | `java -version` |
 | .NET SDK | 9 o 10 | Ejecutar la interfaz Blazor | `dotnet --version` |
 | Node.js (opcional) | 20 o superior | Correr las pruebas de Postman con Newman | `node --version` |
+| Conexión a internet | Solo la primera vez | Maven descarga las dependencias, Node y los paquetes de la interfaz de JHipster | - |
 
-No hace falta instalar ninguna base de datos: H2 viene dentro de JHipster. Maven tampoco: el proyecto trae `mvnw`, que lo descarga solo.
+No hace falta instalar ninguna base de datos: H2 viene dentro de JHipster. Maven tampoco: el proyecto trae `mvnw`, que lo descarga solo. Node para compilar la interfaz de JHipster lo descarga Maven dentro de `backend/target`.
 
-Para instalar el JDK 21 en Windows: `winget install EclipseAdoptium.Temurin.21.JDK` (o descargarlo de https://adoptium.net). Después hay que abrir una terminal nueva.
+Para instalar el JDK 21:
 
-## Comandos de ejecución
+| Sistema | Comando |
+|---------|---------|
+| Windows | `winget install EclipseAdoptium.Temurin.21.JDK` (o descargarlo de https://adoptium.net) |
+| Ubuntu / WSL | `sudo apt install openjdk-21-jdk` |
+| macOS | `brew install openjdk@21` |
 
-Se levantan dos programas, cada uno en su propia terminal y en este orden: **primero JHipster (backend), después Blazor (interfaz)**.
+Después de instalarlo hay que abrir una terminal nueva.
+
+## Cómo levantar el proyecto
+
+Se levantan dos programas, cada uno en su propia terminal y en este orden: **primero JHipster (backend), después Blazor (frontend)**.
 
 **Antes de copiar, fíjese en qué terminal está**, porque los comandos de una no funcionan en la otra:
 
 | Si el prompt se ve así | Está en | Use la sección |
 |------------------------|---------|----------------|
 | `PS C:\Users\nombre>` | PowerShell de Windows | [En Windows (PowerShell)](#en-windows-powershell) |
-| `usuario@PC:~$` | bash (Linux, macOS o **WSL**) | [En Linux, macOS o WSL](#en-linux-macos-o-wsl-terminal-bash) |
+| `usuario@PC:~$` | bash (Linux, macOS o **WSL**) | [En Linux, macOS o WSL (bash)](#en-linux-macos-o-wsl-bash) |
 
 En bash, `.\mvnw.cmd` falla ("command not found"): ahí se escribe `./mvnw`. Java debe estar instalado en el mismo sistema donde se ejecuta JHipster: si el JDK 21 está en WSL y no en Windows, use la sección de Linux dentro de WSL.
 
@@ -110,12 +129,6 @@ java -version        # debe decir 21
 dotnet --version     # debe decir 9.x o 10.x
 ```
 
-Si `java` no se reconoce, instalar el JDK 21 y cerrar y abrir PowerShell:
-
-```powershell
-winget install EclipseAdoptium.Temurin.21.JDK
-```
-
 **Paso 2. Clonar el repositorio** (solo la primera vez)
 
 ```powershell
@@ -123,66 +136,23 @@ git clone https://github.com/MaxVasquezR/clinica-jesus-del-norte.git
 cd clinica-jesus-del-norte
 ```
 
-**Paso 3. Levantar el backend** (carpeta `backend`, terminal 1, se deja abierta)
+**Paso 3. Levantar el backend** (terminal 1, se deja abierta)
 
 ```powershell
 cd backend
 .\mvnw.cmd
 ```
 
-La primera vez Maven descarga las dependencias, y también Node y los paquetes de la interfaz de JHipster dentro de `backend/target` (varios minutos, con internet). Está listo cuando aparece `Application 'citasync' is running!`. En ese momento Liquibase ya creó la base con los datos de ejemplo, y en **http://localhost:9999** se ve la página de inicio de JHipster (iniciar sesión con `admin` / `CitaSync2026` para ver el menú **Entidades**).
-
-**Paso 4. Levantar el frontend** (carpeta `frontend`, terminal 2: abrir otra ventana de PowerShell)
+**Paso 4. Levantar el frontend** (terminal 2: abrir otra ventana de PowerShell)
 
 ```powershell
 cd clinica-jesus-del-norte\frontend
 dotnet run
 ```
 
-Está lista cuando aparece `Now listening on: http://localhost:5080`. También se puede abrir `frontend/ClinicaJesusDelNorte.slnx` en Visual Studio y ejecutar el perfil `http`.
+También se puede abrir `frontend/ClinicaJesusDelNorte.slnx` en Visual Studio y ejecutar el perfil `http`.
 
-**Paso 5. Abrir el sistema (interfaz Blazor)**
-
-En el navegador: **http://localhost:5080**. Iniciar sesión, por ejemplo, con usuario `recepcion` y contraseña `CitaSync2026` (todos los usuarios están en la sección [Usuarios y contraseñas](#usuarios-y-contraseñas)).
-
-**Paso 6. Ver la base de datos (consola H2 de JHipster)**
-
-Con JHipster encendido, abrir **http://localhost:9999/h2-console** y llenar así:
-
-| Campo | Valor |
-|-------|-------|
-| Saved Settings | `CitaSync - base H2 de JHipster` (ya viene seleccionado) |
-| JDBC URL | `jdbc:h2:file:./h2db/citasync` |
-| User Name | `citasync` |
-| Password | *(vacío)* |
-
-Pulsar **Connect**. A la izquierda aparecen las 17 tablas; al hacer clic en una (por ejemplo `CITA_MEDICA`) se escribe su `SELECT` y con **Run** se ven los datos. También se puede escribir una consulta:
-
-```sql
-SELECT codigo_cita, estado, usuario_creacion, usuario_actualizacion FROM cita_medica ORDER BY id;
-```
-
-**Paso 7. Probar la API (Swagger de JHipster)**
-
-Abrir **http://localhost:9999/swagger-ui/index.html**. Ejecutar `POST /api/auth/login` con `{ "username": "admin", "contrasena": "CitaSync2026" }`, copiar el `token` de la respuesta, pulsar **Authorize** y pegarlo. Desde ahí se puede probar cualquier endpoint.
-
-**Paso 8. Detener todo:** `Ctrl + C` en cada terminal (primero Blazor, luego JHipster).
-
-**Volver a los datos iniciales** (con JHipster detenido, desde la carpeta `clinica-jesus-del-norte`):
-
-```powershell
-Remove-Item -Recurse -Force backend\h2db
-```
-
-Al volver a ejecutar el paso 3 la base se crea de nuevo con los datos de ejemplo.
-
-**Correr las pruebas de Postman** (con JHipster encendido y la base recién creada, desde la carpeta `clinica-jesus-del-norte`):
-
-```powershell
-npx newman run postman\CitaSync_API_Tests.json
-```
-
-### En Linux, macOS o WSL (terminal bash)
+### En Linux, macOS o WSL (bash)
 
 **Paso 1. Comprobar los requisitos**
 
@@ -191,8 +161,6 @@ java -version        # debe decir 21
 dotnet --version     # debe decir 9.x o 10.x
 ```
 
-Si falta Java, instalar el JDK 21 (por ejemplo `sudo apt install openjdk-21-jdk` en Ubuntu o `brew install openjdk@21` en macOS).
-
 **Paso 2. Clonar el repositorio** (solo la primera vez)
 
 ```bash
@@ -200,18 +168,15 @@ git clone https://github.com/MaxVasquezR/clinica-jesus-del-norte.git
 cd clinica-jesus-del-norte
 ```
 
-**Paso 3. Levantar el backend** (carpeta `backend`, terminal 1, se deja abierta)
-
-Desde la carpeta del repositorio (`clinica-jesus-del-norte`):
+**Paso 3. Levantar el backend** (terminal 1, se deja abierta)
 
 ```bash
 cd backend
+chmod +x mvnw    # solo la primera vez, si aparece "Permission denied"
 ./mvnw
 ```
 
-Si aparece "Permission denied", dar permiso una vez con `chmod +x mvnw`. La primera vez también descarga Node y compila la interfaz de JHipster (varios minutos). Está listo cuando aparece `Application 'citasync' is running!`; la página de inicio de JHipster queda en **http://localhost:9999**.
-
-**Paso 4. Levantar el frontend** (carpeta `frontend`, terminal 2: otra pestaña de la terminal)
+**Paso 4. Levantar el frontend** (terminal 2: otra pestaña de la terminal)
 
 Una terminal nueva empieza en otra carpeta: hay que ubicarse donde se clonó el repositorio y entrar a `frontend`:
 
@@ -220,59 +185,40 @@ cd clinica-jesus-del-norte/frontend
 dotnet run
 ```
 
-Está lista cuando aparece `Now listening on: http://localhost:5080`.
+En WSL se usa el navegador de Windows para abrir las direcciones.
 
-**Paso 5. Abrir el sistema (interfaz Blazor)**
+### Cuándo está listo cada uno
 
-En el navegador (en WSL se usa el navegador de Windows): **http://localhost:5080**. Iniciar sesión, por ejemplo, con usuario `recepcion` y contraseña `CitaSync2026` (todos los usuarios están en la sección [Usuarios y contraseñas](#usuarios-y-contraseñas)).
+| Programa | Está listo cuando aparece | Primera vez |
+|----------|---------------------------|-------------|
+| JHipster (backend) | `Application 'citasync' is running!` | Tarda varios minutos: Maven descarga las dependencias, descarga Node, instala los paquetes de la interfaz y la compila. Liquibase crea la base con los datos de ejemplo. Las líneas `[ERROR] npm notice` o `npm warn` son avisos normales de npm |
+| Blazor (frontend) | `Now listening on: http://localhost:5080` | Descarga los paquetes de .NET |
 
-**Paso 6. Ver la base de datos (consola H2 de JHipster)**
+Con los dos encendidos, abrir **http://localhost:5080** (Blazor) o **http://localhost:9999** (interfaz de JHipster). Ver [Direcciones del sistema](#direcciones-del-sistema).
 
-Con JHipster encendido, abrir **http://localhost:9999/h2-console** y llenar así:
+### Detener y volver a los datos iniciales
 
-| Campo | Valor |
-|-------|-------|
-| Saved Settings | `CitaSync - base H2 de JHipster` (ya viene seleccionado) |
-| JDBC URL | `jdbc:h2:file:./h2db/citasync` |
-| User Name | `citasync` |
-| Password | *(vacío)* |
+**Detener:** `Ctrl + C` en cada terminal (primero Blazor, luego JHipster).
 
-Pulsar **Connect**. A la izquierda aparecen las 17 tablas; al hacer clic en una (por ejemplo `CITA_MEDICA`) se escribe su `SELECT` y con **Run** se ven los datos. También se puede escribir una consulta:
+Los datos se guardan entre ejecuciones: lo que se registre hoy sigue ahí la próxima vez que se levante JHipster. **Para volver a los datos iniciales**, con JHipster detenido y desde la carpeta `clinica-jesus-del-norte`, borrar la base; al volver a levantar JHipster se crea de nuevo con los datos de ejemplo:
 
-```sql
-SELECT codigo_cita, estado, usuario_creacion, usuario_actualizacion FROM cita_medica ORDER BY id;
+```powershell
+Remove-Item -Recurse -Force backend\h2db   # Windows (PowerShell)
 ```
-
-**Paso 7. Probar la API (Swagger de JHipster)**
-
-Abrir **http://localhost:9999/swagger-ui/index.html**. Ejecutar `POST /api/auth/login` con `{ "username": "admin", "contrasena": "CitaSync2026" }`, copiar el `token` de la respuesta, pulsar **Authorize** y pegarlo. Desde ahí se puede probar cualquier endpoint.
-
-**Paso 8. Detener todo:** `Ctrl + C` en cada terminal (primero Blazor, luego JHipster).
-
-**Volver a los datos iniciales** (con JHipster detenido, desde la carpeta `clinica-jesus-del-norte`):
 
 ```bash
-rm -rf backend/h2db
+rm -rf backend/h2db                         # Linux, macOS o WSL
 ```
 
-**Correr las pruebas de Postman** (con JHipster encendido y la base recién creada):
+## Direcciones del sistema
 
-```bash
-npx newman run postman/CitaSync_API_Tests.json
-```
-
-### Direcciones del sistema
-
-| Recurso | URL | Para qué |
-|---------|-----|----------|
-| Interfaz Blazor | http://localhost:5080 | Pantallas del personal (iniciar sesión con un usuario de la tabla de abajo) |
-| Interfaz JHipster | http://localhost:9999 | Página de inicio de JHipster; con `admin` / `CitaSync2026`, menú **Entidades** con el CRUD de las 17 tablas |
-| Swagger UI | http://localhost:9999/swagger-ui/index.html | Probar la API; botón **Authorize** con el token del login |
-| Consola H2 | http://localhost:9999/h2-console | Ver las tablas y los datos (botón **Connect**) |
-| API JHipster | http://localhost:9999/api | La usan Blazor y Postman |
-
-Los datos se guardan entre ejecuciones: lo que se registre hoy sigue ahí la próxima vez que se levante JHipster, hasta que se borre la carpeta `h2db`.
-
+| Recurso | URL | Para qué | Cómo entrar |
+|---------|-----|----------|-------------|
+| Interfaz Blazor | http://localhost:5080 | Pantallas del personal de la clínica | Cualquier usuario de la [tabla de usuarios](#usuarios-y-contraseñas) |
+| Interfaz web de JHipster | http://localhost:9999 | Página de inicio de JHipster, CRUD de las 17 entidades y menú Administración | `admin` / `CitaSync2026` |
+| Swagger UI | http://localhost:9999/swagger-ui/index.html | Probar la API | Botón **Authorize** con el token del login |
+| Consola H2 | http://localhost:9999/h2-console | Ver las tablas y los datos | Botón **Connect** (los datos de conexión ya vienen cargados) |
+| API REST | http://localhost:9999/api | La usan Blazor, la interfaz de JHipster y Postman | Cabecera `Authorization: Bearer {token}` |
 
 ## Usuarios y contraseñas
 
@@ -280,7 +226,7 @@ Los datos se guardan entre ejecuciones: lo que se registre hoy sigue ahí la pr�
 
 | Usuario | Contraseña | Rol | Persona | Estado | Qué puede hacer |
 |---------|------------|-----|---------|--------|-----------------|
-| `admin` | `CitaSync2026` | Administrador | Pedro Ramírez Soto | Activo | Usuarios, médicos, horarios, catálogos, reportes y el CRUD `/api/admin` |
+| `admin` | `CitaSync2026` | Administrador | Pedro Ramírez Soto | Activo | Usuarios, médicos, horarios, catálogos, reportes, el CRUD `/api/admin` y la interfaz web de JHipster |
 | `recepcion` | `CitaSync2026` | Recepcionista | María Torres Vega | Activo | Pacientes y citas: reservar, confirmar, registrar llegada, cancelar |
 | `lvargas` | `CitaSync2026` | Recepcionista | Lucía Vargas Soto | Activo | Igual que `recepcion` (segundo turno) |
 | `enfermeria` | `CitaSync2026` | Enfermera | Elena Flores Ríos | Activo | Triaje |
@@ -294,15 +240,57 @@ Los datos se guardan entre ejecuciones: lo que se registre hoy sigue ahí la pr�
 | `mrojas` | `CitaSync2026` | Cajero | Marco Rojas Díaz | **Desactivado** | No puede iniciar sesión: "El usuario está desactivado" |
 | `kleon` | `CitaSync2026` | Recepcionista | Karina León Paz | **Bloqueado** | Tres intentos fallidos: bloqueada hasta mañana a las 23:59. `admin` la desbloquea |
 
-## Datos de ejemplo en la base
+## Recorrido por las interfaces
 
-Liquibase carga estos datos la primera vez que arranca JHipster. Están en [`backend/src/main/resources/config/liquibase/fake-data`](backend/src/main/resources/config/liquibase/fake-data) (un CSV por tabla).
+### Interfaz Blazor (http://localhost:5080)
+
+Es la interfaz de la clínica. Iniciar sesión, por ejemplo, con `recepcion` / `CitaSync2026`. Cada rol ve solo sus módulos: Recepción trabaja pacientes y citas, Enfermería el triaje, el médico la atención de sus citas, Caja los pagos y Administración todo lo anterior más médicos, horarios, catálogos, usuarios y reportes.
+
+### Interfaz web de JHipster (http://localhost:9999)
+
+Es la interfaz que genera JHipster en Angular, servida por el mismo backend:
+
+1. Al abrir http://localhost:9999 aparece la página de inicio de JHipster ("¡Bienvenido, Java Hipster!").
+2. Pulsar **iniciar sesión** e ingresar `admin` / `CitaSync2026`.
+3. Menú **Entidades**: el CRUD de las 17 tablas del JDL (listado paginado y ordenable, detalle, creación y edición) sobre `/api/admin`. Los campos de auditoría los llena el backend.
+4. Menú **Administración**: Métricas, Salud, Configuración, Logs, API (Swagger) y **Base de datos**, que abre la consola H2 en una pestaña nueva.
+
+Solo el rol Administrador puede usar el CRUD y el menú Administración; con otro usuario la interfaz carga pero el backend responde 403 a esos datos. Las reglas de la clínica (horarios, flujo de la cita, pagos) están en la API `/api/...` que usa Blazor.
+
+### Swagger UI (http://localhost:9999/swagger-ui/index.html)
+
+Ejecutar `POST /api/auth/login` con `{ "username": "admin", "contrasena": "CitaSync2026" }`, copiar el `token` de la respuesta, pulsar **Authorize** y pegarlo. Desde ahí se puede probar cualquier endpoint.
+
+### Consola H2 y dónde están los datos
+
+Los datos viven en la base H2 del backend JHipster, en el archivo `backend/h2db/citasync.mv.db`. Esa carpeta no se sube al repositorio: cada integrante tiene su propia copia, que Liquibase crea al arrancar JHipster.
+
+Con JHipster encendido, abrir http://localhost:9999/h2-console (o, en la interfaz de JHipster, **Administración → Base de datos**). La configuración ya viene cargada; solo pulsar **Connect**:
+
+| Campo | Valor |
+|-------|-------|
+| Saved Settings | `CitaSync - base H2 de JHipster` (ya viene seleccionado) |
+| JDBC URL | `jdbc:h2:file:./h2db/citasync` |
+| User Name | `citasync` |
+| Password | *(vacío)* |
+
+A la izquierda aparecen las 17 tablas del JDL (`PERSONA`, `PACIENTE`, `CITA_MEDICA`…) y las de control de Liquibase (`DATABASECHANGELOG`, `DATABASECHANGELOGLOCK`). Al hacer clic en una tabla se escribe su `SELECT` y con **Run** se ven los datos. También se puede escribir una consulta:
+
+```sql
+SELECT codigo_cita, estado, usuario_creacion, usuario_actualizacion FROM cita_medica ORDER BY id;
+```
+
+En la base los estados se guardan en mayúsculas (`EN_TRIAJE`); la API los devuelve como los ve la interfaz (`EnTriaje`). Las fechas se guardan en UTC y la API las muestra en hora de Lima.
+
+## Datos de prueba
+
+Al crear la base, Liquibase carga datos de prueba de la clínica desde [`backend/src/main/resources/config/liquibase/fake-data`](backend/src/main/resources/config/liquibase/fake-data) (un CSV por tabla). Son los **datos iniciales**: cambian a medida que se usa el sistema, y para volver a ellos basta con borrar la base (ver [Detener y volver a los datos iniciales](#detener-y-volver-a-los-datos-iniciales)). Los datos actuales se ven en la [consola H2](#consola-h2-y-dónde-están-los-datos) o en el menú **Entidades** de la interfaz de JHipster.
 
 Las fechas de las citas son relativas al día en que se crea la base: las atendidas están en la **semana pasada**, las que se están atendiendo son de **hoy** y las pendientes, de la **próxima semana**. Así siempre hay citas pasadas, en curso y futuras, sin importar cuándo se levante el proyecto.
 
-### Resumen
+### Qué hay en cada tabla
 
-| Tabla | Registros | Situaciones que cubre |
+| Tabla | Registros al crear la base | Situaciones que cubre |
 |-------|:---------:|-----------------------|
 | `rol` | 5 | Los cinco roles del sistema |
 | `usuario` | 13 | Activos, uno desactivado y uno bloqueado |
@@ -322,101 +310,28 @@ Las fechas de las citas son relativas al día en que se crea la base: las atendi
 | `receta_detalle` | 5 | Una o dos medicinas por atención |
 | `pago_transaccion` | 6 | Boleta, factura, anulado con reemplazo y reembolsado |
 
-### Especialidades
+### Registros que usan los escenarios
 
-| Id | Especialidad | Tarifa | Estado | Médicos |
-|:--:|--------------|-------:|--------|---------|
-| 1 | Cardiología | S/ 120.00 | Activa | Carla Mendoza |
-| 2 | Pediatría | S/ 90.00 | Activa | Jorge Salazar |
-| 3 | Traumatología | S/ 110.00 | Activa | Ana Torres |
-| 4 | Medicina General | S/ 60.00 | Activa | Ana Torres, Miguel Ángel Castillo |
-| 5 | Ginecología | S/ 100.00 | Activa | Patricia Gómez |
-| 6 | Oftalmología | S/ 95.00 | **Dada de baja** | Hugo Ramírez (dado de baja) |
+Estado de cada registro recién creada la base; los usuarios están en [Usuarios y contraseñas](#usuarios-y-contraseñas).
 
-### Médicos y horarios
-
-| Id | Médico | Colegiatura | RNE | Especialidades | Horario (consultorio) | Usuario |
-|:--:|--------|-------------|-----|----------------|------------------------|---------|
-| 1 | Carla Mendoza Ruiz | CMP-45871 | RNE-11223 | Cardiología | Lun a Sáb 08:00-14:00, citas de 30 min (201) | `cmendoza` |
-| 2 | Jorge Salazar Quispe | CMP-56210 | RNE-33445 | Pediatría | Lun a Sáb 08:00-14:00, citas de 20 min (105); domingo 09:00-12:00 **desactivado** | `jsalazar` |
-| 3 | Ana Torres Vidal | CMP-67890 | RNE-55667 | Traumatología, Medicina General | Lun a Vie 14:00-20:00, citas de 30 min (310) | `atorres` |
-| 4 | Patricia Gómez Herrera | CMP-71234 | RNE-22110 | Ginecología | Lun, Mié y Vie 09:00-13:00; Mar y Jue 15:00-19:00, citas de 30 min (205) | `pgomez` |
-| 5 | Miguel Ángel Castillo Rojas | CMP-72345 | (sin RNE) | Medicina General (Pediatría desactivada) | Lun a Vie 07:00-13:00 y Sáb 08:00-12:00, citas de 15 min (102) | `mcastillo` |
-| 6 | Hugo Ramírez Paz | CMP-38810 | RNE-09876 | Oftalmología | Lun 08:00-12:00 **desactivado** | Dado de baja, sin usuario |
-
-### Pacientes
-
-| Id | Código | Documento | Paciente | Nacimiento | Seguro y póliza | Alergias | Estado |
-|:--:|--------|-----------|----------|------------|-----------------|----------|--------|
-| 1 | PAC-2026-0001 | DNI 40000001 | Juan Carlos Pérez Rojas | 10/05/1975 | Particular | - | Activo |
-| 2 | PAC-2026-0002 | DNI 40000002 | María Elena Flores Díaz | 21/09/1988 | Pacífico Seguros · POL-7788 | Penicilina | Activo |
-| 3 | PAC-2026-0003 | DNI 40000004 | Luis Alberto Huamán Cárdenas | 11/02/1958 | Rímac Seguros · RIM-55120 | - | Activo (adulto mayor) |
-| 4 | PAC-2026-0004 | DNI 40000005 | Sofía Valentina Paredes Ríos | 03/08/2019 | Sanitas Perú · SAN-2201 | Ibuprofeno | Activo (niña) |
-| 5 | PAC-2026-0005 | DNI 40000006 | Carmen Rosa Gutiérrez Salas | 27/10/1969 | La Positiva · POS-88021 | - | Activo |
-| 6 | PAC-2026-0006 | DNI 40000007 | Diego Fernando Chávez Muñoz | 30/03/1996 | Particular | Mariscos | Activo |
-| 7 | PAC-2026-0007 | DNI 40000008 | Valeria Alejandra Ramos Cueva | 12/12/1993 | Particular | - | Activo |
-| 8 | PAC-2026-0008 | Carnet de extranjería 001234567 | Andrés Felipe Morales Gil | 07/07/1987 | Pacífico Seguros · POL-9910 | - | Activo (extranjero) |
-| 9 | PAC-2026-0009 | Pasaporte P12345678 | Emily Johnson | 25/04/1991 | Particular | Látex | Activo (extranjera) |
-| 10 | PAC-2026-0010 | DNI 40000011 | Ricardo Salinas Vera | 08/08/1980 | Particular | - | **Dado de baja** |
-| 11 | PAC-2026-0011 | DNI 40000012 | Gabriela Soto Medina | 19/06/2001 | Rímac Seguros · RIM-60233 | - | Activo |
-| 12 | PAC-2026-0012 | DNI 44567890 | Julio Palacios Ñique | 15/01/1990 | Particular | - | Activo (también es el cajero `caja`) |
-
-### Citas
-
-| Código | Cuándo | Paciente | Médico · Especialidad | Estado | Qué tiene registrado |
-|--------|--------|----------|-----------------------|--------|----------------------|
-| CJN-2026-0001 | Próximo día de atención, 10:30 | Juan Carlos Pérez | Carla Mendoza · Cardiología | **Confirmada** | Cita que recorre la colección de Postman de punta a punta |
-| CJN-2026-0002 | Lunes pasado, 09:00 | Luis Alberto Huamán | Carla Mendoza · Cardiología | **Finalizada** | Triaje (Alta, PA 150/95), atención completada, I10 principal + R07.4, receta de 2 medicinas, pago Yape con boleta |
-| CJN-2026-0003 | Martes pasado, 10:00 | Sofía Valentina Paredes | Jorge Salazar · Pediatría | **Finalizada** | Triaje (Baja, 38.2 °C), atención, J06.9, receta, pago en efectivo con boleta |
-| CJN-2026-0004 | Miércoles pasado, 15:00 | Carmen Rosa Gutiérrez | Ana Torres · Traumatología | **Finalizada** | Triaje (Media), atención, S93.4 esguince, receta, pago con tarjeta y **factura** (RUC 20601234567) |
-| CJN-2026-0005 | Jueves pasado, 08:00 | Diego Fernando Chávez | Miguel Ángel Castillo · Medicina General | **Finalizada** | Atención con A09, receta; pago de S/ 6.00 **anulado** por monto mal digitado y nuevo pago Plin de S/ 60.00 |
-| CJN-2026-0006 | Viernes pasado, 10:00 | Valeria Alejandra Ramos | Patricia Gómez · Ginecología | **Finalizada** | Triaje (Alta, 39.1 °C), atención **suspendida** y derivada a emergencia, pago **reembolsado** |
-| CJN-2026-0007 | Lunes pasado, 11:00 | Juan Carlos Pérez | Miguel Ángel Castillo · Medicina General | **No asistió** | Confirmada y luego marcada como no asistió |
-| CJN-2026-0008 | Martes pasado, 12:00 | Andrés Felipe Morales | Carla Mendoza · Cardiología | **Cancelada** | Cancelada después de confirmar: "Paciente viajó fuera de Lima" |
-| CJN-2026-0009 | Miércoles pasado, 09:30 | María Elena Flores | Patricia Gómez · Ginecología | **Cancelada** | Cancelada sin confirmar: "No respondió a la confirmación" |
-| CJN-2026-0010 | Hoy, 08:00 | Emily Johnson | Carla Mendoza · Cardiología | **En triaje** | Llegó y tiene triaje (Media): espera que la médica inicie la atención |
-| CJN-2026-0011 | Hoy, 07:30 | Julio Palacios | Miguel Ángel Castillo · Medicina General | **En atención** | Triaje y atención en curso con J06.9: falta receta y completarla |
-| CJN-2026-0012 | Hoy, 08:30 | Gabriela Soto | Carla Mendoza · Cardiología | **Confirmada** | Llegó: espera el triaje |
-| CJN-2026-0013 | Próximo lunes, 09:00 | Sofía Valentina Paredes | Jorge Salazar · Pediatría | **Confirmada** | Control pediátrico |
-| CJN-2026-0014 | Próximo martes, 15:30 | Diego Fernando Chávez | Ana Torres · Traumatología | **Solicitada** | Falta confirmar |
-| CJN-2026-0015 | Próximo jueves, 16:00 | Carmen Rosa Gutiérrez | Patricia Gómez · Ginecología | **Solicitada** | Falta confirmar |
-| CJN-2026-0016 | Próximo viernes, 08:15 | Valeria Alejandra Ramos | Miguel Ángel Castillo · Medicina General | **Confirmada** | Control después de la derivación a emergencia |
-| CJN-2026-0017 | Próximo miércoles, 09:00 | Luis Alberto Huamán | Carla Mendoza · Cardiología | **Confirmada** | Control de presión a las dos semanas |
-
-### Pagos
-
-| Transacción | Cita | Monto | Método | Comprobante | Estado | Motivo |
-|-------------|------|------:|--------|-------------|--------|--------|
-| TXN-…-00001 | CJN-2026-0002 | S/ 120.00 | Yape (op. 11223344) | Boleta B001-000001 | Pagado | - |
-| TXN-…-00002 | CJN-2026-0003 | S/ 90.00 | Efectivo | Boleta B001-000002 | Pagado | - |
-| TXN-…-00003 | CJN-2026-0004 | S/ 110.00 | Tarjeta (op. 4455) | Factura F001-000001, Inversiones Gutiérrez S.A.C. | Pagado | - |
-| TXN-…-00004 | CJN-2026-0005 | S/ 6.00 | Efectivo | Boleta B001-000003 | **Anulado** | Monto mal digitado |
-| TXN-…-00005 | CJN-2026-0005 | S/ 60.00 | Plin (op. 77889900) | Boleta B001-000004 | Pagado | - |
-| TXN-…-00006 | CJN-2026-0006 | S/ 100.00 | Tarjeta (op. 5566) | Boleta B001-000005 | **Reembolsado** | Atención suspendida |
-
-El código de transacción lleva la fecha del pago: `TXN-yyyyMMdd-NNNNN`.
-
-### Catálogos
-
-Aseguradoras: Rímac Seguros, Pacífico Seguros, Sanitas Perú, La Positiva Seguros y Oncosalud (**dada de baja**).
-
-Diagnósticos CIE-10:
-
-| Código | Descripción | Código | Descripción |
-|--------|-------------|--------|-------------|
-| I10 | Hipertensión esencial (primaria) | A09 | Diarrea y gastroenteritis de presunto origen infeccioso |
-| R07.4 | Dolor en el pecho, no especificado | S93.4 | Esguince y torcedura del tobillo |
-| I20.9 | Angina de pecho, no especificada | M17.9 | Gonartrosis, no especificada |
-| J06.9 | Infección aguda de las vías respiratorias superiores | Z00.0 | Examen médico general |
-| E11.9 | Diabetes mellitus tipo 2 sin complicaciones | J45.9 | Asma, no especificada |
-| K29.7 | Gastritis, no especificada | H10.9 | Conjuntivitis, no especificada |
-| M54.5 | Lumbago no especificado | N94.6 | Dismenorrea, no especificada |
-| R51 | Cefalea | B34.9 | Infección viral, no especificada (**dado de baja**) |
-| J18.9 | Neumonía, no especificada | N39.0 | Infección de vías urinarias |
+| Registro | Situación inicial | Escenarios |
+|----------|-------------------|:----------:|
+| Paciente PAC-2026-0001, DNI 40000001 (Juan Carlos Pérez Rojas) | Activo | 2 |
+| Paciente PAC-2026-0010 (Ricardo Salinas Vera) | **Dado de baja** | 6 |
+| Médica Carla Mendoza Ruiz · Cardiología (S/ 120.00) | Lun a Sáb 08:00-14:00, citas de 30 min | 3, 5, 9 |
+| Médico Jorge Salazar Quispe · Pediatría | Lun a Sáb 08:00-14:00; domingo **desactivado** | 4, 10 |
+| Médico Hugo Ramírez Paz · Oftalmología | **Dado de baja** | 6 |
+| Cita CJN-2026-0001 | Confirmada, próximo día de atención | Postman |
+| Cita CJN-2026-0002 | Finalizada, con pago vigente | 14 |
+| Cita CJN-2026-0008 | Cancelada | 13 |
+| Cita CJN-2026-0010 | En triaje, con Carla Mendoza | 9, 10 |
+| Cita CJN-2026-0011 | En atención, con Miguel Ángel Castillo | 11, 12 |
+| Cita CJN-2026-0012 | Confirmada; la paciente ya llegó | 8 |
+| Citas CJN-2026-0014 y CJN-2026-0015 | Solicitadas | 7 |
 
 ## Escenarios para probar
 
-Todos se pueden hacer desde la interfaz Blazor (http://localhost:5080), desde Swagger o con Postman. La contraseña siempre es `CitaSync2026`.
+Los escenarios 1 a 20 se pueden hacer desde la interfaz Blazor (http://localhost:5080), desde Swagger o con Postman; los 21 y 22, en la interfaz web de JHipster (http://localhost:9999). La contraseña siempre es `CitaSync2026`. Conviene hacerlos con la base recién creada (ver [Detener y volver a los datos iniciales](#detener-y-volver-a-los-datos-iniciales)).
 
 | # | Iniciar sesión como | Qué hacer | Resultado esperado |
 |:-:|---------------------|-----------|--------------------|
@@ -440,54 +355,45 @@ Todos se pueden hacer desde la interfaz Blazor (http://localhost:5080), desde Sw
 | 18 | `recepcion` | Registrar una especialidad | Rechazado (403): "Roles permitidos: Administrador" |
 | 19 | `admin` | Ver el reporte de citas e ingresos por médico | Una fila por médico activo con totales y lo recaudado |
 | 20 | `admin` | Consultar `/api/admin/cita-medicas` en Swagger | El CRUD generado por JHipster con todas las citas |
+| 21 | `admin` (interfaz JHipster) | Entrar a **Entidades → Cita Medica** | El listado paginado de las citas con su auditoría |
+| 22 | `admin` (interfaz JHipster) | Abrir **Administración → Base de datos** | Se abre la consola H2 en una pestaña nueva; con **Connect** se ven las 17 tablas |
 
-## Dónde están los datos
-
-Los datos viven en la base H2 del backend JHipster, en el archivo `backend/h2db/citasync.mv.db`. Esa carpeta no se sube al repositorio: cada integrante tiene su propia copia, que Liquibase crea al arrancar JHipster.
-
-Para verlos, con JHipster encendido:
-
-1. Abrir http://localhost:9999/h2-console
-2. La configuración «CitaSync - base H2 de JHipster» ya trae la JDBC URL `jdbc:h2:file:./h2db/citasync` y el usuario `citasync` (contraseña vacía): solo pulsar **Connect**.
-3. A la izquierda aparecen las 17 tablas del JDL (`PERSONA`, `PACIENTE`, `CITA_MEDICA`…) y las de control de Liquibase (`DATABASECHANGELOG`, `DATABASECHANGELOGLOCK`). Por ejemplo:
-
-   ```sql
-   SELECT codigo_cita, estado, usuario_creacion, usuario_actualizacion FROM cita_medica ORDER BY id;
-   ```
-
-En la base los estados se guardan en mayúsculas (`EN_TRIAJE`); la API los devuelve como los ve la interfaz (`EnTriaje`). Las fechas se guardan en UTC y la API las muestra en hora de Lima.
+---
 
 ## Arquitectura
 
 ```text
-┌────────────────────────────────────────────────┐        ┌──────────────────────────────┐
-│ BACKEND  (carpeta backend)                     │  HTTP  │ FRONTEND  (carpeta frontend) │
-│ Java + Spring Boot + JHipster                  │◄──────►│ Blazor: C#, HTML y CSS       │
-│ http://localhost:9999                          │  JWT   │ http://localhost:5080        │
-│  · API REST de la clínica /api/...  + JWT      │        └──────────────────────────────┘
-│  · CRUD generado por JHipster /api/admin/...   │
-│  · Interfaz Angular de JHipster en /           │
-│  · Liquibase: crea las 17 tablas y carga datos │
-│  · Base H2: backend/h2db (/h2-console)         │
-└────────────────────────────────────────────────┘
+┌──────────────────────────────────────────────────┐        ┌──────────────────────────────┐
+│ BACKEND  (carpeta backend)                       │  HTTP  │ FRONTEND  (carpeta frontend) │
+│ Java + Spring Boot + JHipster                    │◄──────►│ Blazor: C#, HTML y CSS       │
+│ http://localhost:9999                            │  JWT   │ http://localhost:5080        │
+│  · API REST de la clínica /api/...  + JWT        │        └──────────────────────────────┘
+│  · CRUD generado por JHipster /api/admin/...     │
+│  · Interfaz web de JHipster (Angular) en /       │
+│  · Liquibase: crea las 17 tablas y carga datos   │
+│  · Base H2: backend/h2db (/h2-console)           │
+└──────────────────────────────────────────────────┘
 ```
 
-JHipster expone dos APIs sobre las mismas tablas:
+El backend expone dos APIs sobre las mismas tablas y sirve la interfaz web de JHipster:
 
-| API | Rutas | Para qué |
-|-----|-------|----------|
+| Parte | Rutas | Para qué |
+|-------|-------|----------|
 | API de la clínica | `/api/auth`, `/api/pacientes`, `/api/citas`… | La usan Blazor y Postman. Aplica las reglas de negocio (horarios, cruces, flujo de estados, pagos) y los permisos por rol. |
 | CRUD generado por JHipster | `/api/admin/<entidad>` | Las 17 entidades del JDL con paginación y filtros, tal como las genera JHipster. Solo Administración. |
+| Interfaz web de JHipster | `/`, `/login`, `/paciente`, `/admin/...` | Angular compilado por Maven y servido por Spring Boot. Usa `/api/authenticate`, `/api/account` y el CRUD `/api/admin`. |
 
 | Tecnología | Uso |
 |------------|-----|
 | Java 21 + Spring Boot 4 + JHipster 9.4 | Backend generado desde el JDL: entidades JPA, repositorios, servicios y API REST |
+| Angular 22 (generado por JHipster) | Interfaz web de JHipster: página de inicio, CRUD de las entidades y menú de administración |
 | H2 (archivo) | Base de datos del backend |
 | Liquibase | Crea las tablas, restricciones e índices y carga los datos de ejemplo |
 | Spring Security + JWT | Access token de 30 minutos y refresh token de 7 días |
 | springdoc / Swagger UI | Documentación interactiva de la API |
 | Blazor con C#, HTML y CSS (.NET 9 o 10) | Frontend para el personal: páginas Razor (HTML con C#), estilos en `wwwroot/css/clinica.css` y cliente HTTP de la API REST |
 | Postman / Newman | 94 pruebas funcionales de la API |
+| JUnit 5, Spring Test, ArchUnit | 539 pruebas automáticas del backend |
 
 ## Modelo de datos
 
@@ -525,7 +431,7 @@ erDiagram
 
 - Las tablas siguen las convenciones de JHipster: `snake_case`, claves foráneas `<relacion>_id` y enums guardados en mayúsculas.
 - Todas las tablas tienen `fecha_creacion`, `usuario_creacion`, `fecha_actualizacion` y `usuario_actualizacion`. Las llena la auditoría de Spring Data JPA con el usuario del token (`SISTEMA` en los datos iniciales y en el login).
-- No se usa la gestión de usuarios de JHipster (`jhi_user`), porque esas tablas no llevan esta auditoría. El inicio de sesión usa las entidades `Usuario` y `Rol` del JDL.
+- No se usa la gestión de usuarios de JHipster (`jhi_user`), porque esas tablas no llevan esta auditoría. El inicio de sesión usa las entidades `Usuario` y `Rol` del JDL, también en la interfaz web de JHipster.
 - Las relaciones muchos a muchos (`medico_especialidad`, `atencion_diagnostico`) son entidades propias para que también tengan auditoría.
 - Paciente, médico y usuario comparten la tabla `persona`; una persona se registra una sola vez por documento.
 - No se borra nada físicamente: las bajas ponen `activo = false`.
@@ -567,11 +473,20 @@ Estas reglas están en los servicios de JHipster, en [`service/clinica`](backend
 - `POST /api/auth/login` devuelve un access token JWT (30 minutos) y un refresh token (7 días).
 - `POST /api/auth/refresh` entrega un par nuevo. El refresh token usado deja de servir y en la base solo se guarda su hash SHA-256.
 - El token se envía en la cabecera `Authorization: Bearer {token}`. En Swagger UI se usa el botón **Authorize**.
+- La interfaz web de JHipster inicia sesión con `POST /api/authenticate` contra las mismas tablas `usuario` y `rol`.
 - El filtro propio `@RolPermitido` (`FiltroRolInterceptor`) responde 401 sin sesión y 403 si el rol no alcanza, indicando qué rol puede hacerlo.
 - Un token deja de servir si el usuario se desactiva o cambia de rol (`SesionActivaJwtConverter`).
 - Tres contraseñas incorrectas bloquean la cuenta 15 minutos.
 - Las contraseñas se guardan con BCrypt.
-- El CRUD generado (`/api/admin/**`) y los endpoints de gestión de JHipster (`/management/**`) son solo para Administración.
+
+| Ruta | Acceso |
+|------|--------|
+| `POST /api/auth/login`, `POST /api/auth/refresh`, `POST /api/authenticate` | Público |
+| `/`, `/index.html`, `/content/**` (interfaz web de JHipster) | Público: la interfaz carga sin sesión; los datos piden iniciar sesión |
+| `/swagger-ui/`, `/v3/api-docs/`, `/management/health`, `/management/info` | Público (documentación y estado) |
+| `/h2-console/**` | Público solo en el perfil de desarrollo |
+| `/api/**` | Token válido; luego `@RolPermitido` según el endpoint |
+| `/api/admin/**` (CRUD generado) y `/management/**` | Solo Administrador |
 
 | Módulo | Consultar | Registrar o modificar |
 |--------|-----------|-----------------------|
@@ -605,6 +520,7 @@ Todas las rutas, salvo login y refresh, necesitan token. Los listados se paginan
 | Pagos | `GET POST /api/citas/{id}/pagos`, `PATCH /api/citas/{id}/pagos/{pagoId}/estado` |
 | Reportes | `GET /api/reportes/citas-por-medico?desde=2026-11-01&hasta=2026-12-31` |
 | CRUD JHipster | `GET POST /api/admin/<entidad>`, `GET PUT PATCH DELETE /api/admin/<entidad>/{id}` (por ejemplo `/api/admin/cita-medicas`) |
+| Sesión de la interfaz JHipster | `POST /api/authenticate`, `GET /api/account` |
 
 En los `DELETE` de la API de la clínica se hace una baja lógica, salvo en citas, donde el `DELETE` cancela la cita.
 
@@ -663,13 +579,25 @@ Errores frecuentes:
 { "success": false, "message": "El estado Finalizada no se asigna a mano. Se asigna cuando el médico completa la atención." }
 ```
 
-## Pruebas con Postman
+---
+
+## Pruebas
+
+### Colección de Postman
 
 1. Levantar JHipster con la base recién creada (borrar `backend/h2db` si ya se usó).
 2. Importar [`postman/CitaSync_API_Tests.json`](postman/CitaSync_API_Tests.json).
 3. Ejecutar la colección completa con el Runner, en orden. La carpeta 01 inicia sesión con cada rol y guarda los tokens.
 
-También se puede correr desde la consola con `npx newman run postman/CitaSync_API_Tests.json`.
+También se puede correr desde la consola, desde la carpeta `clinica-jesus-del-norte`:
+
+```bash
+npx newman run postman/CitaSync_API_Tests.json      # Linux, macOS o WSL
+```
+
+```powershell
+npx newman run postman\CitaSync_API_Tests.json      # Windows (PowerShell)
+```
 
 Cada solicitud sigue el formato `NN.MM [POSITIVA|NEGATIVA] Acción → código esperado` y trae en su descripción el objetivo, el rol y el resultado esperado.
 
@@ -690,23 +618,21 @@ Resultado contra el backend JHipster con los datos de ejemplo: 94 solicitudes y 
 
 ### Pruebas automáticas de JHipster
 
-El backend trae además 524 pruebas automáticas (JUnit): 125 unitarias y 399 de integración. Las de integración prueban el CRUD que genera JHipster para las 17 entidades, el inicio de sesión, la validación del JWT y la arquitectura por capas (ArchUnit). Corren sobre una base H2 aparte, así que no tocan los datos de ejemplo:
+El backend trae además 539 pruebas automáticas (JUnit): 129 unitarias y 410 de integración. Las de integración prueban el CRUD que genera JHipster para las 17 entidades, el inicio de sesión, la validación del JWT, la entrega de la interfaz web y la arquitectura por capas (ArchUnit). Corren sobre una base H2 aparte, así que no tocan los datos de ejemplo:
 
 ```bash
-# Linux, macOS o WSL
-cd backend
-./mvnw verify
+cd backend && ./mvnw verify        # Linux, macOS o WSL
 ```
 
 ```powershell
-# Windows (PowerShell)
-cd backend
-.\mvnw.cmd verify
+cd backend; .\mvnw.cmd verify      # Windows (PowerShell)
 ```
 
-Resultado: `Tests run: 125, Failures: 0` y `Tests run: 399, Failures: 0`, `BUILD SUCCESS`.
+Resultado: `Tests run: 129, Failures: 0` y `Tests run: 410, Failures: 0`, `BUILD SUCCESS`.
 
 ## Capturas
+
+### Interfaz Blazor
 
 Citas vistas por Recepción: agenda, triaje, pago e historial con el usuario de cada paso.
 
@@ -715,6 +641,22 @@ Citas vistas por Recepción: agenda, triaje, pago e historial con el usuario de 
 Atención médica con diagnóstico CIE-10 y receta.
 
 ![Atención médica](docs/capturas/05-atencion-medico.png)
+
+### Interfaz web de JHipster
+
+Página de inicio de JHipster en http://localhost:9999.
+
+![Inicio de JHipster](docs/capturas/09-jhipster-inicio.png)
+
+CRUD generado por JHipster (menú **Entidades**): listado de pacientes con los campos de auditoría.
+
+![Entidades de JHipster](docs/capturas/10-jhipster-entidades.png)
+
+Menú **Administración**, con el acceso a la consola H2 en **Base de datos**.
+
+![Administración de JHipster](docs/capturas/11-jhipster-administracion.png)
+
+### Swagger y base de datos
 
 Swagger UI de JHipster con el botón Authorize.
 
@@ -742,12 +684,14 @@ backend/                            BACKEND: Java + Spring Boot + JHipster (puer
 │   ├── service/clinica/            Reglas de negocio de la clínica, DTO y errores
 │   ├── web/rest/                   Controladores CRUD generados (/api/admin)
 │   ├── web/rest/clinica/           API de la clínica, filtro de roles y manejo de errores
+│   ├── web/filter/                 SpaWebFilter: entrega la interfaz web de JHipster
 │   ├── security/                   JWT, sesión vigente y usuarios de la tabla usuario
-│   └── config/                     Configuración de Spring, seguridad y Swagger
-├── src/main/webapp/                Interfaz Angular de JHipster (página de inicio y CRUD de /api/admin)
-└── src/main/resources/config/liquibase/
-    ├── changelog/                  Tablas generadas por JHipster y reglas extra
-    └── fake-data/                  Datos de ejemplo de la clínica (un CSV por tabla)
+│   └── config/                     Configuración de Spring, seguridad, Swagger y archivos de la interfaz
+├── src/main/webapp/                Interfaz web de JHipster (Angular): inicio, CRUD de /api/admin y administración
+├── src/main/resources/config/liquibase/
+│   ├── changelog/                  Tablas generadas por JHipster y reglas extra
+│   └── fake-data/                  Datos de ejemplo de la clínica (un CSV por tabla)
+└── pom.xml, package.json           Construcción con Maven; Maven también compila la interfaz Angular
 frontend/                           FRONTEND: Blazor con C#, HTML y CSS (puerto 5080)
 ├── README.md                       Cómo ejecutarlo y credenciales
 ├── ClinicaJesusDelNorte.slnx       Solución de Visual Studio
@@ -765,10 +709,12 @@ frontend/                           FRONTEND: Blazor con C#, HTML y CSS (puerto 
 | Problema | Solución |
 |----------|----------|
 | `java` no se reconoce, `JAVA_HOME` no definido o versión antigua | Instalar el JDK 21 y abrir una terminal nueva |
-| Blazor dice "No se pudo conectar con el backend JHipster" | JHipster no está encendido: levantarlo primero en el puerto 9999 |
-| http://localhost:9999 no muestra la página de JHipster | Se levantó sin compilar la interfaz: detener JHipster y volver a ejecutar `./mvnw` (o `.\mvnw.cmd`) sin `-Dskip.npm` |
 | El primer `./mvnw` falla al descargar Node o los paquetes npm | Revisar la conexión a internet y volver a ejecutarlo |
-| El puerto 9999 está ocupado | Cerrar el programa que lo usa o cambiar `server.port` en `application-dev.yml` y `JHipster:Url` en Blazor |
+| http://localhost:9999 no muestra la página de JHipster | Se levantó sin compilar la interfaz: detener JHipster y volver a ejecutar `./mvnw` (o `.\mvnw.cmd`) sin `-Dskip.npm` |
+| En la interfaz de JHipster no aparece el menú Administración o las entidades dan error | Hay que iniciar sesión con `admin`: el CRUD y la administración son solo para el rol Administrador |
+| Blazor dice "No se pudo conectar con el backend JHipster" | JHipster no está encendido: levantarlo primero en el puerto 9999 |
+| El puerto 9999 está ocupado | Cerrar el programa que lo usa (por ejemplo, otro JHipster abierto en otra terminal) o cambiar `server.port` en `application-dev.yml` y `JHipster:Url` en Blazor |
+| JHipster no arranca: "Database may be already in use" | Otro JHipster tiene abierta la base `h2db`: cerrarlo con `Ctrl + C` y volver a levantar |
 | El puerto 5080 está ocupado | Cerrar el programa que lo usa o cambiar `applicationUrl` en `frontend/Properties/launchSettings.json` |
 | Postman da 409 al repetir la colección | Detener JHipster, borrar `backend/h2db` y volver a levantarlo |
 | La cita CJN-2026-0001 dice "fecha debe ser futura" | La base se creó hace días; borrar `h2db` para que las fechas se acomoden de nuevo |
