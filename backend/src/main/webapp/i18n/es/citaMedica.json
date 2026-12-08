@@ -1,0 +1,41 @@
+{
+  "citasyncApp": {
+    "citaMedica": {
+      "home": {
+        "title": "Cita Medicas",
+        "refreshListLabel": "Refrescar lista",
+        "createLabel": "Crear nuevo Cita Medica",
+        "createOrEditLabel": "Crear o editar Cita Medica",
+        "notFound": "Ningún Cita Medicas encontrado"
+      },
+      "created": "Un nuevo Cita Medica ha sido creado con el identificador {{ param }}",
+      "updated": "Un Cita Medica ha sido actualizado con el identificador {{ param }}",
+      "deleted": "Un Cita Medica ha sido eliminado con el identificador {{ param }}",
+      "delete": {
+        "question": "¿Seguro que quiere eliminar Cita Medica {{ id }}?"
+      },
+      "detail": {
+        "title": "Cita Medica"
+      },
+      "id": "ID",
+      "codigoCita": "Codigo Cita",
+      "fechaHoraCita": "Fecha Hora Cita",
+      "motivoConsulta": "Motivo Consulta",
+      "precioConsulta": "Precio Consulta",
+      "estado": "Estado",
+      "fechaHoraLlegada": "Fecha Hora Llegada",
+      "observacionCancelacion": "Observacion Cancelacion",
+      "fechaCreacion": "Fecha Creacion",
+      "usuarioCreacion": "Usuario Creacion",
+      "fechaActualizacion": "Fecha Actualizacion",
+      "usuarioActualizacion": "Usuario Actualizacion",
+      "historialCita": "Historial Cita",
+      "pago": "Pago",
+      "paciente": "Paciente",
+      "medico": "Medico",
+      "especialidad": "Especialidad",
+      "triaje": "Triaje",
+      "atencion": "Atencion"
+    }
+  }
+}

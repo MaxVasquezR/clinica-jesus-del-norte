@@ -1,0 +1,209 @@
+<div>
+  <h2 id="page-heading" data-cy="PagoTransaccionHeading">
+    <span jhiTranslate="citasyncApp.pagoTransaccion.home.title">Pago Transaccions</span>
+
+    <div class="d-flex justify-content-end">
+      <button class="btn btn-info me-2" (click)="load()" [disabled]="isLoading()">
+        <fa-icon icon="sync" [animation]="isLoading() ? 'spin' : undefined" />
+        <span jhiTranslate="citasyncApp.pagoTransaccion.home.refreshListLabel">Refrescar lista</span>
+      </button>
+
+      <button
+        id="jh-create-entity"
+        data-cy="entityCreateButton"
+        class="btn btn-primary jh-create-entity create-pago-transaccion"
+        [routerLink]="['/pago-transaccion/new']"
+      >
+        <fa-icon icon="plus" />
+        <span jhiTranslate="citasyncApp.pagoTransaccion.home.createLabel">Crear nuevo Pago Transaccion</span>
+      </button>
+    </div>
+  </h2>
+
+  <jhi-alert-error />
+
+  <jhi-alert />
+
+  @if (pagoTransaccions().length === 0) {
+    <div class="alert alert-warning" id="no-result">
+      <span jhiTranslate="citasyncApp.pagoTransaccion.home.notFound">Ningún Pago Transaccions encontrado</span>
+    </div>
+  } @else {
+    <div class="table-responsive table-entities" id="entities">
+      <table class="table table-striped" aria-describedby="page-heading">
+        <thead>
+          <tr jhiSort [(sortState)]="sortState" (sortChange)="navigateToWithComponentValues($event)">
+            <th scope="col" jhiSortBy="id">
+              <div class="d-flex">
+                <span jhiTranslate="global.field.id">ID</span>
+                <fa-icon class="p-1" icon="sort" />
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="codigoTransaccion">
+              <div class="d-flex">
+                <span jhiTranslate="citasyncApp.pagoTransaccion.codigoTransaccion">Codigo Transaccion</span>
+                <fa-icon class="p-1" icon="sort" />
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="montoTotal">
+              <div class="d-flex">
+                <span jhiTranslate="citasyncApp.pagoTransaccion.montoTotal">Monto Total</span>
+                <fa-icon class="p-1" icon="sort" />
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="metodoPago">
+              <div class="d-flex">
+                <span jhiTranslate="citasyncApp.pagoTransaccion.metodoPago">Metodo Pago</span>
+                <fa-icon class="p-1" icon="sort" />
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="estadoPago">
+              <div class="d-flex">
+                <span jhiTranslate="citasyncApp.pagoTransaccion.estadoPago">Estado Pago</span>
+                <fa-icon class="p-1" icon="sort" />
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="numeroOperacion">
+              <div class="d-flex">
+                <span jhiTranslate="citasyncApp.pagoTransaccion.numeroOperacion">Numero Operacion</span>
+                <fa-icon class="p-1" icon="sort" />
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="tipoComprobante">
+              <div class="d-flex">
+                <span jhiTranslate="citasyncApp.pagoTransaccion.tipoComprobante">Tipo Comprobante</span>
+                <fa-icon class="p-1" icon="sort" />
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="numeroComprobante">
+              <div class="d-flex">
+                <span jhiTranslate="citasyncApp.pagoTransaccion.numeroComprobante">Numero Comprobante</span>
+                <fa-icon class="p-1" icon="sort" />
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="rucCliente">
+              <div class="d-flex">
+                <span jhiTranslate="citasyncApp.pagoTransaccion.rucCliente">Ruc Cliente</span>
+                <fa-icon class="p-1" icon="sort" />
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="razonSocialCliente">
+              <div class="d-flex">
+                <span jhiTranslate="citasyncApp.pagoTransaccion.razonSocialCliente">Razon Social Cliente</span>
+                <fa-icon class="p-1" icon="sort" />
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="motivoAnulacion">
+              <div class="d-flex">
+                <span jhiTranslate="citasyncApp.pagoTransaccion.motivoAnulacion">Motivo Anulacion</span>
+                <fa-icon class="p-1" icon="sort" />
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="fechaHoraPago">
+              <div class="d-flex">
+                <span jhiTranslate="citasyncApp.pagoTransaccion.fechaHoraPago">Fecha Hora Pago</span>
+                <fa-icon class="p-1" icon="sort" />
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="fechaCreacion">
+              <div class="d-flex">
+                <span jhiTranslate="citasyncApp.pagoTransaccion.fechaCreacion">Fecha Creacion</span>
+                <fa-icon class="p-1" icon="sort" />
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="usuarioCreacion">
+              <div class="d-flex">
+                <span jhiTranslate="citasyncApp.pagoTransaccion.usuarioCreacion">Usuario Creacion</span>
+                <fa-icon class="p-1" icon="sort" />
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="fechaActualizacion">
+              <div class="d-flex">
+                <span jhiTranslate="citasyncApp.pagoTransaccion.fechaActualizacion">Fecha Actualizacion</span>
+                <fa-icon class="p-1" icon="sort" />
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="usuarioActualizacion">
+              <div class="d-flex">
+                <span jhiTranslate="citasyncApp.pagoTransaccion.usuarioActualizacion">Usuario Actualizacion</span>
+                <fa-icon class="p-1" icon="sort" />
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="cita.codigoCita">
+              <div class="d-flex">
+                <span jhiTranslate="citasyncApp.pagoTransaccion.cita">Cita</span>
+                <fa-icon class="p-1" icon="sort" />
+              </div>
+            </th>
+            <th scope="col"></th>
+          </tr>
+        </thead>
+        <tbody>
+          @for (pagoTransaccion of pagoTransaccions(); track trackId(pagoTransaccion)) {
+            <tr data-cy="entityTable">
+              <td>
+                <a [routerLink]="['/pago-transaccion', pagoTransaccion.id, 'view']">{{ pagoTransaccion.id }}</a>
+              </td>
+              <td>{{ pagoTransaccion.codigoTransaccion }}</td>
+              <td>{{ pagoTransaccion.montoTotal }}</td>
+              <td [jhiTranslate]="'citasyncApp.MetodoPago.' + (pagoTransaccion.metodoPago ?? 'null')">
+                {{
+                  { null: '', YAPE: 'YAPE', PLIN: 'PLIN', TARJETA: 'TARJETA', EFECTIVO: 'EFECTIVO' }[pagoTransaccion.metodoPago ?? 'null']
+                }}
+              </td>
+              <td [jhiTranslate]="'citasyncApp.EstadoPago.' + (pagoTransaccion.estadoPago ?? 'null')">
+                {{ { null: '', PAGADO: 'PAGADO', ANULADO: 'ANULADO', REEMBOLSADO: 'REEMBOLSADO' }[pagoTransaccion.estadoPago ?? 'null'] }}
+              </td>
+              <td>{{ pagoTransaccion.numeroOperacion }}</td>
+              <td [jhiTranslate]="'citasyncApp.TipoComprobante.' + (pagoTransaccion.tipoComprobante ?? 'null')">
+                {{ { null: '', BOLETA: 'BOLETA', FACTURA: 'FACTURA' }[pagoTransaccion.tipoComprobante ?? 'null'] }}
+              </td>
+              <td>{{ pagoTransaccion.numeroComprobante }}</td>
+              <td>{{ pagoTransaccion.rucCliente }}</td>
+              <td>{{ pagoTransaccion.razonSocialCliente }}</td>
+              <td>{{ pagoTransaccion.motivoAnulacion }}</td>
+              <td>{{ pagoTransaccion.fechaHoraPago | formatMediumDatetime }}</td>
+              <td>{{ pagoTransaccion.fechaCreacion | formatMediumDatetime }}</td>
+              <td>{{ pagoTransaccion.usuarioCreacion }}</td>
+              <td>{{ pagoTransaccion.fechaActualizacion | formatMediumDatetime }}</td>
+              <td>{{ pagoTransaccion.usuarioActualizacion }}</td>
+              <td>
+                @if (pagoTransaccion.cita) {
+                  <div>
+                    <a [routerLink]="['/cita-medica', pagoTransaccion.cita.id, 'view']">{{ pagoTransaccion.cita.codigoCita }}</a>
+                  </div>
+                }
+              </td>
+              <td class="text-end">
+                <div class="btn-group">
+                  <a
+                    [routerLink]="['/pago-transaccion', pagoTransaccion.id, 'view']"
+                    class="btn btn-info btn-sm"
+                    data-cy="entityDetailsButton"
+                  >
+                    <fa-icon icon="eye" />
+                    <span class="d-none d-md-inline" jhiTranslate="entity.action.view">Vista</span>
+                  </a>
+
+                  <a
+                    [routerLink]="['/pago-transaccion', pagoTransaccion.id, 'edit']"
+                    class="btn btn-primary btn-sm"
+                    data-cy="entityEditButton"
+                  >
+                    <fa-icon icon="pencil-alt" />
+                    <span class="d-none d-md-inline" jhiTranslate="entity.action.edit">Editar</span>
+                  </a>
+
+                  <button type="button" (click)="delete(pagoTransaccion)" class="btn btn-danger btn-sm" data-cy="entityDeleteButton">
+                    <fa-icon icon="times" />
+                    <span class="d-none d-md-inline" jhiTranslate="entity.action.delete">Eliminar</span>
+                  </button>
+                </div>
+              </td>
+            </tr>
+          }
+        </tbody>
+      </table>
+    </div>
+  }
+</div>

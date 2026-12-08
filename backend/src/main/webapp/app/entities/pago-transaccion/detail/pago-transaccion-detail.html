@@ -1,0 +1,106 @@
+<div class="d-flex justify-content-center">
+  <div class="col-8">
+    @if (pagoTransaccion(); as pagoTransaccionRef) {
+      <div>
+        <h2 data-cy="pagoTransaccionDetailsHeading">
+          <span jhiTranslate="citasyncApp.pagoTransaccion.detail.title">Pago Transaccion</span>
+        </h2>
+
+        <hr />
+
+        <jhi-alert-error />
+
+        <jhi-alert />
+
+        <dl class="row-md jh-entity-details">
+          <dt><span jhiTranslate="global.field.id">ID</span></dt>
+          <dd>
+            <span>{{ pagoTransaccionRef.id }}</span>
+          </dd>
+          <dt><span jhiTranslate="citasyncApp.pagoTransaccion.codigoTransaccion">Codigo Transaccion</span></dt>
+          <dd>
+            <span>{{ pagoTransaccionRef.codigoTransaccion }}</span>
+          </dd>
+          <dt><span jhiTranslate="citasyncApp.pagoTransaccion.montoTotal">Monto Total</span></dt>
+          <dd>
+            <span>{{ pagoTransaccionRef.montoTotal }}</span>
+          </dd>
+          <dt><span jhiTranslate="citasyncApp.pagoTransaccion.metodoPago">Metodo Pago</span></dt>
+          <dd>
+            <span [jhiTranslate]="'citasyncApp.MetodoPago.' + (pagoTransaccionRef.metodoPago ?? 'null')">{{
+              { null: '', YAPE: 'YAPE', PLIN: 'PLIN', TARJETA: 'TARJETA', EFECTIVO: 'EFECTIVO' }[pagoTransaccionRef.metodoPago ?? 'null']
+            }}</span>
+          </dd>
+          <dt><span jhiTranslate="citasyncApp.pagoTransaccion.estadoPago">Estado Pago</span></dt>
+          <dd>
+            <span [jhiTranslate]="'citasyncApp.EstadoPago.' + (pagoTransaccionRef.estadoPago ?? 'null')">{{
+              { null: '', PAGADO: 'PAGADO', ANULADO: 'ANULADO', REEMBOLSADO: 'REEMBOLSADO' }[pagoTransaccionRef.estadoPago ?? 'null']
+            }}</span>
+          </dd>
+          <dt><span jhiTranslate="citasyncApp.pagoTransaccion.numeroOperacion">Numero Operacion</span></dt>
+          <dd>
+            <span>{{ pagoTransaccionRef.numeroOperacion }}</span>
+          </dd>
+          <dt><span jhiTranslate="citasyncApp.pagoTransaccion.tipoComprobante">Tipo Comprobante</span></dt>
+          <dd>
+            <span [jhiTranslate]="'citasyncApp.TipoComprobante.' + (pagoTransaccionRef.tipoComprobante ?? 'null')">{{
+              { null: '', BOLETA: 'BOLETA', FACTURA: 'FACTURA' }[pagoTransaccionRef.tipoComprobante ?? 'null']
+            }}</span>
+          </dd>
+          <dt><span jhiTranslate="citasyncApp.pagoTransaccion.numeroComprobante">Numero Comprobante</span></dt>
+          <dd>
+            <span>{{ pagoTransaccionRef.numeroComprobante }}</span>
+          </dd>
+          <dt><span jhiTranslate="citasyncApp.pagoTransaccion.rucCliente">Ruc Cliente</span></dt>
+          <dd>
+            <span>{{ pagoTransaccionRef.rucCliente }}</span>
+          </dd>
+          <dt><span jhiTranslate="citasyncApp.pagoTransaccion.razonSocialCliente">Razon Social Cliente</span></dt>
+          <dd>
+            <span>{{ pagoTransaccionRef.razonSocialCliente }}</span>
+          </dd>
+          <dt><span jhiTranslate="citasyncApp.pagoTransaccion.motivoAnulacion">Motivo Anulacion</span></dt>
+          <dd>
+            <span>{{ pagoTransaccionRef.motivoAnulacion }}</span>
+          </dd>
+          <dt><span jhiTranslate="citasyncApp.pagoTransaccion.fechaHoraPago">Fecha Hora Pago</span></dt>
+          <dd>
+            <span>{{ pagoTransaccionRef.fechaHoraPago | formatMediumDatetime }}</span>
+          </dd>
+          <dt><span jhiTranslate="citasyncApp.pagoTransaccion.fechaCreacion">Fecha Creacion</span></dt>
+          <dd>
+            <span>{{ pagoTransaccionRef.fechaCreacion | formatMediumDatetime }}</span>
+          </dd>
+          <dt><span jhiTranslate="citasyncApp.pagoTransaccion.usuarioCreacion">Usuario Creacion</span></dt>
+          <dd>
+            <span>{{ pagoTransaccionRef.usuarioCreacion }}</span>
+          </dd>
+          <dt><span jhiTranslate="citasyncApp.pagoTransaccion.fechaActualizacion">Fecha Actualizacion</span></dt>
+          <dd>
+            <span>{{ pagoTransaccionRef.fechaActualizacion | formatMediumDatetime }}</span>
+          </dd>
+          <dt><span jhiTranslate="citasyncApp.pagoTransaccion.usuarioActualizacion">Usuario Actualizacion</span></dt>
+          <dd>
+            <span>{{ pagoTransaccionRef.usuarioActualizacion }}</span>
+          </dd>
+          <dt><span jhiTranslate="citasyncApp.pagoTransaccion.cita">Cita</span></dt>
+          <dd>
+            @if (pagoTransaccion()!.cita) {
+              <div>
+                <a [routerLink]="['/cita-medica', pagoTransaccion()!.cita?.id, 'view']">{{ pagoTransaccionRef.cita?.codigoCita }}</a>
+              </div>
+            }
+          </dd>
+        </dl>
+
+        <button type="button" (click)="previousState()" class="btn btn-info" data-cy="entityDetailsBackButton">
+          <fa-icon icon="arrow-left" />&nbsp;<span jhiTranslate="entity.action.back">Volver</span>
+        </button>
+
+        <button type="button" [routerLink]="['/pago-transaccion', pagoTransaccionRef.id, 'edit']" class="btn btn-primary">
+          <fa-icon icon="pencil-alt" />&nbsp;<span jhiTranslate="entity.action.edit">Editar</span>
+        </button>
+      </div>
+    }
+  </div>
+</div>

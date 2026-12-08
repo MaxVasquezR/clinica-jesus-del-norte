@@ -1,0 +1,30 @@
+{
+  "citasyncApp": {
+    "cie10": {
+      "home": {
+        "title": "Cie 10s",
+        "refreshListLabel": "Refrescar lista",
+        "createLabel": "Crear nuevo Cie 10",
+        "createOrEditLabel": "Crear o editar Cie 10",
+        "notFound": "Ningún Cie 10s encontrado"
+      },
+      "created": "Un nuevo Cie 10 ha sido creado con el identificador {{ param }}",
+      "updated": "Un Cie 10 ha sido actualizado con el identificador {{ param }}",
+      "deleted": "Un Cie 10 ha sido eliminado con el identificador {{ param }}",
+      "delete": {
+        "question": "¿Seguro que quiere eliminar Cie 10 {{ id }}?"
+      },
+      "detail": {
+        "title": "Cie 10"
+      },
+      "id": "ID",
+      "codigo": "Codigo",
+      "descripcion": "Descripcion",
+      "activo": "Activo",
+      "fechaCreacion": "Fecha Creacion",
+      "usuarioCreacion": "Usuario Creacion",
+      "fechaActualizacion": "Fecha Actualizacion",
+      "usuarioActualizacion": "Usuario Actualizacion"
+    }
+  }
+}

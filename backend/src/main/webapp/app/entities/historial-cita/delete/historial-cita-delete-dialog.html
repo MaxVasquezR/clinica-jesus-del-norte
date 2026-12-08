@@ -1,0 +1,30 @@
+@if (historialCita) {
+  <form name="deleteForm" (ngSubmit)="confirmDelete(historialCita.id)">
+    <div class="modal-header">
+      <h4 class="modal-title" data-cy="historialCitaDeleteDialogHeading" jhiTranslate="entity.delete.title">
+        Confirmar operación de borrado
+      </h4>
+    </div>
+
+    <div class="modal-body">
+      <jhi-alert-error />
+      <p
+        id="jhi-delete-historialCita-heading"
+        jhiTranslate="citasyncApp.historialCita.delete.question"
+        [translateValues]="{ id: historialCita.id }"
+      >
+        ¿Seguro que quiere eliminar Historial Cita {{ historialCita.id }}?
+      </p>
+    </div>
+
+    <div class="modal-footer">
+      <button type="button" class="btn btn-secondary" (click)="cancel()">
+        <fa-icon icon="ban" />&nbsp;<span jhiTranslate="entity.action.cancel">Cancelar</span>
+      </button>
+
+      <button id="jhi-confirm-delete-historialCita" data-cy="entityConfirmDeleteButton" type="submit" class="btn btn-danger">
+        <fa-icon icon="times" />&nbsp;<span jhiTranslate="entity.action.delete">Eliminar</span>
+      </button>
+    </div>
+  </form>
+}

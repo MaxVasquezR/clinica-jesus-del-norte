@@ -1,0 +1,76 @@
+<div class="d-flex justify-content-center">
+  <div class="col-8">
+    @if (atencionMedica(); as atencionMedicaRef) {
+      <div>
+        <h2 data-cy="atencionMedicaDetailsHeading"><span jhiTranslate="citasyncApp.atencionMedica.detail.title">Atencion Medica</span></h2>
+
+        <hr />
+
+        <jhi-alert-error />
+
+        <jhi-alert />
+
+        <dl class="row-md jh-entity-details">
+          <dt><span jhiTranslate="global.field.id">ID</span></dt>
+          <dd>
+            <span>{{ atencionMedicaRef.id }}</span>
+          </dd>
+          <dt><span jhiTranslate="citasyncApp.atencionMedica.fechaHoraInicio">Fecha Hora Inicio</span></dt>
+          <dd>
+            <span>{{ atencionMedicaRef.fechaHoraInicio | formatMediumDatetime }}</span>
+          </dd>
+          <dt><span jhiTranslate="citasyncApp.atencionMedica.fechaHoraFin">Fecha Hora Fin</span></dt>
+          <dd>
+            <span>{{ atencionMedicaRef.fechaHoraFin | formatMediumDatetime }}</span>
+          </dd>
+          <dt><span jhiTranslate="citasyncApp.atencionMedica.evolucion">Evolucion</span></dt>
+          <dd>
+            <span>{{ atencionMedicaRef.evolucion }}</span>
+          </dd>
+          <dt><span jhiTranslate="citasyncApp.atencionMedica.tratamiento">Tratamiento</span></dt>
+          <dd>
+            <span>{{ atencionMedicaRef.tratamiento }}</span>
+          </dd>
+          <dt><span jhiTranslate="citasyncApp.atencionMedica.estado">Estado</span></dt>
+          <dd>
+            <span [jhiTranslate]="'citasyncApp.EstadoAtencion.' + (atencionMedicaRef.estado ?? 'null')">{{
+              { null: '', EN_CURSO: 'EN_CURSO', COMPLETADA: 'COMPLETADA', SUSPENDIDA: 'SUSPENDIDA' }[atencionMedicaRef.estado ?? 'null']
+            }}</span>
+          </dd>
+          <dt><span jhiTranslate="citasyncApp.atencionMedica.fechaCreacion">Fecha Creacion</span></dt>
+          <dd>
+            <span>{{ atencionMedicaRef.fechaCreacion | formatMediumDatetime }}</span>
+          </dd>
+          <dt><span jhiTranslate="citasyncApp.atencionMedica.usuarioCreacion">Usuario Creacion</span></dt>
+          <dd>
+            <span>{{ atencionMedicaRef.usuarioCreacion }}</span>
+          </dd>
+          <dt><span jhiTranslate="citasyncApp.atencionMedica.fechaActualizacion">Fecha Actualizacion</span></dt>
+          <dd>
+            <span>{{ atencionMedicaRef.fechaActualizacion | formatMediumDatetime }}</span>
+          </dd>
+          <dt><span jhiTranslate="citasyncApp.atencionMedica.usuarioActualizacion">Usuario Actualizacion</span></dt>
+          <dd>
+            <span>{{ atencionMedicaRef.usuarioActualizacion }}</span>
+          </dd>
+          <dt><span jhiTranslate="citasyncApp.atencionMedica.cita">Cita</span></dt>
+          <dd>
+            @if (atencionMedica()!.cita) {
+              <div>
+                <a [routerLink]="['/cita-medica', atencionMedica()!.cita?.id, 'view']">{{ atencionMedicaRef.cita?.codigoCita }}</a>
+              </div>
+            }
+          </dd>
+        </dl>
+
+        <button type="button" (click)="previousState()" class="btn btn-info" data-cy="entityDetailsBackButton">
+          <fa-icon icon="arrow-left" />&nbsp;<span jhiTranslate="entity.action.back">Volver</span>
+        </button>
+
+        <button type="button" [routerLink]="['/atencion-medica', atencionMedicaRef.id, 'edit']" class="btn btn-primary">
+          <fa-icon icon="pencil-alt" />&nbsp;<span jhiTranslate="entity.action.edit">Editar</span>
+        </button>
+      </div>
+    }
+  </div>
+</div>

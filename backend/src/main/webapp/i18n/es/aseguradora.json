@@ -1,0 +1,29 @@
+{
+  "citasyncApp": {
+    "aseguradora": {
+      "home": {
+        "title": "Aseguradoras",
+        "refreshListLabel": "Refrescar lista",
+        "createLabel": "Crear nuevo Aseguradora",
+        "createOrEditLabel": "Crear o editar Aseguradora",
+        "notFound": "Ningún Aseguradoras encontrado"
+      },
+      "created": "Un nuevo Aseguradora ha sido creado con el identificador {{ param }}",
+      "updated": "Un Aseguradora ha sido actualizado con el identificador {{ param }}",
+      "deleted": "Un Aseguradora ha sido eliminado con el identificador {{ param }}",
+      "delete": {
+        "question": "¿Seguro que quiere eliminar Aseguradora {{ id }}?"
+      },
+      "detail": {
+        "title": "Aseguradora"
+      },
+      "id": "ID",
+      "nombre": "Nombre",
+      "activo": "Activo",
+      "fechaCreacion": "Fecha Creacion",
+      "usuarioCreacion": "Usuario Creacion",
+      "fechaActualizacion": "Fecha Actualizacion",
+      "usuarioActualizacion": "Usuario Actualizacion"
+    }
+  }
+}

@@ -1,0 +1,94 @@
+<div class="d-flex justify-content-center">
+  <div class="col-8">
+    @if (usuario(); as usuarioRef) {
+      <div>
+        <h2 data-cy="usuarioDetailsHeading"><span jhiTranslate="citasyncApp.usuario.detail.title">Usuario</span></h2>
+
+        <hr />
+
+        <jhi-alert-error />
+
+        <jhi-alert />
+
+        <dl class="row-md jh-entity-details">
+          <dt><span jhiTranslate="global.field.id">ID</span></dt>
+          <dd>
+            <span>{{ usuarioRef.id }}</span>
+          </dd>
+          <dt><span jhiTranslate="citasyncApp.usuario.username">Username</span></dt>
+          <dd>
+            <span>{{ usuarioRef.username }}</span>
+          </dd>
+          <dt><span jhiTranslate="citasyncApp.usuario.contrasenaHash">Contrasena Hash</span></dt>
+          <dd>
+            <span>{{ usuarioRef.contrasenaHash }}</span>
+          </dd>
+          <dt><span jhiTranslate="citasyncApp.usuario.activo">Activo</span></dt>
+          <dd>
+            <span>{{ usuarioRef.activo }}</span>
+          </dd>
+          <dt><span jhiTranslate="citasyncApp.usuario.intentosFallidos">Intentos Fallidos</span></dt>
+          <dd>
+            <span>{{ usuarioRef.intentosFallidos }}</span>
+          </dd>
+          <dt><span jhiTranslate="citasyncApp.usuario.bloqueadoHasta">Bloqueado Hasta</span></dt>
+          <dd>
+            <span>{{ usuarioRef.bloqueadoHasta | formatMediumDatetime }}</span>
+          </dd>
+          <dt><span jhiTranslate="citasyncApp.usuario.ultimoAcceso">Ultimo Acceso</span></dt>
+          <dd>
+            <span>{{ usuarioRef.ultimoAcceso | formatMediumDatetime }}</span>
+          </dd>
+          <dt><span jhiTranslate="citasyncApp.usuario.refreshTokenHash">Refresh Token Hash</span></dt>
+          <dd>
+            <span>{{ usuarioRef.refreshTokenHash }}</span>
+          </dd>
+          <dt><span jhiTranslate="citasyncApp.usuario.refreshTokenExpira">Refresh Token Expira</span></dt>
+          <dd>
+            <span>{{ usuarioRef.refreshTokenExpira | formatMediumDatetime }}</span>
+          </dd>
+          <dt><span jhiTranslate="citasyncApp.usuario.fechaCreacion">Fecha Creacion</span></dt>
+          <dd>
+            <span>{{ usuarioRef.fechaCreacion | formatMediumDatetime }}</span>
+          </dd>
+          <dt><span jhiTranslate="citasyncApp.usuario.usuarioCreacion">Usuario Creacion</span></dt>
+          <dd>
+            <span>{{ usuarioRef.usuarioCreacion }}</span>
+          </dd>
+          <dt><span jhiTranslate="citasyncApp.usuario.fechaActualizacion">Fecha Actualizacion</span></dt>
+          <dd>
+            <span>{{ usuarioRef.fechaActualizacion | formatMediumDatetime }}</span>
+          </dd>
+          <dt><span jhiTranslate="citasyncApp.usuario.usuarioActualizacion">Usuario Actualizacion</span></dt>
+          <dd>
+            <span>{{ usuarioRef.usuarioActualizacion }}</span>
+          </dd>
+          <dt><span jhiTranslate="citasyncApp.usuario.persona">Persona</span></dt>
+          <dd>
+            @if (usuario()!.persona) {
+              <div>
+                <a [routerLink]="['/persona', usuario()!.persona?.id, 'view']">{{ usuarioRef.persona?.numeroDocumento }}</a>
+              </div>
+            }
+          </dd>
+          <dt><span jhiTranslate="citasyncApp.usuario.rol">Rol</span></dt>
+          <dd>
+            @if (usuario()!.rol) {
+              <div>
+                <a [routerLink]="['/rol', usuario()!.rol?.id, 'view']">{{ usuarioRef.rol?.nombre }}</a>
+              </div>
+            }
+          </dd>
+        </dl>
+
+        <button type="button" (click)="previousState()" class="btn btn-info" data-cy="entityDetailsBackButton">
+          <fa-icon icon="arrow-left" />&nbsp;<span jhiTranslate="entity.action.back">Volver</span>
+        </button>
+
+        <button type="button" [routerLink]="['/usuario', usuarioRef.id, 'edit']" class="btn btn-primary">
+          <fa-icon icon="pencil-alt" />&nbsp;<span jhiTranslate="entity.action.edit">Editar</span>
+        </button>
+      </div>
+    }
+  </div>
+</div>

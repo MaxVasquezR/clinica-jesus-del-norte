@@ -1,0 +1,62 @@
+<div class="d-flex justify-content-center">
+  <div class="col-8">
+    @if (especialidad(); as especialidadRef) {
+      <div>
+        <h2 data-cy="especialidadDetailsHeading"><span jhiTranslate="citasyncApp.especialidad.detail.title">Especialidad</span></h2>
+
+        <hr />
+
+        <jhi-alert-error />
+
+        <jhi-alert />
+
+        <dl class="row-md jh-entity-details">
+          <dt><span jhiTranslate="global.field.id">ID</span></dt>
+          <dd>
+            <span>{{ especialidadRef.id }}</span>
+          </dd>
+          <dt><span jhiTranslate="citasyncApp.especialidad.nombre">Nombre</span></dt>
+          <dd>
+            <span>{{ especialidadRef.nombre }}</span>
+          </dd>
+          <dt><span jhiTranslate="citasyncApp.especialidad.descripcion">Descripcion</span></dt>
+          <dd>
+            <span>{{ especialidadRef.descripcion }}</span>
+          </dd>
+          <dt><span jhiTranslate="citasyncApp.especialidad.precioBase">Precio Base</span></dt>
+          <dd>
+            <span>{{ especialidadRef.precioBase }}</span>
+          </dd>
+          <dt><span jhiTranslate="citasyncApp.especialidad.activo">Activo</span></dt>
+          <dd>
+            <span>{{ especialidadRef.activo }}</span>
+          </dd>
+          <dt><span jhiTranslate="citasyncApp.especialidad.fechaCreacion">Fecha Creacion</span></dt>
+          <dd>
+            <span>{{ especialidadRef.fechaCreacion | formatMediumDatetime }}</span>
+          </dd>
+          <dt><span jhiTranslate="citasyncApp.especialidad.usuarioCreacion">Usuario Creacion</span></dt>
+          <dd>
+            <span>{{ especialidadRef.usuarioCreacion }}</span>
+          </dd>
+          <dt><span jhiTranslate="citasyncApp.especialidad.fechaActualizacion">Fecha Actualizacion</span></dt>
+          <dd>
+            <span>{{ especialidadRef.fechaActualizacion | formatMediumDatetime }}</span>
+          </dd>
+          <dt><span jhiTranslate="citasyncApp.especialidad.usuarioActualizacion">Usuario Actualizacion</span></dt>
+          <dd>
+            <span>{{ especialidadRef.usuarioActualizacion }}</span>
+          </dd>
+        </dl>
+
+        <button type="button" (click)="previousState()" class="btn btn-info" data-cy="entityDetailsBackButton">
+          <fa-icon icon="arrow-left" />&nbsp;<span jhiTranslate="entity.action.back">Volver</span>
+        </button>
+
+        <button type="button" [routerLink]="['/especialidad', especialidadRef.id, 'edit']" class="btn btn-primary">
+          <fa-icon icon="pencil-alt" />&nbsp;<span jhiTranslate="entity.action.edit">Editar</span>
+        </button>
+      </div>
+    }
+  </div>
+</div>

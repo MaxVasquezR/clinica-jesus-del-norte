@@ -1,0 +1,39 @@
+{
+  "citasyncApp": {
+    "pagoTransaccion": {
+      "home": {
+        "title": "Pago Transaccions",
+        "refreshListLabel": "Refrescar lista",
+        "createLabel": "Crear nuevo Pago Transaccion",
+        "createOrEditLabel": "Crear o editar Pago Transaccion",
+        "notFound": "Ningún Pago Transaccions encontrado"
+      },
+      "created": "Un nuevo Pago Transaccion ha sido creado con el identificador {{ param }}",
+      "updated": "Un Pago Transaccion ha sido actualizado con el identificador {{ param }}",
+      "deleted": "Un Pago Transaccion ha sido eliminado con el identificador {{ param }}",
+      "delete": {
+        "question": "¿Seguro que quiere eliminar Pago Transaccion {{ id }}?"
+      },
+      "detail": {
+        "title": "Pago Transaccion"
+      },
+      "id": "ID",
+      "codigoTransaccion": "Codigo Transaccion",
+      "montoTotal": "Monto Total",
+      "metodoPago": "Metodo Pago",
+      "estadoPago": "Estado Pago",
+      "numeroOperacion": "Numero Operacion",
+      "tipoComprobante": "Tipo Comprobante",
+      "numeroComprobante": "Numero Comprobante",
+      "rucCliente": "Ruc Cliente",
+      "razonSocialCliente": "Razon Social Cliente",
+      "motivoAnulacion": "Motivo Anulacion",
+      "fechaHoraPago": "Fecha Hora Pago",
+      "fechaCreacion": "Fecha Creacion",
+      "usuarioCreacion": "Usuario Creacion",
+      "fechaActualizacion": "Fecha Actualizacion",
+      "usuarioActualizacion": "Usuario Actualizacion",
+      "cita": "Cita"
+    }
+  }
+}

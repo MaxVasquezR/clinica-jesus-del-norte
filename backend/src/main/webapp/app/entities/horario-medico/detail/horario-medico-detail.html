@@ -1,0 +1,89 @@
+<div class="d-flex justify-content-center">
+  <div class="col-8">
+    @if (horarioMedico(); as horarioMedicoRef) {
+      <div>
+        <h2 data-cy="horarioMedicoDetailsHeading"><span jhiTranslate="citasyncApp.horarioMedico.detail.title">Horario Medico</span></h2>
+
+        <hr />
+
+        <jhi-alert-error />
+
+        <jhi-alert />
+
+        <dl class="row-md jh-entity-details">
+          <dt><span jhiTranslate="global.field.id">ID</span></dt>
+          <dd>
+            <span>{{ horarioMedicoRef.id }}</span>
+          </dd>
+          <dt><span jhiTranslate="citasyncApp.horarioMedico.diaSemana">Dia Semana</span></dt>
+          <dd>
+            <span [jhiTranslate]="'citasyncApp.DiaSemana.' + (horarioMedicoRef.diaSemana ?? 'null')">{{
+              {
+                null: '',
+                LUNES: 'LUNES',
+                MARTES: 'MARTES',
+                MIERCOLES: 'MIERCOLES',
+                JUEVES: 'JUEVES',
+                VIERNES: 'VIERNES',
+                SABADO: 'SABADO',
+                DOMINGO: 'DOMINGO',
+              }[horarioMedicoRef.diaSemana ?? 'null']
+            }}</span>
+          </dd>
+          <dt><span jhiTranslate="citasyncApp.horarioMedico.horaInicio">Hora Inicio</span></dt>
+          <dd>
+            <span>{{ horarioMedicoRef.horaInicio }}</span>
+          </dd>
+          <dt><span jhiTranslate="citasyncApp.horarioMedico.horaFin">Hora Fin</span></dt>
+          <dd>
+            <span>{{ horarioMedicoRef.horaFin }}</span>
+          </dd>
+          <dt><span jhiTranslate="citasyncApp.horarioMedico.duracionCitaMinutos">Duracion Cita Minutos</span></dt>
+          <dd>
+            <span>{{ horarioMedicoRef.duracionCitaMinutos }}</span>
+          </dd>
+          <dt><span jhiTranslate="citasyncApp.horarioMedico.consultorio">Consultorio</span></dt>
+          <dd>
+            <span>{{ horarioMedicoRef.consultorio }}</span>
+          </dd>
+          <dt><span jhiTranslate="citasyncApp.horarioMedico.activo">Activo</span></dt>
+          <dd>
+            <span>{{ horarioMedicoRef.activo }}</span>
+          </dd>
+          <dt><span jhiTranslate="citasyncApp.horarioMedico.fechaCreacion">Fecha Creacion</span></dt>
+          <dd>
+            <span>{{ horarioMedicoRef.fechaCreacion | formatMediumDatetime }}</span>
+          </dd>
+          <dt><span jhiTranslate="citasyncApp.horarioMedico.usuarioCreacion">Usuario Creacion</span></dt>
+          <dd>
+            <span>{{ horarioMedicoRef.usuarioCreacion }}</span>
+          </dd>
+          <dt><span jhiTranslate="citasyncApp.horarioMedico.fechaActualizacion">Fecha Actualizacion</span></dt>
+          <dd>
+            <span>{{ horarioMedicoRef.fechaActualizacion | formatMediumDatetime }}</span>
+          </dd>
+          <dt><span jhiTranslate="citasyncApp.horarioMedico.usuarioActualizacion">Usuario Actualizacion</span></dt>
+          <dd>
+            <span>{{ horarioMedicoRef.usuarioActualizacion }}</span>
+          </dd>
+          <dt><span jhiTranslate="citasyncApp.horarioMedico.medico">Medico</span></dt>
+          <dd>
+            @if (horarioMedico()!.medico) {
+              <div>
+                <a [routerLink]="['/medico', horarioMedico()!.medico?.id, 'view']">{{ horarioMedicoRef.medico?.codigoColegiatura }}</a>
+              </div>
+            }
+          </dd>
+        </dl>
+
+        <button type="button" (click)="previousState()" class="btn btn-info" data-cy="entityDetailsBackButton">
+          <fa-icon icon="arrow-left" />&nbsp;<span jhiTranslate="entity.action.back">Volver</span>
+        </button>
+
+        <button type="button" [routerLink]="['/horario-medico', horarioMedicoRef.id, 'edit']" class="btn btn-primary">
+          <fa-icon icon="pencil-alt" />&nbsp;<span jhiTranslate="entity.action.edit">Editar</span>
+        </button>
+      </div>
+    }
+  </div>
+</div>

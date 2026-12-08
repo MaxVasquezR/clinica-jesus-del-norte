@@ -4,10 +4,12 @@ Sistema de citas médicas para la Clínica Jesús del Norte.
 
 - **Backend:** **Java con Spring Boot y JHipster**, mediante una **API REST** con seguridad JWT por roles. JHipster genera el proyecto desde el modelo JDL, guarda los datos en su base **H2** (visible en http://localhost:9999/h2-console) y con **Liquibase** crea las tablas y carga los datos de ejemplo.
 - **Frontend:** **Blazor con C#, HTML y CSS**, para el personal de la clínica. Consume la API REST de JHipster y no tiene base de datos propia.
+- **Interfaz de JHipster:** la página de inicio de JHipster (Angular) en http://localhost:9999, con el CRUD de las 17 entidades para el administrador.
 
 | Capa | Tecnologías | Carpeta | Dirección |
 |------|-------------|---------|-----------|
-| Backend | Java 21, Spring Boot y JHipster; API REST con JWT | `backend` | http://localhost:9999 |
+| Backend | Java 21, Spring Boot y JHipster; API REST con JWT | `backend` | http://localhost:9999/api |
+| Interfaz JHipster | Angular generado por JHipster | `backend/src/main/webapp` | http://localhost:9999 |
 | Base de datos | H2 (dentro de JHipster), creada con Liquibase | `backend/h2db` | http://localhost:9999/h2-console |
 | Frontend | Blazor con C#, HTML y CSS | `frontend` | http://localhost:5080 |
 
@@ -21,7 +23,7 @@ Proyecto final del curso Desarrollo de Servicios Web (IDAT, 2026).
 - Alexander Navas Rivadeneyra
 - Danny Daniela Relaiza Bances
 
-Docente: Ing. Daniel Arias Huallullo
+Docente: Luis Eduardo Namuche Maldonado
 
 Repositorio: https://github.com/MaxVasquezR/clinica-jesus-del-norte
 
@@ -128,7 +130,7 @@ cd backend
 .\mvnw.cmd
 ```
 
-La primera vez Maven descarga las dependencias (varios minutos). Está listo cuando aparece `Application 'citasync' is running!`. En ese momento Liquibase ya creó la base con los datos de ejemplo.
+La primera vez Maven descarga las dependencias, y también Node y los paquetes de la interfaz de JHipster dentro de `backend/target` (varios minutos, con internet). Está listo cuando aparece `Application 'citasync' is running!`. En ese momento Liquibase ya creó la base con los datos de ejemplo, y en **http://localhost:9999** se ve la página de inicio de JHipster (iniciar sesión con `admin` / `CitaSync2026` para ver el menú **Entidades**).
 
 **Paso 4. Levantar el frontend** (carpeta `frontend`, terminal 2: abrir otra ventana de PowerShell)
 
@@ -207,7 +209,7 @@ cd backend
 ./mvnw
 ```
 
-Si aparece "Permission denied", dar permiso una vez con `chmod +x mvnw`. Está listo cuando aparece `Application 'citasync' is running!`.
+Si aparece "Permission denied", dar permiso una vez con `chmod +x mvnw`. La primera vez también descarga Node y compila la interfaz de JHipster (varios minutos). Está listo cuando aparece `Application 'citasync' is running!`; la página de inicio de JHipster queda en **http://localhost:9999**.
 
 **Paso 4. Levantar el frontend** (carpeta `frontend`, terminal 2: otra pestaña de la terminal)
 
@@ -264,6 +266,7 @@ npx newman run postman/CitaSync_API_Tests.json
 | Recurso | URL | Para qué |
 |---------|-----|----------|
 | Interfaz Blazor | http://localhost:5080 | Pantallas del personal (iniciar sesión con un usuario de la tabla de abajo) |
+| Interfaz JHipster | http://localhost:9999 | Página de inicio de JHipster; con `admin` / `CitaSync2026`, menú **Entidades** con el CRUD de las 17 tablas |
 | Swagger UI | http://localhost:9999/swagger-ui/index.html | Probar la API; botón **Authorize** con el token del login |
 | Consola H2 | http://localhost:9999/h2-console | Ver las tablas y los datos (botón **Connect**) |
 | API JHipster | http://localhost:9999/api | La usan Blazor y Postman |
@@ -463,6 +466,7 @@ En la base los estados se guardan en mayúsculas (`EN_TRIAJE`); la API los devue
 │ http://localhost:9999                          │  JWT   │ http://localhost:5080        │
 │  · API REST de la clínica /api/...  + JWT      │        └──────────────────────────────┘
 │  · CRUD generado por JHipster /api/admin/...   │
+│  · Interfaz Angular de JHipster en /           │
 │  · Liquibase: crea las 17 tablas y carga datos │
 │  · Base H2: backend/h2db (/h2-console)         │
 └────────────────────────────────────────────────┘
@@ -740,6 +744,7 @@ backend/                            BACKEND: Java + Spring Boot + JHipster (puer
 │   ├── web/rest/clinica/           API de la clínica, filtro de roles y manejo de errores
 │   ├── security/                   JWT, sesión vigente y usuarios de la tabla usuario
 │   └── config/                     Configuración de Spring, seguridad y Swagger
+├── src/main/webapp/                Interfaz Angular de JHipster (página de inicio y CRUD de /api/admin)
 └── src/main/resources/config/liquibase/
     ├── changelog/                  Tablas generadas por JHipster y reglas extra
     └── fake-data/                  Datos de ejemplo de la clínica (un CSV por tabla)
@@ -761,6 +766,8 @@ frontend/                           FRONTEND: Blazor con C#, HTML y CSS (puerto 
 |----------|----------|
 | `java` no se reconoce, `JAVA_HOME` no definido o versión antigua | Instalar el JDK 21 y abrir una terminal nueva |
 | Blazor dice "No se pudo conectar con el backend JHipster" | JHipster no está encendido: levantarlo primero en el puerto 9999 |
+| http://localhost:9999 no muestra la página de JHipster | Se levantó sin compilar la interfaz: detener JHipster y volver a ejecutar `./mvnw` (o `.\mvnw.cmd`) sin `-Dskip.npm` |
+| El primer `./mvnw` falla al descargar Node o los paquetes npm | Revisar la conexión a internet y volver a ejecutarlo |
 | El puerto 9999 está ocupado | Cerrar el programa que lo usa o cambiar `server.port` en `application-dev.yml` y `JHipster:Url` en Blazor |
 | El puerto 5080 está ocupado | Cerrar el programa que lo usa o cambiar `applicationUrl` en `frontend/Properties/launchSettings.json` |
 | Postman da 409 al repetir la colección | Detener JHipster, borrar `backend/h2db` y volver a levantarlo |

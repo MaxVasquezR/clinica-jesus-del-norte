@@ -1,0 +1,158 @@
+<div>
+  <h2 id="page-heading" data-cy="MedicoHeading">
+    <span jhiTranslate="citasyncApp.medico.home.title">Medicos</span>
+
+    <div class="d-flex justify-content-end">
+      <button class="btn btn-info me-2" (click)="load()" [disabled]="isLoading()">
+        <fa-icon icon="sync" [animation]="isLoading() ? 'spin' : undefined" />
+        <span jhiTranslate="citasyncApp.medico.home.refreshListLabel">Refrescar lista</span>
+      </button>
+
+      <button
+        id="jh-create-entity"
+        data-cy="entityCreateButton"
+        class="btn btn-primary jh-create-entity create-medico"
+        [routerLink]="['/medico/new']"
+      >
+        <fa-icon icon="plus" />
+        <span jhiTranslate="citasyncApp.medico.home.createLabel">Crear nuevo Medico</span>
+      </button>
+    </div>
+  </h2>
+
+  <jhi-alert-error />
+
+  <jhi-alert />
+
+  <jhi-filter [filters]="filters" />
+
+  @if (medicos().length === 0) {
+    <div class="alert alert-warning" id="no-result">
+      <span jhiTranslate="citasyncApp.medico.home.notFound">Ningún Medicos encontrado</span>
+    </div>
+  } @else {
+    <div class="table-responsive table-entities" id="entities">
+      <table class="table table-striped" aria-describedby="page-heading">
+        <thead>
+          <tr jhiSort [(sortState)]="sortState" (sortChange)="navigateToWithComponentValues($event)">
+            <th scope="col" jhiSortBy="id">
+              <div class="d-flex">
+                <span jhiTranslate="global.field.id">ID</span>
+                <fa-icon class="p-1" icon="sort" />
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="codigoColegiatura">
+              <div class="d-flex">
+                <span jhiTranslate="citasyncApp.medico.codigoColegiatura">Codigo Colegiatura</span>
+                <fa-icon class="p-1" icon="sort" />
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="rne">
+              <div class="d-flex">
+                <span jhiTranslate="citasyncApp.medico.rne">Rne</span>
+                <fa-icon class="p-1" icon="sort" />
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="activo">
+              <div class="d-flex">
+                <span jhiTranslate="citasyncApp.medico.activo">Activo</span>
+                <fa-icon class="p-1" icon="sort" />
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="fechaCreacion">
+              <div class="d-flex">
+                <span jhiTranslate="citasyncApp.medico.fechaCreacion">Fecha Creacion</span>
+                <fa-icon class="p-1" icon="sort" />
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="usuarioCreacion">
+              <div class="d-flex">
+                <span jhiTranslate="citasyncApp.medico.usuarioCreacion">Usuario Creacion</span>
+                <fa-icon class="p-1" icon="sort" />
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="fechaActualizacion">
+              <div class="d-flex">
+                <span jhiTranslate="citasyncApp.medico.fechaActualizacion">Fecha Actualizacion</span>
+                <fa-icon class="p-1" icon="sort" />
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="usuarioActualizacion">
+              <div class="d-flex">
+                <span jhiTranslate="citasyncApp.medico.usuarioActualizacion">Usuario Actualizacion</span>
+                <fa-icon class="p-1" icon="sort" />
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="persona.numeroDocumento">
+              <div class="d-flex">
+                <span jhiTranslate="citasyncApp.medico.persona">Persona</span>
+                <fa-icon class="p-1" icon="sort" />
+              </div>
+            </th>
+            <th scope="col"></th>
+          </tr>
+        </thead>
+        <tbody>
+          @for (medico of medicos(); track trackId(medico)) {
+            <tr data-cy="entityTable">
+              <td>
+                <a [routerLink]="['/medico', medico.id, 'view']">{{ medico.id }}</a>
+              </td>
+              <td>{{ medico.codigoColegiatura }}</td>
+              <td>{{ medico.rne }}</td>
+              <td>{{ medico.activo }}</td>
+              <td>{{ medico.fechaCreacion | formatMediumDatetime }}</td>
+              <td>{{ medico.usuarioCreacion }}</td>
+              <td>{{ medico.fechaActualizacion | formatMediumDatetime }}</td>
+              <td>{{ medico.usuarioActualizacion }}</td>
+              <td>
+                @if (medico.persona) {
+                  <div>
+                    <a [routerLink]="['/persona', medico.persona.id, 'view']">{{ medico.persona.numeroDocumento }}</a>
+                  </div>
+                }
+              </td>
+              <td class="text-end">
+                <div class="btn-group">
+                  <a [routerLink]="['/medico', medico.id, 'view']" class="btn btn-info btn-sm" data-cy="entityDetailsButton">
+                    <fa-icon icon="eye" />
+                    <span class="d-none d-md-inline" jhiTranslate="entity.action.view">Vista</span>
+                  </a>
+
+                  <a [routerLink]="['/medico', medico.id, 'edit']" class="btn btn-primary btn-sm" data-cy="entityEditButton">
+                    <fa-icon icon="pencil-alt" />
+                    <span class="d-none d-md-inline" jhiTranslate="entity.action.edit">Editar</span>
+                  </a>
+
+                  <button type="button" (click)="delete(medico)" class="btn btn-danger btn-sm" data-cy="entityDeleteButton">
+                    <fa-icon icon="times" />
+                    <span class="d-none d-md-inline" jhiTranslate="entity.action.delete">Eliminar</span>
+                  </button>
+                </div>
+              </td>
+            </tr>
+          }
+        </tbody>
+      </table>
+    </div>
+  }
+  @if (medicos().length > 0) {
+    <div>
+      <div class="d-flex justify-content-center">
+        <jhi-item-count [params]="{ page: page(), totalItems: totalItems(), itemsPerPage: itemsPerPage() }" />
+      </div>
+
+      <div class="d-flex justify-content-center">
+        <ngb-pagination
+          [collectionSize]="totalItems()"
+          [page]="page()"
+          [pageSize]="itemsPerPage()"
+          [maxSize]="5"
+          [rotate]="true"
+          [boundaryLinks]="true"
+          (pageChange)="navigateToPage($event)"
+        />
+      </div>
+    </div>
+  }
+</div>

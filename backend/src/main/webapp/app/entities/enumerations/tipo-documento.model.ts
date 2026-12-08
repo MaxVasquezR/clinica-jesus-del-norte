@@ -1,0 +1,7 @@
+export enum TipoDocumento {
+  DNI = 'DNI',
+
+  CARNET_EXTRANJERIA = 'CARNET_EXTRANJERIA',
+
+  PASAPORTE = 'PASAPORTE',
+}

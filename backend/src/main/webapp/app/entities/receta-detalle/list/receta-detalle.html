@@ -1,0 +1,151 @@
+<div>
+  <h2 id="page-heading" data-cy="RecetaDetalleHeading">
+    <span jhiTranslate="citasyncApp.recetaDetalle.home.title">Receta Detalles</span>
+
+    <div class="d-flex justify-content-end">
+      <button class="btn btn-info me-2" (click)="load()" [disabled]="isLoading()">
+        <fa-icon icon="sync" [animation]="isLoading() ? 'spin' : undefined" />
+        <span jhiTranslate="citasyncApp.recetaDetalle.home.refreshListLabel">Refrescar lista</span>
+      </button>
+
+      <button
+        id="jh-create-entity"
+        data-cy="entityCreateButton"
+        class="btn btn-primary jh-create-entity create-receta-detalle"
+        [routerLink]="['/receta-detalle/new']"
+      >
+        <fa-icon icon="plus" />
+        <span jhiTranslate="citasyncApp.recetaDetalle.home.createLabel">Crear nuevo Receta Detalle</span>
+      </button>
+    </div>
+  </h2>
+
+  <jhi-alert-error />
+
+  <jhi-alert />
+
+  @if (recetaDetalles().length === 0) {
+    <div class="alert alert-warning" id="no-result">
+      <span jhiTranslate="citasyncApp.recetaDetalle.home.notFound">Ningún Receta Detalles encontrado</span>
+    </div>
+  } @else {
+    <div class="table-responsive table-entities" id="entities">
+      <table class="table table-striped" aria-describedby="page-heading">
+        <thead>
+          <tr jhiSort [(sortState)]="sortState" (sortChange)="navigateToWithComponentValues($event)">
+            <th scope="col" jhiSortBy="id">
+              <div class="d-flex">
+                <span jhiTranslate="global.field.id">ID</span>
+                <fa-icon class="p-1" icon="sort" />
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="medicamento">
+              <div class="d-flex">
+                <span jhiTranslate="citasyncApp.recetaDetalle.medicamento">Medicamento</span>
+                <fa-icon class="p-1" icon="sort" />
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="dosis">
+              <div class="d-flex">
+                <span jhiTranslate="citasyncApp.recetaDetalle.dosis">Dosis</span>
+                <fa-icon class="p-1" icon="sort" />
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="frecuencia">
+              <div class="d-flex">
+                <span jhiTranslate="citasyncApp.recetaDetalle.frecuencia">Frecuencia</span>
+                <fa-icon class="p-1" icon="sort" />
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="duracionDias">
+              <div class="d-flex">
+                <span jhiTranslate="citasyncApp.recetaDetalle.duracionDias">Duracion Dias</span>
+                <fa-icon class="p-1" icon="sort" />
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="indicaciones">
+              <div class="d-flex">
+                <span jhiTranslate="citasyncApp.recetaDetalle.indicaciones">Indicaciones</span>
+                <fa-icon class="p-1" icon="sort" />
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="fechaCreacion">
+              <div class="d-flex">
+                <span jhiTranslate="citasyncApp.recetaDetalle.fechaCreacion">Fecha Creacion</span>
+                <fa-icon class="p-1" icon="sort" />
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="usuarioCreacion">
+              <div class="d-flex">
+                <span jhiTranslate="citasyncApp.recetaDetalle.usuarioCreacion">Usuario Creacion</span>
+                <fa-icon class="p-1" icon="sort" />
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="fechaActualizacion">
+              <div class="d-flex">
+                <span jhiTranslate="citasyncApp.recetaDetalle.fechaActualizacion">Fecha Actualizacion</span>
+                <fa-icon class="p-1" icon="sort" />
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="usuarioActualizacion">
+              <div class="d-flex">
+                <span jhiTranslate="citasyncApp.recetaDetalle.usuarioActualizacion">Usuario Actualizacion</span>
+                <fa-icon class="p-1" icon="sort" />
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="atencion.id">
+              <div class="d-flex">
+                <span jhiTranslate="citasyncApp.recetaDetalle.atencion">Atencion</span>
+                <fa-icon class="p-1" icon="sort" />
+              </div>
+            </th>
+            <th scope="col"></th>
+          </tr>
+        </thead>
+        <tbody>
+          @for (recetaDetalle of recetaDetalles(); track trackId(recetaDetalle)) {
+            <tr data-cy="entityTable">
+              <td>
+                <a [routerLink]="['/receta-detalle', recetaDetalle.id, 'view']">{{ recetaDetalle.id }}</a>
+              </td>
+              <td>{{ recetaDetalle.medicamento }}</td>
+              <td>{{ recetaDetalle.dosis }}</td>
+              <td>{{ recetaDetalle.frecuencia }}</td>
+              <td>{{ recetaDetalle.duracionDias }}</td>
+              <td>{{ recetaDetalle.indicaciones }}</td>
+              <td>{{ recetaDetalle.fechaCreacion | formatMediumDatetime }}</td>
+              <td>{{ recetaDetalle.usuarioCreacion }}</td>
+              <td>{{ recetaDetalle.fechaActualizacion | formatMediumDatetime }}</td>
+              <td>{{ recetaDetalle.usuarioActualizacion }}</td>
+              <td>
+                @if (recetaDetalle.atencion) {
+                  <div>
+                    <a [routerLink]="['/atencion-medica', recetaDetalle.atencion.id, 'view']">{{ recetaDetalle.atencion.id }}</a>
+                  </div>
+                }
+              </td>
+              <td class="text-end">
+                <div class="btn-group">
+                  <a [routerLink]="['/receta-detalle', recetaDetalle.id, 'view']" class="btn btn-info btn-sm" data-cy="entityDetailsButton">
+                    <fa-icon icon="eye" />
+                    <span class="d-none d-md-inline" jhiTranslate="entity.action.view">Vista</span>
+                  </a>
+
+                  <a [routerLink]="['/receta-detalle', recetaDetalle.id, 'edit']" class="btn btn-primary btn-sm" data-cy="entityEditButton">
+                    <fa-icon icon="pencil-alt" />
+                    <span class="d-none d-md-inline" jhiTranslate="entity.action.edit">Editar</span>
+                  </a>
+
+                  <button type="button" (click)="delete(recetaDetalle)" class="btn btn-danger btn-sm" data-cy="entityDeleteButton">
+                    <fa-icon icon="times" />
+                    <span class="d-none d-md-inline" jhiTranslate="entity.action.delete">Eliminar</span>
+                  </button>
+                </div>
+              </td>
+            </tr>
+          }
+        </tbody>
+      </table>
+    </div>
+  }
+</div>

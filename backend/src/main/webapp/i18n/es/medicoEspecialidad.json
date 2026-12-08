@@ -1,0 +1,30 @@
+{
+  "citasyncApp": {
+    "medicoEspecialidad": {
+      "home": {
+        "title": "Medico Especialidads",
+        "refreshListLabel": "Refrescar lista",
+        "createLabel": "Crear nuevo Medico Especialidad",
+        "createOrEditLabel": "Crear o editar Medico Especialidad",
+        "notFound": "Ningún Medico Especialidads encontrado"
+      },
+      "created": "Un nuevo Medico Especialidad ha sido creado con el identificador {{ param }}",
+      "updated": "Un Medico Especialidad ha sido actualizado con el identificador {{ param }}",
+      "deleted": "Un Medico Especialidad ha sido eliminado con el identificador {{ param }}",
+      "delete": {
+        "question": "¿Seguro que quiere eliminar Medico Especialidad {{ id }}?"
+      },
+      "detail": {
+        "title": "Medico Especialidad"
+      },
+      "id": "ID",
+      "activo": "Activo",
+      "fechaCreacion": "Fecha Creacion",
+      "usuarioCreacion": "Usuario Creacion",
+      "fechaActualizacion": "Fecha Actualizacion",
+      "usuarioActualizacion": "Usuario Actualizacion",
+      "medico": "Medico",
+      "especialidad": "Especialidad"
+    }
+  }
+}

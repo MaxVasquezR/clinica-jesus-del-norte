@@ -1,0 +1,30 @@
+@if (pagoTransaccion) {
+  <form name="deleteForm" (ngSubmit)="confirmDelete(pagoTransaccion.id)">
+    <div class="modal-header">
+      <h4 class="modal-title" data-cy="pagoTransaccionDeleteDialogHeading" jhiTranslate="entity.delete.title">
+        Confirmar operación de borrado
+      </h4>
+    </div>
+
+    <div class="modal-body">
+      <jhi-alert-error />
+      <p
+        id="jhi-delete-pagoTransaccion-heading"
+        jhiTranslate="citasyncApp.pagoTransaccion.delete.question"
+        [translateValues]="{ id: pagoTransaccion.id }"
+      >
+        ¿Seguro que quiere eliminar Pago Transaccion {{ pagoTransaccion.id }}?
+      </p>
+    </div>
+
+    <div class="modal-footer">
+      <button type="button" class="btn btn-secondary" (click)="cancel()">
+        <fa-icon icon="ban" />&nbsp;<span jhiTranslate="entity.action.cancel">Cancelar</span>
+      </button>
+
+      <button id="jhi-confirm-delete-pagoTransaccion" data-cy="entityConfirmDeleteButton" type="submit" class="btn btn-danger">
+        <fa-icon icon="times" />&nbsp;<span jhiTranslate="entity.action.delete">Eliminar</span>
+      </button>
+    </div>
+  </form>
+}

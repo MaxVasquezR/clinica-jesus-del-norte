@@ -1,0 +1,54 @@
+<div class="d-flex justify-content-center">
+  <div class="col-8">
+    @if (aseguradora(); as aseguradoraRef) {
+      <div>
+        <h2 data-cy="aseguradoraDetailsHeading"><span jhiTranslate="citasyncApp.aseguradora.detail.title">Aseguradora</span></h2>
+
+        <hr />
+
+        <jhi-alert-error />
+
+        <jhi-alert />
+
+        <dl class="row-md jh-entity-details">
+          <dt><span jhiTranslate="global.field.id">ID</span></dt>
+          <dd>
+            <span>{{ aseguradoraRef.id }}</span>
+          </dd>
+          <dt><span jhiTranslate="citasyncApp.aseguradora.nombre">Nombre</span></dt>
+          <dd>
+            <span>{{ aseguradoraRef.nombre }}</span>
+          </dd>
+          <dt><span jhiTranslate="citasyncApp.aseguradora.activo">Activo</span></dt>
+          <dd>
+            <span>{{ aseguradoraRef.activo }}</span>
+          </dd>
+          <dt><span jhiTranslate="citasyncApp.aseguradora.fechaCreacion">Fecha Creacion</span></dt>
+          <dd>
+            <span>{{ aseguradoraRef.fechaCreacion | formatMediumDatetime }}</span>
+          </dd>
+          <dt><span jhiTranslate="citasyncApp.aseguradora.usuarioCreacion">Usuario Creacion</span></dt>
+          <dd>
+            <span>{{ aseguradoraRef.usuarioCreacion }}</span>
+          </dd>
+          <dt><span jhiTranslate="citasyncApp.aseguradora.fechaActualizacion">Fecha Actualizacion</span></dt>
+          <dd>
+            <span>{{ aseguradoraRef.fechaActualizacion | formatMediumDatetime }}</span>
+          </dd>
+          <dt><span jhiTranslate="citasyncApp.aseguradora.usuarioActualizacion">Usuario Actualizacion</span></dt>
+          <dd>
+            <span>{{ aseguradoraRef.usuarioActualizacion }}</span>
+          </dd>
+        </dl>
+
+        <button type="button" (click)="previousState()" class="btn btn-info" data-cy="entityDetailsBackButton">
+          <fa-icon icon="arrow-left" />&nbsp;<span jhiTranslate="entity.action.back">Volver</span>
+        </button>
+
+        <button type="button" [routerLink]="['/aseguradora', aseguradoraRef.id, 'edit']" class="btn btn-primary">
+          <fa-icon icon="pencil-alt" />&nbsp;<span jhiTranslate="entity.action.edit">Editar</span>
+        </button>
+      </div>
+    }
+  </div>
+</div>

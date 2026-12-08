@@ -64,6 +64,8 @@ server:
 # Full reference is available at: https://www.jhipster.tech/common-application-properties/
 # ===================================================================
 jhipster:
+  clientApp:
+    name: 'citasyncApp'
   mail:
     from: citasync@localhost.com
     base-url: http://127.0.0.1:9999

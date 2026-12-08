@@ -1,0 +1,38 @@
+{
+  "citasyncApp": {
+    "triaje": {
+      "home": {
+        "title": "Triajes",
+        "refreshListLabel": "Refrescar lista",
+        "createLabel": "Crear nuevo Triaje",
+        "createOrEditLabel": "Crear o editar Triaje",
+        "notFound": "Ningún Triajes encontrado"
+      },
+      "created": "Un nuevo Triaje ha sido creado con el identificador {{ param }}",
+      "updated": "Un Triaje ha sido actualizado con el identificador {{ param }}",
+      "deleted": "Un Triaje ha sido eliminado con el identificador {{ param }}",
+      "delete": {
+        "question": "¿Seguro que quiere eliminar Triaje {{ id }}?"
+      },
+      "detail": {
+        "title": "Triaje"
+      },
+      "id": "ID",
+      "fechaHoraTriaje": "Fecha Hora Triaje",
+      "sintomas": "Sintomas",
+      "presionArterial": "Presion Arterial",
+      "frecuenciaCardiaca": "Frecuencia Cardiaca",
+      "frecuenciaRespiratoria": "Frecuencia Respiratoria",
+      "saturacionOxigeno": "Saturacion Oxigeno",
+      "temperatura": "Temperatura",
+      "pesoKg": "Peso Kg",
+      "tallaCm": "Talla Cm",
+      "prioridad": "Prioridad",
+      "fechaCreacion": "Fecha Creacion",
+      "usuarioCreacion": "Usuario Creacion",
+      "fechaActualizacion": "Fecha Actualizacion",
+      "usuarioActualizacion": "Usuario Actualizacion",
+      "cita": "Cita"
+    }
+  }
+}

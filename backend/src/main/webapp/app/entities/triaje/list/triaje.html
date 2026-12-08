@@ -1,0 +1,188 @@
+<div>
+  <h2 id="page-heading" data-cy="TriajeHeading">
+    <span jhiTranslate="citasyncApp.triaje.home.title">Triajes</span>
+
+    <div class="d-flex justify-content-end">
+      <button class="btn btn-info me-2" (click)="load()" [disabled]="isLoading()">
+        <fa-icon icon="sync" [animation]="isLoading() ? 'spin' : undefined" />
+        <span jhiTranslate="citasyncApp.triaje.home.refreshListLabel">Refrescar lista</span>
+      </button>
+
+      <button
+        id="jh-create-entity"
+        data-cy="entityCreateButton"
+        class="btn btn-primary jh-create-entity create-triaje"
+        [routerLink]="['/triaje/new']"
+      >
+        <fa-icon icon="plus" />
+        <span jhiTranslate="citasyncApp.triaje.home.createLabel">Crear nuevo Triaje</span>
+      </button>
+    </div>
+  </h2>
+
+  <jhi-alert-error />
+
+  <jhi-alert />
+
+  @if (triajes().length === 0) {
+    <div class="alert alert-warning" id="no-result">
+      <span jhiTranslate="citasyncApp.triaje.home.notFound">Ningún Triajes encontrado</span>
+    </div>
+  } @else {
+    <div class="table-responsive table-entities" id="entities">
+      <table class="table table-striped" aria-describedby="page-heading">
+        <thead>
+          <tr jhiSort [(sortState)]="sortState" (sortChange)="navigateToWithComponentValues($event)">
+            <th scope="col" jhiSortBy="id">
+              <div class="d-flex">
+                <span jhiTranslate="global.field.id">ID</span>
+                <fa-icon class="p-1" icon="sort" />
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="fechaHoraTriaje">
+              <div class="d-flex">
+                <span jhiTranslate="citasyncApp.triaje.fechaHoraTriaje">Fecha Hora Triaje</span>
+                <fa-icon class="p-1" icon="sort" />
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="sintomas">
+              <div class="d-flex">
+                <span jhiTranslate="citasyncApp.triaje.sintomas">Sintomas</span>
+                <fa-icon class="p-1" icon="sort" />
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="presionArterial">
+              <div class="d-flex">
+                <span jhiTranslate="citasyncApp.triaje.presionArterial">Presion Arterial</span>
+                <fa-icon class="p-1" icon="sort" />
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="frecuenciaCardiaca">
+              <div class="d-flex">
+                <span jhiTranslate="citasyncApp.triaje.frecuenciaCardiaca">Frecuencia Cardiaca</span>
+                <fa-icon class="p-1" icon="sort" />
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="frecuenciaRespiratoria">
+              <div class="d-flex">
+                <span jhiTranslate="citasyncApp.triaje.frecuenciaRespiratoria">Frecuencia Respiratoria</span>
+                <fa-icon class="p-1" icon="sort" />
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="saturacionOxigeno">
+              <div class="d-flex">
+                <span jhiTranslate="citasyncApp.triaje.saturacionOxigeno">Saturacion Oxigeno</span>
+                <fa-icon class="p-1" icon="sort" />
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="temperatura">
+              <div class="d-flex">
+                <span jhiTranslate="citasyncApp.triaje.temperatura">Temperatura</span>
+                <fa-icon class="p-1" icon="sort" />
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="pesoKg">
+              <div class="d-flex">
+                <span jhiTranslate="citasyncApp.triaje.pesoKg">Peso Kg</span>
+                <fa-icon class="p-1" icon="sort" />
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="tallaCm">
+              <div class="d-flex">
+                <span jhiTranslate="citasyncApp.triaje.tallaCm">Talla Cm</span>
+                <fa-icon class="p-1" icon="sort" />
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="prioridad">
+              <div class="d-flex">
+                <span jhiTranslate="citasyncApp.triaje.prioridad">Prioridad</span>
+                <fa-icon class="p-1" icon="sort" />
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="fechaCreacion">
+              <div class="d-flex">
+                <span jhiTranslate="citasyncApp.triaje.fechaCreacion">Fecha Creacion</span>
+                <fa-icon class="p-1" icon="sort" />
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="usuarioCreacion">
+              <div class="d-flex">
+                <span jhiTranslate="citasyncApp.triaje.usuarioCreacion">Usuario Creacion</span>
+                <fa-icon class="p-1" icon="sort" />
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="fechaActualizacion">
+              <div class="d-flex">
+                <span jhiTranslate="citasyncApp.triaje.fechaActualizacion">Fecha Actualizacion</span>
+                <fa-icon class="p-1" icon="sort" />
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="usuarioActualizacion">
+              <div class="d-flex">
+                <span jhiTranslate="citasyncApp.triaje.usuarioActualizacion">Usuario Actualizacion</span>
+                <fa-icon class="p-1" icon="sort" />
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="cita.codigoCita">
+              <div class="d-flex">
+                <span jhiTranslate="citasyncApp.triaje.cita">Cita</span>
+                <fa-icon class="p-1" icon="sort" />
+              </div>
+            </th>
+            <th scope="col"></th>
+          </tr>
+        </thead>
+        <tbody>
+          @for (triaje of triajes(); track trackId(triaje)) {
+            <tr data-cy="entityTable">
+              <td>
+                <a [routerLink]="['/triaje', triaje.id, 'view']">{{ triaje.id }}</a>
+              </td>
+              <td>{{ triaje.fechaHoraTriaje | formatMediumDatetime }}</td>
+              <td>{{ triaje.sintomas }}</td>
+              <td>{{ triaje.presionArterial }}</td>
+              <td>{{ triaje.frecuenciaCardiaca }}</td>
+              <td>{{ triaje.frecuenciaRespiratoria }}</td>
+              <td>{{ triaje.saturacionOxigeno }}</td>
+              <td>{{ triaje.temperatura }}</td>
+              <td>{{ triaje.pesoKg }}</td>
+              <td>{{ triaje.tallaCm }}</td>
+              <td [jhiTranslate]="'citasyncApp.PrioridadTriaje.' + (triaje.prioridad ?? 'null')">
+                {{ { null: '', BAJA: 'BAJA', MEDIA: 'MEDIA', ALTA: 'ALTA', CRITICA: 'CRITICA' }[triaje.prioridad ?? 'null'] }}
+              </td>
+              <td>{{ triaje.fechaCreacion | formatMediumDatetime }}</td>
+              <td>{{ triaje.usuarioCreacion }}</td>
+              <td>{{ triaje.fechaActualizacion | formatMediumDatetime }}</td>
+              <td>{{ triaje.usuarioActualizacion }}</td>
+              <td>
+                @if (triaje.cita) {
+                  <div>
+                    <a [routerLink]="['/cita-medica', triaje.cita.id, 'view']">{{ triaje.cita.codigoCita }}</a>
+                  </div>
+                }
+              </td>
+              <td class="text-end">
+                <div class="btn-group">
+                  <a [routerLink]="['/triaje', triaje.id, 'view']" class="btn btn-info btn-sm" data-cy="entityDetailsButton">
+                    <fa-icon icon="eye" />
+                    <span class="d-none d-md-inline" jhiTranslate="entity.action.view">Vista</span>
+                  </a>
+
+                  <a [routerLink]="['/triaje', triaje.id, 'edit']" class="btn btn-primary btn-sm" data-cy="entityEditButton">
+                    <fa-icon icon="pencil-alt" />
+                    <span class="d-none d-md-inline" jhiTranslate="entity.action.edit">Editar</span>
+                  </a>
+
+                  <button type="button" (click)="delete(triaje)" class="btn btn-danger btn-sm" data-cy="entityDeleteButton">
+                    <fa-icon icon="times" />
+                    <span class="d-none d-md-inline" jhiTranslate="entity.action.delete">Eliminar</span>
+                  </button>
+                </div>
+              </td>
+            </tr>
+          }
+        </tbody>
+      </table>
+    </div>
+  }
+</div>

@@ -1,0 +1,74 @@
+<div class="d-flex justify-content-center">
+  <div class="col-8">
+    @if (atencionDiagnostico(); as atencionDiagnosticoRef) {
+      <div>
+        <h2 data-cy="atencionDiagnosticoDetailsHeading">
+          <span jhiTranslate="citasyncApp.atencionDiagnostico.detail.title">Atencion Diagnostico</span>
+        </h2>
+
+        <hr />
+
+        <jhi-alert-error />
+
+        <jhi-alert />
+
+        <dl class="row-md jh-entity-details">
+          <dt><span jhiTranslate="global.field.id">ID</span></dt>
+          <dd>
+            <span>{{ atencionDiagnosticoRef.id }}</span>
+          </dd>
+          <dt><span jhiTranslate="citasyncApp.atencionDiagnostico.principal">Principal</span></dt>
+          <dd>
+            <span>{{ atencionDiagnosticoRef.principal }}</span>
+          </dd>
+          <dt><span jhiTranslate="citasyncApp.atencionDiagnostico.observacion">Observacion</span></dt>
+          <dd>
+            <span>{{ atencionDiagnosticoRef.observacion }}</span>
+          </dd>
+          <dt><span jhiTranslate="citasyncApp.atencionDiagnostico.fechaCreacion">Fecha Creacion</span></dt>
+          <dd>
+            <span>{{ atencionDiagnosticoRef.fechaCreacion | formatMediumDatetime }}</span>
+          </dd>
+          <dt><span jhiTranslate="citasyncApp.atencionDiagnostico.usuarioCreacion">Usuario Creacion</span></dt>
+          <dd>
+            <span>{{ atencionDiagnosticoRef.usuarioCreacion }}</span>
+          </dd>
+          <dt><span jhiTranslate="citasyncApp.atencionDiagnostico.fechaActualizacion">Fecha Actualizacion</span></dt>
+          <dd>
+            <span>{{ atencionDiagnosticoRef.fechaActualizacion | formatMediumDatetime }}</span>
+          </dd>
+          <dt><span jhiTranslate="citasyncApp.atencionDiagnostico.usuarioActualizacion">Usuario Actualizacion</span></dt>
+          <dd>
+            <span>{{ atencionDiagnosticoRef.usuarioActualizacion }}</span>
+          </dd>
+          <dt><span jhiTranslate="citasyncApp.atencionDiagnostico.cie10">Cie 10</span></dt>
+          <dd>
+            @if (atencionDiagnostico()!.cie10) {
+              <div>
+                <a [routerLink]="['/cie-10', atencionDiagnostico()!.cie10?.id, 'view']">{{ atencionDiagnosticoRef.cie10?.codigo }}</a>
+              </div>
+            }
+          </dd>
+          <dt><span jhiTranslate="citasyncApp.atencionDiagnostico.atencion">Atencion</span></dt>
+          <dd>
+            @if (atencionDiagnostico()!.atencion) {
+              <div>
+                <a [routerLink]="['/atencion-medica', atencionDiagnostico()!.atencion?.id, 'view']">{{
+                  atencionDiagnosticoRef.atencion?.id
+                }}</a>
+              </div>
+            }
+          </dd>
+        </dl>
+
+        <button type="button" (click)="previousState()" class="btn btn-info" data-cy="entityDetailsBackButton">
+          <fa-icon icon="arrow-left" />&nbsp;<span jhiTranslate="entity.action.back">Volver</span>
+        </button>
+
+        <button type="button" [routerLink]="['/atencion-diagnostico', atencionDiagnosticoRef.id, 'edit']" class="btn btn-primary">
+          <fa-icon icon="pencil-alt" />&nbsp;<span jhiTranslate="entity.action.edit">Editar</span>
+        </button>
+      </div>
+    }
+  </div>
+</div>

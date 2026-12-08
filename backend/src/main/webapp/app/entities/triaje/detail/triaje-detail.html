@@ -1,0 +1,96 @@
+<div class="d-flex justify-content-center">
+  <div class="col-8">
+    @if (triaje(); as triajeRef) {
+      <div>
+        <h2 data-cy="triajeDetailsHeading"><span jhiTranslate="citasyncApp.triaje.detail.title">Triaje</span></h2>
+
+        <hr />
+
+        <jhi-alert-error />
+
+        <jhi-alert />
+
+        <dl class="row-md jh-entity-details">
+          <dt><span jhiTranslate="global.field.id">ID</span></dt>
+          <dd>
+            <span>{{ triajeRef.id }}</span>
+          </dd>
+          <dt><span jhiTranslate="citasyncApp.triaje.fechaHoraTriaje">Fecha Hora Triaje</span></dt>
+          <dd>
+            <span>{{ triajeRef.fechaHoraTriaje | formatMediumDatetime }}</span>
+          </dd>
+          <dt><span jhiTranslate="citasyncApp.triaje.sintomas">Sintomas</span></dt>
+          <dd>
+            <span>{{ triajeRef.sintomas }}</span>
+          </dd>
+          <dt><span jhiTranslate="citasyncApp.triaje.presionArterial">Presion Arterial</span></dt>
+          <dd>
+            <span>{{ triajeRef.presionArterial }}</span>
+          </dd>
+          <dt><span jhiTranslate="citasyncApp.triaje.frecuenciaCardiaca">Frecuencia Cardiaca</span></dt>
+          <dd>
+            <span>{{ triajeRef.frecuenciaCardiaca }}</span>
+          </dd>
+          <dt><span jhiTranslate="citasyncApp.triaje.frecuenciaRespiratoria">Frecuencia Respiratoria</span></dt>
+          <dd>
+            <span>{{ triajeRef.frecuenciaRespiratoria }}</span>
+          </dd>
+          <dt><span jhiTranslate="citasyncApp.triaje.saturacionOxigeno">Saturacion Oxigeno</span></dt>
+          <dd>
+            <span>{{ triajeRef.saturacionOxigeno }}</span>
+          </dd>
+          <dt><span jhiTranslate="citasyncApp.triaje.temperatura">Temperatura</span></dt>
+          <dd>
+            <span>{{ triajeRef.temperatura }}</span>
+          </dd>
+          <dt><span jhiTranslate="citasyncApp.triaje.pesoKg">Peso Kg</span></dt>
+          <dd>
+            <span>{{ triajeRef.pesoKg }}</span>
+          </dd>
+          <dt><span jhiTranslate="citasyncApp.triaje.tallaCm">Talla Cm</span></dt>
+          <dd>
+            <span>{{ triajeRef.tallaCm }}</span>
+          </dd>
+          <dt><span jhiTranslate="citasyncApp.triaje.prioridad">Prioridad</span></dt>
+          <dd>
+            <span [jhiTranslate]="'citasyncApp.PrioridadTriaje.' + (triajeRef.prioridad ?? 'null')">{{
+              { null: '', BAJA: 'BAJA', MEDIA: 'MEDIA', ALTA: 'ALTA', CRITICA: 'CRITICA' }[triajeRef.prioridad ?? 'null']
+            }}</span>
+          </dd>
+          <dt><span jhiTranslate="citasyncApp.triaje.fechaCreacion">Fecha Creacion</span></dt>
+          <dd>
+            <span>{{ triajeRef.fechaCreacion | formatMediumDatetime }}</span>
+          </dd>
+          <dt><span jhiTranslate="citasyncApp.triaje.usuarioCreacion">Usuario Creacion</span></dt>
+          <dd>
+            <span>{{ triajeRef.usuarioCreacion }}</span>
+          </dd>
+          <dt><span jhiTranslate="citasyncApp.triaje.fechaActualizacion">Fecha Actualizacion</span></dt>
+          <dd>
+            <span>{{ triajeRef.fechaActualizacion | formatMediumDatetime }}</span>
+          </dd>
+          <dt><span jhiTranslate="citasyncApp.triaje.usuarioActualizacion">Usuario Actualizacion</span></dt>
+          <dd>
+            <span>{{ triajeRef.usuarioActualizacion }}</span>
+          </dd>
+          <dt><span jhiTranslate="citasyncApp.triaje.cita">Cita</span></dt>
+          <dd>
+            @if (triaje()!.cita) {
+              <div>
+                <a [routerLink]="['/cita-medica', triaje()!.cita?.id, 'view']">{{ triajeRef.cita?.codigoCita }}</a>
+              </div>
+            }
+          </dd>
+        </dl>
+
+        <button type="button" (click)="previousState()" class="btn btn-info" data-cy="entityDetailsBackButton">
+          <fa-icon icon="arrow-left" />&nbsp;<span jhiTranslate="entity.action.back">Volver</span>
+        </button>
+
+        <button type="button" [routerLink]="['/triaje', triajeRef.id, 'edit']" class="btn btn-primary">
+          <fa-icon icon="pencil-alt" />&nbsp;<span jhiTranslate="entity.action.edit">Editar</span>
+        </button>
+      </div>
+    }
+  </div>
+</div>

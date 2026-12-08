@@ -1,0 +1,66 @@
+<div class="d-flex justify-content-center">
+  <div class="col-8">
+    @if (medico(); as medicoRef) {
+      <div>
+        <h2 data-cy="medicoDetailsHeading"><span jhiTranslate="citasyncApp.medico.detail.title">Medico</span></h2>
+
+        <hr />
+
+        <jhi-alert-error />
+
+        <jhi-alert />
+
+        <dl class="row-md jh-entity-details">
+          <dt><span jhiTranslate="global.field.id">ID</span></dt>
+          <dd>
+            <span>{{ medicoRef.id }}</span>
+          </dd>
+          <dt><span jhiTranslate="citasyncApp.medico.codigoColegiatura">Codigo Colegiatura</span></dt>
+          <dd>
+            <span>{{ medicoRef.codigoColegiatura }}</span>
+          </dd>
+          <dt><span jhiTranslate="citasyncApp.medico.rne">Rne</span></dt>
+          <dd>
+            <span>{{ medicoRef.rne }}</span>
+          </dd>
+          <dt><span jhiTranslate="citasyncApp.medico.activo">Activo</span></dt>
+          <dd>
+            <span>{{ medicoRef.activo }}</span>
+          </dd>
+          <dt><span jhiTranslate="citasyncApp.medico.fechaCreacion">Fecha Creacion</span></dt>
+          <dd>
+            <span>{{ medicoRef.fechaCreacion | formatMediumDatetime }}</span>
+          </dd>
+          <dt><span jhiTranslate="citasyncApp.medico.usuarioCreacion">Usuario Creacion</span></dt>
+          <dd>
+            <span>{{ medicoRef.usuarioCreacion }}</span>
+          </dd>
+          <dt><span jhiTranslate="citasyncApp.medico.fechaActualizacion">Fecha Actualizacion</span></dt>
+          <dd>
+            <span>{{ medicoRef.fechaActualizacion | formatMediumDatetime }}</span>
+          </dd>
+          <dt><span jhiTranslate="citasyncApp.medico.usuarioActualizacion">Usuario Actualizacion</span></dt>
+          <dd>
+            <span>{{ medicoRef.usuarioActualizacion }}</span>
+          </dd>
+          <dt><span jhiTranslate="citasyncApp.medico.persona">Persona</span></dt>
+          <dd>
+            @if (medico()!.persona) {
+              <div>
+                <a [routerLink]="['/persona', medico()!.persona?.id, 'view']">{{ medicoRef.persona?.numeroDocumento }}</a>
+              </div>
+            }
+          </dd>
+        </dl>
+
+        <button type="button" (click)="previousState()" class="btn btn-info" data-cy="entityDetailsBackButton">
+          <fa-icon icon="arrow-left" />&nbsp;<span jhiTranslate="entity.action.back">Volver</span>
+        </button>
+
+        <button type="button" [routerLink]="['/medico', medicoRef.id, 'edit']" class="btn btn-primary">
+          <fa-icon icon="pencil-alt" />&nbsp;<span jhiTranslate="entity.action.edit">Editar</span>
+        </button>
+      </div>
+    }
+  </div>
+</div>

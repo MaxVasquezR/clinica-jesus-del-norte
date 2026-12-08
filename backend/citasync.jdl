@@ -14,6 +14,9 @@
  * codigo_cita), FK <relacion>_id, enums guardados como texto en MAYÚSCULAS y
  * BigDecimal como decimal(21,2). La interfaz Blazor (C#, HTML y CSS) no tiene
  * base propia: consume la API REST de JHipster con JWT.
+ * clientFramework angular agrega además la interfaz web de JHipster en
+ * http://localhost:9999 (página de inicio y CRUD de las entidades sobre
+ * /api/admin, solo para ADMINISTRADOR).
  *
  * No se usa la gestión de usuarios de JHipster (jhi_user, jhi_authority):
  * esas tablas no llevan la auditoría de este modelo. El inicio de sesión usa
@@ -83,7 +86,7 @@ application {
     prodDatabaseType mysql
     cacheProvider no
     enableHibernateCache false
-    skipClient true
+    clientFramework angular
     skipUserManagement true
     serverPort 9999
     nativeLanguage es

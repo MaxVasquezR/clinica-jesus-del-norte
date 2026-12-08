@@ -1,0 +1,88 @@
+<div class="d-flex justify-content-center">
+  <div class="col-8">
+    @if (historialCita(); as historialCitaRef) {
+      <div>
+        <h2 data-cy="historialCitaDetailsHeading"><span jhiTranslate="citasyncApp.historialCita.detail.title">Historial Cita</span></h2>
+
+        <hr />
+
+        <jhi-alert-error />
+
+        <jhi-alert />
+
+        <dl class="row-md jh-entity-details">
+          <dt><span jhiTranslate="global.field.id">ID</span></dt>
+          <dd>
+            <span>{{ historialCitaRef.id }}</span>
+          </dd>
+          <dt><span jhiTranslate="citasyncApp.historialCita.estadoAnterior">Estado Anterior</span></dt>
+          <dd>
+            <span [jhiTranslate]="'citasyncApp.EstadoCita.' + (historialCitaRef.estadoAnterior ?? 'null')">{{
+              {
+                null: '',
+                SOLICITADA: 'SOLICITADA',
+                CONFIRMADA: 'CONFIRMADA',
+                EN_TRIAJE: 'EN_TRIAJE',
+                EN_ATENCION: 'EN_ATENCION',
+                FINALIZADA: 'FINALIZADA',
+                CANCELADA: 'CANCELADA',
+                NO_ASISTIO: 'NO_ASISTIO',
+              }[historialCitaRef.estadoAnterior ?? 'null']
+            }}</span>
+          </dd>
+          <dt><span jhiTranslate="citasyncApp.historialCita.estadoNuevo">Estado Nuevo</span></dt>
+          <dd>
+            <span [jhiTranslate]="'citasyncApp.EstadoCita.' + (historialCitaRef.estadoNuevo ?? 'null')">{{
+              {
+                null: '',
+                SOLICITADA: 'SOLICITADA',
+                CONFIRMADA: 'CONFIRMADA',
+                EN_TRIAJE: 'EN_TRIAJE',
+                EN_ATENCION: 'EN_ATENCION',
+                FINALIZADA: 'FINALIZADA',
+                CANCELADA: 'CANCELADA',
+                NO_ASISTIO: 'NO_ASISTIO',
+              }[historialCitaRef.estadoNuevo ?? 'null']
+            }}</span>
+          </dd>
+          <dt><span jhiTranslate="citasyncApp.historialCita.observacion">Observacion</span></dt>
+          <dd>
+            <span>{{ historialCitaRef.observacion }}</span>
+          </dd>
+          <dt><span jhiTranslate="citasyncApp.historialCita.fechaCreacion">Fecha Creacion</span></dt>
+          <dd>
+            <span>{{ historialCitaRef.fechaCreacion | formatMediumDatetime }}</span>
+          </dd>
+          <dt><span jhiTranslate="citasyncApp.historialCita.usuarioCreacion">Usuario Creacion</span></dt>
+          <dd>
+            <span>{{ historialCitaRef.usuarioCreacion }}</span>
+          </dd>
+          <dt><span jhiTranslate="citasyncApp.historialCita.fechaActualizacion">Fecha Actualizacion</span></dt>
+          <dd>
+            <span>{{ historialCitaRef.fechaActualizacion | formatMediumDatetime }}</span>
+          </dd>
+          <dt><span jhiTranslate="citasyncApp.historialCita.usuarioActualizacion">Usuario Actualizacion</span></dt>
+          <dd>
+            <span>{{ historialCitaRef.usuarioActualizacion }}</span>
+          </dd>
+          <dt><span jhiTranslate="citasyncApp.historialCita.cita">Cita</span></dt>
+          <dd>
+            @if (historialCita()!.cita) {
+              <div>
+                <a [routerLink]="['/cita-medica', historialCita()!.cita?.id, 'view']">{{ historialCitaRef.cita?.codigoCita }}</a>
+              </div>
+            }
+          </dd>
+        </dl>
+
+        <button type="button" (click)="previousState()" class="btn btn-info" data-cy="entityDetailsBackButton">
+          <fa-icon icon="arrow-left" />&nbsp;<span jhiTranslate="entity.action.back">Volver</span>
+        </button>
+
+        <button type="button" [routerLink]="['/historial-cita', historialCitaRef.id, 'edit']" class="btn btn-primary">
+          <fa-icon icon="pencil-alt" />&nbsp;<span jhiTranslate="entity.action.edit">Editar</span>
+        </button>
+      </div>
+    }
+  </div>
+</div>

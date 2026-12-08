@@ -1,0 +1,109 @@
+<div class="d-flex justify-content-center">
+  <div class="col-8">
+    @if (citaMedica(); as citaMedicaRef) {
+      <div>
+        <h2 data-cy="citaMedicaDetailsHeading"><span jhiTranslate="citasyncApp.citaMedica.detail.title">Cita Medica</span></h2>
+
+        <hr />
+
+        <jhi-alert-error />
+
+        <jhi-alert />
+
+        <dl class="row-md jh-entity-details">
+          <dt><span jhiTranslate="global.field.id">ID</span></dt>
+          <dd>
+            <span>{{ citaMedicaRef.id }}</span>
+          </dd>
+          <dt><span jhiTranslate="citasyncApp.citaMedica.codigoCita">Codigo Cita</span></dt>
+          <dd>
+            <span>{{ citaMedicaRef.codigoCita }}</span>
+          </dd>
+          <dt><span jhiTranslate="citasyncApp.citaMedica.fechaHoraCita">Fecha Hora Cita</span></dt>
+          <dd>
+            <span>{{ citaMedicaRef.fechaHoraCita | formatMediumDatetime }}</span>
+          </dd>
+          <dt><span jhiTranslate="citasyncApp.citaMedica.motivoConsulta">Motivo Consulta</span></dt>
+          <dd>
+            <span>{{ citaMedicaRef.motivoConsulta }}</span>
+          </dd>
+          <dt><span jhiTranslate="citasyncApp.citaMedica.precioConsulta">Precio Consulta</span></dt>
+          <dd>
+            <span>{{ citaMedicaRef.precioConsulta }}</span>
+          </dd>
+          <dt><span jhiTranslate="citasyncApp.citaMedica.estado">Estado</span></dt>
+          <dd>
+            <span [jhiTranslate]="'citasyncApp.EstadoCita.' + (citaMedicaRef.estado ?? 'null')">{{
+              {
+                null: '',
+                SOLICITADA: 'SOLICITADA',
+                CONFIRMADA: 'CONFIRMADA',
+                EN_TRIAJE: 'EN_TRIAJE',
+                EN_ATENCION: 'EN_ATENCION',
+                FINALIZADA: 'FINALIZADA',
+                CANCELADA: 'CANCELADA',
+                NO_ASISTIO: 'NO_ASISTIO',
+              }[citaMedicaRef.estado ?? 'null']
+            }}</span>
+          </dd>
+          <dt><span jhiTranslate="citasyncApp.citaMedica.fechaHoraLlegada">Fecha Hora Llegada</span></dt>
+          <dd>
+            <span>{{ citaMedicaRef.fechaHoraLlegada | formatMediumDatetime }}</span>
+          </dd>
+          <dt><span jhiTranslate="citasyncApp.citaMedica.observacionCancelacion">Observacion Cancelacion</span></dt>
+          <dd>
+            <span>{{ citaMedicaRef.observacionCancelacion }}</span>
+          </dd>
+          <dt><span jhiTranslate="citasyncApp.citaMedica.fechaCreacion">Fecha Creacion</span></dt>
+          <dd>
+            <span>{{ citaMedicaRef.fechaCreacion | formatMediumDatetime }}</span>
+          </dd>
+          <dt><span jhiTranslate="citasyncApp.citaMedica.usuarioCreacion">Usuario Creacion</span></dt>
+          <dd>
+            <span>{{ citaMedicaRef.usuarioCreacion }}</span>
+          </dd>
+          <dt><span jhiTranslate="citasyncApp.citaMedica.fechaActualizacion">Fecha Actualizacion</span></dt>
+          <dd>
+            <span>{{ citaMedicaRef.fechaActualizacion | formatMediumDatetime }}</span>
+          </dd>
+          <dt><span jhiTranslate="citasyncApp.citaMedica.usuarioActualizacion">Usuario Actualizacion</span></dt>
+          <dd>
+            <span>{{ citaMedicaRef.usuarioActualizacion }}</span>
+          </dd>
+          <dt><span jhiTranslate="citasyncApp.citaMedica.paciente">Paciente</span></dt>
+          <dd>
+            @if (citaMedica()!.paciente) {
+              <div>
+                <a [routerLink]="['/paciente', citaMedica()!.paciente?.id, 'view']">{{ citaMedicaRef.paciente?.codigoPaciente }}</a>
+              </div>
+            }
+          </dd>
+          <dt><span jhiTranslate="citasyncApp.citaMedica.medico">Medico</span></dt>
+          <dd>
+            @if (citaMedica()!.medico) {
+              <div>
+                <a [routerLink]="['/medico', citaMedica()!.medico?.id, 'view']">{{ citaMedicaRef.medico?.codigoColegiatura }}</a>
+              </div>
+            }
+          </dd>
+          <dt><span jhiTranslate="citasyncApp.citaMedica.especialidad">Especialidad</span></dt>
+          <dd>
+            @if (citaMedica()!.especialidad) {
+              <div>
+                <a [routerLink]="['/especialidad', citaMedica()!.especialidad?.id, 'view']">{{ citaMedicaRef.especialidad?.nombre }}</a>
+              </div>
+            }
+          </dd>
+        </dl>
+
+        <button type="button" (click)="previousState()" class="btn btn-info" data-cy="entityDetailsBackButton">
+          <fa-icon icon="arrow-left" />&nbsp;<span jhiTranslate="entity.action.back">Volver</span>
+        </button>
+
+        <button type="button" [routerLink]="['/cita-medica', citaMedicaRef.id, 'edit']" class="btn btn-primary">
+          <fa-icon icon="pencil-alt" />&nbsp;<span jhiTranslate="entity.action.edit">Editar</span>
+        </button>
+      </div>
+    }
+  </div>
+</div>

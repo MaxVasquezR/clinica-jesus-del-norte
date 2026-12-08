@@ -1,0 +1,86 @@
+<div class="d-flex justify-content-center">
+  <div class="col-8">
+    @if (persona(); as personaRef) {
+      <div>
+        <h2 data-cy="personaDetailsHeading"><span jhiTranslate="citasyncApp.persona.detail.title">Persona</span></h2>
+
+        <hr />
+
+        <jhi-alert-error />
+
+        <jhi-alert />
+
+        <dl class="row-md jh-entity-details">
+          <dt><span jhiTranslate="global.field.id">ID</span></dt>
+          <dd>
+            <span>{{ personaRef.id }}</span>
+          </dd>
+          <dt><span jhiTranslate="citasyncApp.persona.tipoDocumento">Tipo Documento</span></dt>
+          <dd>
+            <span [jhiTranslate]="'citasyncApp.TipoDocumento.' + (personaRef.tipoDocumento ?? 'null')">{{
+              { null: '', DNI: 'DNI', CARNET_EXTRANJERIA: 'CARNET_EXTRANJERIA', PASAPORTE: 'PASAPORTE' }[personaRef.tipoDocumento ?? 'null']
+            }}</span>
+          </dd>
+          <dt><span jhiTranslate="citasyncApp.persona.numeroDocumento">Numero Documento</span></dt>
+          <dd>
+            <span>{{ personaRef.numeroDocumento }}</span>
+          </dd>
+          <dt><span jhiTranslate="citasyncApp.persona.nombres">Nombres</span></dt>
+          <dd>
+            <span>{{ personaRef.nombres }}</span>
+          </dd>
+          <dt><span jhiTranslate="citasyncApp.persona.apellidos">Apellidos</span></dt>
+          <dd>
+            <span>{{ personaRef.apellidos }}</span>
+          </dd>
+          <dt><span jhiTranslate="citasyncApp.persona.fechaNacimiento">Fecha Nacimiento</span></dt>
+          <dd>
+            <span>{{ personaRef.fechaNacimiento | formatMediumDate }}</span>
+          </dd>
+          <dt><span jhiTranslate="citasyncApp.persona.sexo">Sexo</span></dt>
+          <dd>
+            <span [jhiTranslate]="'citasyncApp.Sexo.' + (personaRef.sexo ?? 'null')">{{
+              { null: '', FEMENINO: 'FEMENINO', MASCULINO: 'MASCULINO' }[personaRef.sexo ?? 'null']
+            }}</span>
+          </dd>
+          <dt><span jhiTranslate="citasyncApp.persona.telefono">Telefono</span></dt>
+          <dd>
+            <span>{{ personaRef.telefono }}</span>
+          </dd>
+          <dt><span jhiTranslate="citasyncApp.persona.email">Email</span></dt>
+          <dd>
+            <span>{{ personaRef.email }}</span>
+          </dd>
+          <dt><span jhiTranslate="citasyncApp.persona.direccion">Direccion</span></dt>
+          <dd>
+            <span>{{ personaRef.direccion }}</span>
+          </dd>
+          <dt><span jhiTranslate="citasyncApp.persona.fechaCreacion">Fecha Creacion</span></dt>
+          <dd>
+            <span>{{ personaRef.fechaCreacion | formatMediumDatetime }}</span>
+          </dd>
+          <dt><span jhiTranslate="citasyncApp.persona.usuarioCreacion">Usuario Creacion</span></dt>
+          <dd>
+            <span>{{ personaRef.usuarioCreacion }}</span>
+          </dd>
+          <dt><span jhiTranslate="citasyncApp.persona.fechaActualizacion">Fecha Actualizacion</span></dt>
+          <dd>
+            <span>{{ personaRef.fechaActualizacion | formatMediumDatetime }}</span>
+          </dd>
+          <dt><span jhiTranslate="citasyncApp.persona.usuarioActualizacion">Usuario Actualizacion</span></dt>
+          <dd>
+            <span>{{ personaRef.usuarioActualizacion }}</span>
+          </dd>
+        </dl>
+
+        <button type="button" (click)="previousState()" class="btn btn-info" data-cy="entityDetailsBackButton">
+          <fa-icon icon="arrow-left" />&nbsp;<span jhiTranslate="entity.action.back">Volver</span>
+        </button>
+
+        <button type="button" [routerLink]="['/persona', personaRef.id, 'edit']" class="btn btn-primary">
+          <fa-icon icon="pencil-alt" />&nbsp;<span jhiTranslate="entity.action.edit">Editar</span>
+        </button>
+      </div>
+    }
+  </div>
+</div>

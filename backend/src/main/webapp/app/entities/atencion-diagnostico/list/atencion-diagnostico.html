@@ -1,0 +1,153 @@
+<div>
+  <h2 id="page-heading" data-cy="AtencionDiagnosticoHeading">
+    <span jhiTranslate="citasyncApp.atencionDiagnostico.home.title">Atencion Diagnosticos</span>
+
+    <div class="d-flex justify-content-end">
+      <button class="btn btn-info me-2" (click)="load()" [disabled]="isLoading()">
+        <fa-icon icon="sync" [animation]="isLoading() ? 'spin' : undefined" />
+        <span jhiTranslate="citasyncApp.atencionDiagnostico.home.refreshListLabel">Refrescar lista</span>
+      </button>
+
+      <button
+        id="jh-create-entity"
+        data-cy="entityCreateButton"
+        class="btn btn-primary jh-create-entity create-atencion-diagnostico"
+        [routerLink]="['/atencion-diagnostico/new']"
+      >
+        <fa-icon icon="plus" />
+        <span jhiTranslate="citasyncApp.atencionDiagnostico.home.createLabel">Crear nuevo Atencion Diagnostico</span>
+      </button>
+    </div>
+  </h2>
+
+  <jhi-alert-error />
+
+  <jhi-alert />
+
+  @if (atencionDiagnosticos().length === 0) {
+    <div class="alert alert-warning" id="no-result">
+      <span jhiTranslate="citasyncApp.atencionDiagnostico.home.notFound">Ningún Atencion Diagnosticos encontrado</span>
+    </div>
+  } @else {
+    <div class="table-responsive table-entities" id="entities">
+      <table class="table table-striped" aria-describedby="page-heading">
+        <thead>
+          <tr jhiSort [(sortState)]="sortState" (sortChange)="navigateToWithComponentValues($event)">
+            <th scope="col" jhiSortBy="id">
+              <div class="d-flex">
+                <span jhiTranslate="global.field.id">ID</span>
+                <fa-icon class="p-1" icon="sort" />
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="principal">
+              <div class="d-flex">
+                <span jhiTranslate="citasyncApp.atencionDiagnostico.principal">Principal</span>
+                <fa-icon class="p-1" icon="sort" />
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="observacion">
+              <div class="d-flex">
+                <span jhiTranslate="citasyncApp.atencionDiagnostico.observacion">Observacion</span>
+                <fa-icon class="p-1" icon="sort" />
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="fechaCreacion">
+              <div class="d-flex">
+                <span jhiTranslate="citasyncApp.atencionDiagnostico.fechaCreacion">Fecha Creacion</span>
+                <fa-icon class="p-1" icon="sort" />
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="usuarioCreacion">
+              <div class="d-flex">
+                <span jhiTranslate="citasyncApp.atencionDiagnostico.usuarioCreacion">Usuario Creacion</span>
+                <fa-icon class="p-1" icon="sort" />
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="fechaActualizacion">
+              <div class="d-flex">
+                <span jhiTranslate="citasyncApp.atencionDiagnostico.fechaActualizacion">Fecha Actualizacion</span>
+                <fa-icon class="p-1" icon="sort" />
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="usuarioActualizacion">
+              <div class="d-flex">
+                <span jhiTranslate="citasyncApp.atencionDiagnostico.usuarioActualizacion">Usuario Actualizacion</span>
+                <fa-icon class="p-1" icon="sort" />
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="cie10.codigo">
+              <div class="d-flex">
+                <span jhiTranslate="citasyncApp.atencionDiagnostico.cie10">Cie 10</span>
+                <fa-icon class="p-1" icon="sort" />
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="atencion.id">
+              <div class="d-flex">
+                <span jhiTranslate="citasyncApp.atencionDiagnostico.atencion">Atencion</span>
+                <fa-icon class="p-1" icon="sort" />
+              </div>
+            </th>
+            <th scope="col"></th>
+          </tr>
+        </thead>
+        <tbody>
+          @for (atencionDiagnostico of atencionDiagnosticos(); track trackId(atencionDiagnostico)) {
+            <tr data-cy="entityTable">
+              <td>
+                <a [routerLink]="['/atencion-diagnostico', atencionDiagnostico.id, 'view']">{{ atencionDiagnostico.id }}</a>
+              </td>
+              <td>{{ atencionDiagnostico.principal }}</td>
+              <td>{{ atencionDiagnostico.observacion }}</td>
+              <td>{{ atencionDiagnostico.fechaCreacion | formatMediumDatetime }}</td>
+              <td>{{ atencionDiagnostico.usuarioCreacion }}</td>
+              <td>{{ atencionDiagnostico.fechaActualizacion | formatMediumDatetime }}</td>
+              <td>{{ atencionDiagnostico.usuarioActualizacion }}</td>
+              <td>
+                @if (atencionDiagnostico.cie10) {
+                  <div>
+                    <a [routerLink]="['/cie-10', atencionDiagnostico.cie10.id, 'view']">{{ atencionDiagnostico.cie10.codigo }}</a>
+                  </div>
+                }
+              </td>
+              <td>
+                @if (atencionDiagnostico.atencion) {
+                  <div>
+                    <a [routerLink]="['/atencion-medica', atencionDiagnostico.atencion.id, 'view']">{{
+                      atencionDiagnostico.atencion.id
+                    }}</a>
+                  </div>
+                }
+              </td>
+              <td class="text-end">
+                <div class="btn-group">
+                  <a
+                    [routerLink]="['/atencion-diagnostico', atencionDiagnostico.id, 'view']"
+                    class="btn btn-info btn-sm"
+                    data-cy="entityDetailsButton"
+                  >
+                    <fa-icon icon="eye" />
+                    <span class="d-none d-md-inline" jhiTranslate="entity.action.view">Vista</span>
+                  </a>
+
+                  <a
+                    [routerLink]="['/atencion-diagnostico', atencionDiagnostico.id, 'edit']"
+                    class="btn btn-primary btn-sm"
+                    data-cy="entityEditButton"
+                  >
+                    <fa-icon icon="pencil-alt" />
+                    <span class="d-none d-md-inline" jhiTranslate="entity.action.edit">Editar</span>
+                  </a>
+
+                  <button type="button" (click)="delete(atencionDiagnostico)" class="btn btn-danger btn-sm" data-cy="entityDeleteButton">
+                    <fa-icon icon="times" />
+                    <span class="d-none d-md-inline" jhiTranslate="entity.action.delete">Eliminar</span>
+                  </button>
+                </div>
+              </td>
+            </tr>
+          }
+        </tbody>
+      </table>
+    </div>
+  }
+</div>

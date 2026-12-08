@@ -1,0 +1,294 @@
+<div class="d-flex justify-content-center">
+  <div class="col-8">
+    <form name="editForm" novalidate (ngSubmit)="save()" [formGroup]="editForm">
+      <h2
+        id="jhi-horario-medico-heading"
+        data-cy="HorarioMedicoCreateUpdateHeading"
+        jhiTranslate="citasyncApp.horarioMedico.home.createOrEditLabel"
+      >
+        Crear o editar Horario Medico
+      </h2>
+
+      <div>
+        <jhi-alert-error />
+
+        @if (editForm.controls.id.value !== null) {
+          <div class="mb-3">
+            <label class="form-label" for="field_id" jhiTranslate="global.field.id">ID</label>
+            <input type="number" class="form-control" name="id" id="field_id" data-cy="id" formControlName="id" [readonly]="true" />
+          </div>
+        }
+
+        @let diaSemanaRef = editForm.get('diaSemana')!;
+        <div class="mb-3">
+          <label class="form-label" for="field_diaSemana" jhiTranslate="citasyncApp.horarioMedico.diaSemana">Dia Semana</label>
+          <select class="form-select" name="diaSemana" formControlName="diaSemana" id="field_diaSemana" data-cy="diaSemana">
+            <option [ngValue]="null">{{ 'citasyncApp.DiaSemana.null' | translate }}</option>
+            @for (diaSemana of diaSemanaValues; track $index) {
+              <option [value]="diaSemana">{{ 'citasyncApp.DiaSemana.' + diaSemana | translate }}</option>
+            }
+          </select>
+          @if (diaSemanaRef.invalid && (diaSemanaRef.dirty || diaSemanaRef.touched)) {
+            <div>
+              @if (diaSemanaRef.errors?.required) {
+                <small class="form-text text-danger" jhiTranslate="entity.validation.required">Este campo es obligatorio.</small>
+              }
+            </div>
+          }
+        </div>
+
+        @let horaInicioRef = editForm.get('horaInicio')!;
+        <div class="mb-3">
+          <label class="form-label" for="field_horaInicio" jhiTranslate="citasyncApp.horarioMedico.horaInicio">Hora Inicio</label>
+          <input
+            type="text"
+            class="form-control"
+            name="horaInicio"
+            id="field_horaInicio"
+            data-cy="horaInicio"
+            formControlName="horaInicio"
+          />
+          @if (horaInicioRef.invalid && (horaInicioRef.dirty || horaInicioRef.touched)) {
+            <div>
+              @if (horaInicioRef.errors?.required) {
+                <small class="form-text text-danger" jhiTranslate="entity.validation.required">Este campo es obligatorio.</small>
+              }
+              @if (horaInicioRef.errors?.pattern) {
+                <small class="form-text text-danger" jhiTranslate="entity.validation.pattern" [translateValues]="{ pattern: 'Hora Inicio' }"
+                  >Este campo debe seguir el patrón Hora Inicio.</small
+                >
+              }
+            </div>
+          }
+        </div>
+
+        @let horaFinRef = editForm.get('horaFin')!;
+        <div class="mb-3">
+          <label class="form-label" for="field_horaFin" jhiTranslate="citasyncApp.horarioMedico.horaFin">Hora Fin</label>
+          <input type="text" class="form-control" name="horaFin" id="field_horaFin" data-cy="horaFin" formControlName="horaFin" />
+          @if (horaFinRef.invalid && (horaFinRef.dirty || horaFinRef.touched)) {
+            <div>
+              @if (horaFinRef.errors?.required) {
+                <small class="form-text text-danger" jhiTranslate="entity.validation.required">Este campo es obligatorio.</small>
+              }
+              @if (horaFinRef.errors?.pattern) {
+                <small class="form-text text-danger" jhiTranslate="entity.validation.pattern" [translateValues]="{ pattern: 'Hora Fin' }"
+                  >Este campo debe seguir el patrón Hora Fin.</small
+                >
+              }
+            </div>
+          }
+        </div>
+
+        @let duracionCitaMinutosRef = editForm.get('duracionCitaMinutos')!;
+        <div class="mb-3">
+          <label class="form-label" for="field_duracionCitaMinutos" jhiTranslate="citasyncApp.horarioMedico.duracionCitaMinutos"
+            >Duracion Cita Minutos</label
+          >
+          <input
+            type="number"
+            class="form-control"
+            name="duracionCitaMinutos"
+            id="field_duracionCitaMinutos"
+            data-cy="duracionCitaMinutos"
+            formControlName="duracionCitaMinutos"
+          />
+          @if (duracionCitaMinutosRef.invalid && (duracionCitaMinutosRef.dirty || duracionCitaMinutosRef.touched)) {
+            <div>
+              @if (duracionCitaMinutosRef.errors?.required) {
+                <small class="form-text text-danger" jhiTranslate="entity.validation.required">Este campo es obligatorio.</small>
+              }
+              @if (duracionCitaMinutosRef.errors?.min) {
+                <small class="form-text text-danger" jhiTranslate="entity.validation.min" [translateValues]="{ min: '5' }"
+                  >Este campo debe ser mayor que 5.</small
+                >
+              }
+              @if (duracionCitaMinutosRef.errors?.max) {
+                <small class="form-text text-danger" jhiTranslate="entity.validation.max" [translateValues]="{ max: '240' }"
+                  >Este campo no puede ser mayor que 240.</small
+                >
+              }
+              <small class="form-text text-danger" [hidden]="!duracionCitaMinutosRef.errors?.number" jhiTranslate="entity.validation.number"
+                >Este campo debe ser un número.</small
+              >
+            </div>
+          }
+        </div>
+
+        @let consultorioRef = editForm.get('consultorio')!;
+        <div class="mb-3">
+          <label class="form-label" for="field_consultorio" jhiTranslate="citasyncApp.horarioMedico.consultorio">Consultorio</label>
+          <input
+            type="text"
+            class="form-control"
+            name="consultorio"
+            id="field_consultorio"
+            data-cy="consultorio"
+            formControlName="consultorio"
+          />
+          @if (consultorioRef.invalid && (consultorioRef.dirty || consultorioRef.touched)) {
+            <div>
+              @if (consultorioRef.errors?.maxlength) {
+                <small class="form-text text-danger" jhiTranslate="entity.validation.maxlength" [translateValues]="{ max: '20' }"
+                  >Este campo no puede superar más de 20 caracteres.</small
+                >
+              }
+            </div>
+          }
+        </div>
+
+        @let activoRef = editForm.get('activo')!;
+        <div class="mb-3 form-check">
+          <input type="checkbox" class="form-check-input" name="activo" id="field_activo" data-cy="activo" formControlName="activo" />
+          <label class="form-check-label" for="field_activo" jhiTranslate="citasyncApp.horarioMedico.activo">Activo</label>
+          @if (activoRef.invalid && (activoRef.dirty || activoRef.touched)) {
+            <div>
+              @if (activoRef.errors?.required) {
+                <small class="form-text text-danger" jhiTranslate="entity.validation.required">Este campo es obligatorio.</small>
+              }
+            </div>
+          }
+        </div>
+
+        @let fechaCreacionRef = editForm.get('fechaCreacion')!;
+        <div class="mb-3">
+          <label class="form-label" for="field_fechaCreacion" jhiTranslate="citasyncApp.horarioMedico.fechaCreacion">Fecha Creacion</label>
+          <div class="d-flex">
+            <input
+              id="field_fechaCreacion"
+              data-cy="fechaCreacion"
+              type="datetime-local"
+              class="form-control"
+              name="fechaCreacion"
+              formControlName="fechaCreacion"
+              placeholder="YYYY-MM-DD HH:mm"
+            />
+          </div>
+          @if (fechaCreacionRef.invalid && (fechaCreacionRef.dirty || fechaCreacionRef.touched)) {
+            <div>
+              @if (fechaCreacionRef.errors?.required) {
+                <small class="form-text text-danger" jhiTranslate="entity.validation.required">Este campo es obligatorio.</small>
+              }
+              <small
+                class="form-text text-danger"
+                [hidden]="!fechaCreacionRef.errors?.datetimelocal"
+                jhiTranslate="entity.validation.datetimelocal"
+                >Este campo debe ser una fecha y hora.</small
+              >
+            </div>
+          }
+        </div>
+
+        @let usuarioCreacionRef = editForm.get('usuarioCreacion')!;
+        <div class="mb-3">
+          <label class="form-label" for="field_usuarioCreacion" jhiTranslate="citasyncApp.horarioMedico.usuarioCreacion"
+            >Usuario Creacion</label
+          >
+          <input
+            type="text"
+            class="form-control"
+            name="usuarioCreacion"
+            id="field_usuarioCreacion"
+            data-cy="usuarioCreacion"
+            formControlName="usuarioCreacion"
+          />
+          @if (usuarioCreacionRef.invalid && (usuarioCreacionRef.dirty || usuarioCreacionRef.touched)) {
+            <div>
+              @if (usuarioCreacionRef.errors?.required) {
+                <small class="form-text text-danger" jhiTranslate="entity.validation.required">Este campo es obligatorio.</small>
+              }
+              @if (usuarioCreacionRef.errors?.maxlength) {
+                <small class="form-text text-danger" jhiTranslate="entity.validation.maxlength" [translateValues]="{ max: '50' }"
+                  >Este campo no puede superar más de 50 caracteres.</small
+                >
+              }
+            </div>
+          }
+        </div>
+
+        <div class="mb-3">
+          <label class="form-label" for="field_fechaActualizacion" jhiTranslate="citasyncApp.horarioMedico.fechaActualizacion"
+            >Fecha Actualizacion</label
+          >
+          <div class="d-flex">
+            <input
+              id="field_fechaActualizacion"
+              data-cy="fechaActualizacion"
+              type="datetime-local"
+              class="form-control"
+              name="fechaActualizacion"
+              formControlName="fechaActualizacion"
+              placeholder="YYYY-MM-DD HH:mm"
+            />
+          </div>
+        </div>
+
+        @let usuarioActualizacionRef = editForm.get('usuarioActualizacion')!;
+        <div class="mb-3">
+          <label class="form-label" for="field_usuarioActualizacion" jhiTranslate="citasyncApp.horarioMedico.usuarioActualizacion"
+            >Usuario Actualizacion</label
+          >
+          <input
+            type="text"
+            class="form-control"
+            name="usuarioActualizacion"
+            id="field_usuarioActualizacion"
+            data-cy="usuarioActualizacion"
+            formControlName="usuarioActualizacion"
+          />
+          @if (usuarioActualizacionRef.invalid && (usuarioActualizacionRef.dirty || usuarioActualizacionRef.touched)) {
+            <div>
+              @if (usuarioActualizacionRef.errors?.maxlength) {
+                <small class="form-text text-danger" jhiTranslate="entity.validation.maxlength" [translateValues]="{ max: '50' }"
+                  >Este campo no puede superar más de 50 caracteres.</small
+                >
+              }
+            </div>
+          }
+        </div>
+
+        <div class="mb-3">
+          <label class="form-label" for="field_medico" jhiTranslate="citasyncApp.horarioMedico.medico">Medico</label>
+          <select
+            class="form-select"
+            id="field_medico"
+            data-cy="medico"
+            name="medico"
+            formControlName="medico"
+            [compareWith]="compareMedico"
+          >
+            @if (editForm.get(['medico'])!.value === null) {
+              <option [ngValue]="null" selected></option>
+            }
+            @for (medicoOption of medicosSharedCollection(); track $index) {
+              <option [ngValue]="medicoOption">{{ medicoOption.codigoColegiatura }}</option>
+            }
+          </select>
+        </div>
+        @if (editForm.get(['medico'])!.invalid && (editForm.get(['medico'])!.dirty || editForm.get(['medico'])!.touched)) {
+          <div>
+            @if (editForm.get(['medico'])?.errors?.required) {
+              <small class="form-text text-danger" jhiTranslate="entity.validation.required">Este campo es obligatorio.</small>
+            }
+          </div>
+        }
+      </div>
+
+      <div>
+        <button type="button" id="cancel-save" data-cy="entityCreateCancelButton" class="btn btn-secondary" (click)="previousState()">
+          <fa-icon icon="ban" />&nbsp;<span jhiTranslate="entity.action.cancel">Cancelar</span>
+        </button>
+
+        <button
+          type="submit"
+          id="save-entity"
+          data-cy="entityCreateSaveButton"
+          [disabled]="editForm.invalid || isSaving()"
+          class="btn btn-primary"
+        >
+          <fa-icon icon="save" />&nbsp;<span jhiTranslate="entity.action.save">Guardar</span>
+        </button>
+      </div>
+    </form>
+  </div>
+</div>

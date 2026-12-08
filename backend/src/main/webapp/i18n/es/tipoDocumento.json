@@ -1,0 +1,10 @@
+{
+  "citasyncApp": {
+    "TipoDocumento": {
+      "null": "",
+      "DNI": "DNI",
+      "CARNET_EXTRANJERIA": "CARNET_EXTRANJERIA",
+      "PASAPORTE": "PASAPORTE"
+    }
+  }
+}

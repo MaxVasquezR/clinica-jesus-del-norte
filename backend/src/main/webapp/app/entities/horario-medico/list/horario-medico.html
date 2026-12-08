@@ -1,0 +1,171 @@
+<div>
+  <h2 id="page-heading" data-cy="HorarioMedicoHeading">
+    <span jhiTranslate="citasyncApp.horarioMedico.home.title">Horario Medicos</span>
+
+    <div class="d-flex justify-content-end">
+      <button class="btn btn-info me-2" (click)="load()" [disabled]="isLoading()">
+        <fa-icon icon="sync" [animation]="isLoading() ? 'spin' : undefined" />
+        <span jhiTranslate="citasyncApp.horarioMedico.home.refreshListLabel">Refrescar lista</span>
+      </button>
+
+      <button
+        id="jh-create-entity"
+        data-cy="entityCreateButton"
+        class="btn btn-primary jh-create-entity create-horario-medico"
+        [routerLink]="['/horario-medico/new']"
+      >
+        <fa-icon icon="plus" />
+        <span jhiTranslate="citasyncApp.horarioMedico.home.createLabel">Crear nuevo Horario Medico</span>
+      </button>
+    </div>
+  </h2>
+
+  <jhi-alert-error />
+
+  <jhi-alert />
+
+  @if (horarioMedicos().length === 0) {
+    <div class="alert alert-warning" id="no-result">
+      <span jhiTranslate="citasyncApp.horarioMedico.home.notFound">Ningún Horario Medicos encontrado</span>
+    </div>
+  } @else {
+    <div class="table-responsive table-entities" id="entities">
+      <table class="table table-striped" aria-describedby="page-heading">
+        <thead>
+          <tr jhiSort [(sortState)]="sortState" (sortChange)="navigateToWithComponentValues($event)">
+            <th scope="col" jhiSortBy="id">
+              <div class="d-flex">
+                <span jhiTranslate="global.field.id">ID</span>
+                <fa-icon class="p-1" icon="sort" />
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="diaSemana">
+              <div class="d-flex">
+                <span jhiTranslate="citasyncApp.horarioMedico.diaSemana">Dia Semana</span>
+                <fa-icon class="p-1" icon="sort" />
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="horaInicio">
+              <div class="d-flex">
+                <span jhiTranslate="citasyncApp.horarioMedico.horaInicio">Hora Inicio</span>
+                <fa-icon class="p-1" icon="sort" />
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="horaFin">
+              <div class="d-flex">
+                <span jhiTranslate="citasyncApp.horarioMedico.horaFin">Hora Fin</span>
+                <fa-icon class="p-1" icon="sort" />
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="duracionCitaMinutos">
+              <div class="d-flex">
+                <span jhiTranslate="citasyncApp.horarioMedico.duracionCitaMinutos">Duracion Cita Minutos</span>
+                <fa-icon class="p-1" icon="sort" />
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="consultorio">
+              <div class="d-flex">
+                <span jhiTranslate="citasyncApp.horarioMedico.consultorio">Consultorio</span>
+                <fa-icon class="p-1" icon="sort" />
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="activo">
+              <div class="d-flex">
+                <span jhiTranslate="citasyncApp.horarioMedico.activo">Activo</span>
+                <fa-icon class="p-1" icon="sort" />
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="fechaCreacion">
+              <div class="d-flex">
+                <span jhiTranslate="citasyncApp.horarioMedico.fechaCreacion">Fecha Creacion</span>
+                <fa-icon class="p-1" icon="sort" />
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="usuarioCreacion">
+              <div class="d-flex">
+                <span jhiTranslate="citasyncApp.horarioMedico.usuarioCreacion">Usuario Creacion</span>
+                <fa-icon class="p-1" icon="sort" />
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="fechaActualizacion">
+              <div class="d-flex">
+                <span jhiTranslate="citasyncApp.horarioMedico.fechaActualizacion">Fecha Actualizacion</span>
+                <fa-icon class="p-1" icon="sort" />
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="usuarioActualizacion">
+              <div class="d-flex">
+                <span jhiTranslate="citasyncApp.horarioMedico.usuarioActualizacion">Usuario Actualizacion</span>
+                <fa-icon class="p-1" icon="sort" />
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="medico.codigoColegiatura">
+              <div class="d-flex">
+                <span jhiTranslate="citasyncApp.horarioMedico.medico">Medico</span>
+                <fa-icon class="p-1" icon="sort" />
+              </div>
+            </th>
+            <th scope="col"></th>
+          </tr>
+        </thead>
+        <tbody>
+          @for (horarioMedico of horarioMedicos(); track trackId(horarioMedico)) {
+            <tr data-cy="entityTable">
+              <td>
+                <a [routerLink]="['/horario-medico', horarioMedico.id, 'view']">{{ horarioMedico.id }}</a>
+              </td>
+              <td [jhiTranslate]="'citasyncApp.DiaSemana.' + (horarioMedico.diaSemana ?? 'null')">
+                {{
+                  {
+                    null: '',
+                    LUNES: 'LUNES',
+                    MARTES: 'MARTES',
+                    MIERCOLES: 'MIERCOLES',
+                    JUEVES: 'JUEVES',
+                    VIERNES: 'VIERNES',
+                    SABADO: 'SABADO',
+                    DOMINGO: 'DOMINGO',
+                  }[horarioMedico.diaSemana ?? 'null']
+                }}
+              </td>
+              <td>{{ horarioMedico.horaInicio }}</td>
+              <td>{{ horarioMedico.horaFin }}</td>
+              <td>{{ horarioMedico.duracionCitaMinutos }}</td>
+              <td>{{ horarioMedico.consultorio }}</td>
+              <td>{{ horarioMedico.activo }}</td>
+              <td>{{ horarioMedico.fechaCreacion | formatMediumDatetime }}</td>
+              <td>{{ horarioMedico.usuarioCreacion }}</td>
+              <td>{{ horarioMedico.fechaActualizacion | formatMediumDatetime }}</td>
+              <td>{{ horarioMedico.usuarioActualizacion }}</td>
+              <td>
+                @if (horarioMedico.medico) {
+                  <div>
+                    <a [routerLink]="['/medico', horarioMedico.medico.id, 'view']">{{ horarioMedico.medico.codigoColegiatura }}</a>
+                  </div>
+                }
+              </td>
+              <td class="text-end">
+                <div class="btn-group">
+                  <a [routerLink]="['/horario-medico', horarioMedico.id, 'view']" class="btn btn-info btn-sm" data-cy="entityDetailsButton">
+                    <fa-icon icon="eye" />
+                    <span class="d-none d-md-inline" jhiTranslate="entity.action.view">Vista</span>
+                  </a>
+
+                  <a [routerLink]="['/horario-medico', horarioMedico.id, 'edit']" class="btn btn-primary btn-sm" data-cy="entityEditButton">
+                    <fa-icon icon="pencil-alt" />
+                    <span class="d-none d-md-inline" jhiTranslate="entity.action.edit">Editar</span>
+                  </a>
+
+                  <button type="button" (click)="delete(horarioMedico)" class="btn btn-danger btn-sm" data-cy="entityDeleteButton">
+                    <fa-icon icon="times" />
+                    <span class="d-none d-md-inline" jhiTranslate="entity.action.delete">Eliminar</span>
+                  </button>
+                </div>
+              </td>
+            </tr>
+          }
+        </tbody>
+      </table>
+    </div>
+  }
+</div>

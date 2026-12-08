@@ -9,12 +9,14 @@
     "devDatabaseType": "h2Disk",
     "prodDatabaseType": "mysql",
     "cacheProvider": "no",
+    "clientFramework": "angular",
     "enableHibernateCache": false,
-    "skipClient": true,
     "skipUserManagement": true,
     "serverPort": "9999",
     "nativeLanguage": "es",
-    "languages": ["es"],
+    "languages": [
+      "es"
+    ],
     "entities": [
       "Rol",
       "Usuario",

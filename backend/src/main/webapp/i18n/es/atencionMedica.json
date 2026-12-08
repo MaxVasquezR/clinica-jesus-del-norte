@@ -1,0 +1,35 @@
+{
+  "citasyncApp": {
+    "atencionMedica": {
+      "home": {
+        "title": "Atencion Medicas",
+        "refreshListLabel": "Refrescar lista",
+        "createLabel": "Crear nuevo Atencion Medica",
+        "createOrEditLabel": "Crear o editar Atencion Medica",
+        "notFound": "Ningún Atencion Medicas encontrado"
+      },
+      "created": "Un nuevo Atencion Medica ha sido creado con el identificador {{ param }}",
+      "updated": "Un Atencion Medica ha sido actualizado con el identificador {{ param }}",
+      "deleted": "Un Atencion Medica ha sido eliminado con el identificador {{ param }}",
+      "delete": {
+        "question": "¿Seguro que quiere eliminar Atencion Medica {{ id }}?"
+      },
+      "detail": {
+        "title": "Atencion Medica"
+      },
+      "id": "ID",
+      "fechaHoraInicio": "Fecha Hora Inicio",
+      "fechaHoraFin": "Fecha Hora Fin",
+      "evolucion": "Evolucion",
+      "tratamiento": "Tratamiento",
+      "estado": "Estado",
+      "fechaCreacion": "Fecha Creacion",
+      "usuarioCreacion": "Usuario Creacion",
+      "fechaActualizacion": "Fecha Actualizacion",
+      "usuarioActualizacion": "Usuario Actualizacion",
+      "cita": "Cita",
+      "diagnostico": "Diagnostico",
+      "recetaDetalle": "Receta Detalle"
+    }
+  }
+}

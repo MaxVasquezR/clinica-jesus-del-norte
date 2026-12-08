@@ -1,0 +1,31 @@
+{
+  "citasyncApp": {
+    "historialCita": {
+      "home": {
+        "title": "Historial Citas",
+        "refreshListLabel": "Refrescar lista",
+        "createLabel": "Crear nuevo Historial Cita",
+        "createOrEditLabel": "Crear o editar Historial Cita",
+        "notFound": "Ningún Historial Citas encontrado"
+      },
+      "created": "Un nuevo Historial Cita ha sido creado con el identificador {{ param }}",
+      "updated": "Un Historial Cita ha sido actualizado con el identificador {{ param }}",
+      "deleted": "Un Historial Cita ha sido eliminado con el identificador {{ param }}",
+      "delete": {
+        "question": "¿Seguro que quiere eliminar Historial Cita {{ id }}?"
+      },
+      "detail": {
+        "title": "Historial Cita"
+      },
+      "id": "ID",
+      "estadoAnterior": "Estado Anterior",
+      "estadoNuevo": "Estado Nuevo",
+      "observacion": "Observacion",
+      "fechaCreacion": "Fecha Creacion",
+      "usuarioCreacion": "Usuario Creacion",
+      "fechaActualizacion": "Fecha Actualizacion",
+      "usuarioActualizacion": "Usuario Actualizacion",
+      "cita": "Cita"
+    }
+  }
+}

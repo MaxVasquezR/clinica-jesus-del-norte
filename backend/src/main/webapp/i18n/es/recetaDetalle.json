@@ -1,0 +1,33 @@
+{
+  "citasyncApp": {
+    "recetaDetalle": {
+      "home": {
+        "title": "Receta Detalles",
+        "refreshListLabel": "Refrescar lista",
+        "createLabel": "Crear nuevo Receta Detalle",
+        "createOrEditLabel": "Crear o editar Receta Detalle",
+        "notFound": "Ningún Receta Detalles encontrado"
+      },
+      "created": "Un nuevo Receta Detalle ha sido creado con el identificador {{ param }}",
+      "updated": "Un Receta Detalle ha sido actualizado con el identificador {{ param }}",
+      "deleted": "Un Receta Detalle ha sido eliminado con el identificador {{ param }}",
+      "delete": {
+        "question": "¿Seguro que quiere eliminar Receta Detalle {{ id }}?"
+      },
+      "detail": {
+        "title": "Receta Detalle"
+      },
+      "id": "ID",
+      "medicamento": "Medicamento",
+      "dosis": "Dosis",
+      "frecuencia": "Frecuencia",
+      "duracionDias": "Duracion Dias",
+      "indicaciones": "Indicaciones",
+      "fechaCreacion": "Fecha Creacion",
+      "usuarioCreacion": "Usuario Creacion",
+      "fechaActualizacion": "Fecha Actualizacion",
+      "usuarioActualizacion": "Usuario Actualizacion",
+      "atencion": "Atencion"
+    }
+  }
+}

@@ -1,0 +1,10 @@
+{
+  "citasyncApp": {
+    "EstadoAtencion": {
+      "null": "",
+      "EN_CURSO": "EN_CURSO",
+      "COMPLETADA": "COMPLETADA",
+      "SUSPENDIDA": "SUSPENDIDA"
+    }
+  }
+}

@@ -1,0 +1,148 @@
+<div>
+  <h2 id="page-heading" data-cy="MedicoEspecialidadHeading">
+    <span jhiTranslate="citasyncApp.medicoEspecialidad.home.title">Medico Especialidads</span>
+
+    <div class="d-flex justify-content-end">
+      <button class="btn btn-info me-2" (click)="load()" [disabled]="isLoading()">
+        <fa-icon icon="sync" [animation]="isLoading() ? 'spin' : undefined" />
+        <span jhiTranslate="citasyncApp.medicoEspecialidad.home.refreshListLabel">Refrescar lista</span>
+      </button>
+
+      <button
+        id="jh-create-entity"
+        data-cy="entityCreateButton"
+        class="btn btn-primary jh-create-entity create-medico-especialidad"
+        [routerLink]="['/medico-especialidad/new']"
+      >
+        <fa-icon icon="plus" />
+        <span jhiTranslate="citasyncApp.medicoEspecialidad.home.createLabel">Crear nuevo Medico Especialidad</span>
+      </button>
+    </div>
+  </h2>
+
+  <jhi-alert-error />
+
+  <jhi-alert />
+
+  @if (medicoEspecialidads().length === 0) {
+    <div class="alert alert-warning" id="no-result">
+      <span jhiTranslate="citasyncApp.medicoEspecialidad.home.notFound">Ningún Medico Especialidads encontrado</span>
+    </div>
+  } @else {
+    <div class="table-responsive table-entities" id="entities">
+      <table class="table table-striped" aria-describedby="page-heading">
+        <thead>
+          <tr jhiSort [(sortState)]="sortState" (sortChange)="navigateToWithComponentValues($event)">
+            <th scope="col" jhiSortBy="id">
+              <div class="d-flex">
+                <span jhiTranslate="global.field.id">ID</span>
+                <fa-icon class="p-1" icon="sort" />
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="activo">
+              <div class="d-flex">
+                <span jhiTranslate="citasyncApp.medicoEspecialidad.activo">Activo</span>
+                <fa-icon class="p-1" icon="sort" />
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="fechaCreacion">
+              <div class="d-flex">
+                <span jhiTranslate="citasyncApp.medicoEspecialidad.fechaCreacion">Fecha Creacion</span>
+                <fa-icon class="p-1" icon="sort" />
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="usuarioCreacion">
+              <div class="d-flex">
+                <span jhiTranslate="citasyncApp.medicoEspecialidad.usuarioCreacion">Usuario Creacion</span>
+                <fa-icon class="p-1" icon="sort" />
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="fechaActualizacion">
+              <div class="d-flex">
+                <span jhiTranslate="citasyncApp.medicoEspecialidad.fechaActualizacion">Fecha Actualizacion</span>
+                <fa-icon class="p-1" icon="sort" />
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="usuarioActualizacion">
+              <div class="d-flex">
+                <span jhiTranslate="citasyncApp.medicoEspecialidad.usuarioActualizacion">Usuario Actualizacion</span>
+                <fa-icon class="p-1" icon="sort" />
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="medico.codigoColegiatura">
+              <div class="d-flex">
+                <span jhiTranslate="citasyncApp.medicoEspecialidad.medico">Medico</span>
+                <fa-icon class="p-1" icon="sort" />
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="especialidad.nombre">
+              <div class="d-flex">
+                <span jhiTranslate="citasyncApp.medicoEspecialidad.especialidad">Especialidad</span>
+                <fa-icon class="p-1" icon="sort" />
+              </div>
+            </th>
+            <th scope="col"></th>
+          </tr>
+        </thead>
+        <tbody>
+          @for (medicoEspecialidad of medicoEspecialidads(); track trackId(medicoEspecialidad)) {
+            <tr data-cy="entityTable">
+              <td>
+                <a [routerLink]="['/medico-especialidad', medicoEspecialidad.id, 'view']">{{ medicoEspecialidad.id }}</a>
+              </td>
+              <td>{{ medicoEspecialidad.activo }}</td>
+              <td>{{ medicoEspecialidad.fechaCreacion | formatMediumDatetime }}</td>
+              <td>{{ medicoEspecialidad.usuarioCreacion }}</td>
+              <td>{{ medicoEspecialidad.fechaActualizacion | formatMediumDatetime }}</td>
+              <td>{{ medicoEspecialidad.usuarioActualizacion }}</td>
+              <td>
+                @if (medicoEspecialidad.medico) {
+                  <div>
+                    <a [routerLink]="['/medico', medicoEspecialidad.medico.id, 'view']">{{
+                      medicoEspecialidad.medico.codigoColegiatura
+                    }}</a>
+                  </div>
+                }
+              </td>
+              <td>
+                @if (medicoEspecialidad.especialidad) {
+                  <div>
+                    <a [routerLink]="['/especialidad', medicoEspecialidad.especialidad.id, 'view']">{{
+                      medicoEspecialidad.especialidad.nombre
+                    }}</a>
+                  </div>
+                }
+              </td>
+              <td class="text-end">
+                <div class="btn-group">
+                  <a
+                    [routerLink]="['/medico-especialidad', medicoEspecialidad.id, 'view']"
+                    class="btn btn-info btn-sm"
+                    data-cy="entityDetailsButton"
+                  >
+                    <fa-icon icon="eye" />
+                    <span class="d-none d-md-inline" jhiTranslate="entity.action.view">Vista</span>
+                  </a>
+
+                  <a
+                    [routerLink]="['/medico-especialidad', medicoEspecialidad.id, 'edit']"
+                    class="btn btn-primary btn-sm"
+                    data-cy="entityEditButton"
+                  >
+                    <fa-icon icon="pencil-alt" />
+                    <span class="d-none d-md-inline" jhiTranslate="entity.action.edit">Editar</span>
+                  </a>
+
+                  <button type="button" (click)="delete(medicoEspecialidad)" class="btn btn-danger btn-sm" data-cy="entityDeleteButton">
+                    <fa-icon icon="times" />
+                    <span class="d-none d-md-inline" jhiTranslate="entity.action.delete">Eliminar</span>
+                  </button>
+                </div>
+              </td>
+            </tr>
+          }
+        </tbody>
+      </table>
+    </div>
+  }
+</div>

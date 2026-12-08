@@ -1,0 +1,24 @@
+@if (cie10) {
+  <form name="deleteForm" (ngSubmit)="confirmDelete(cie10.id)">
+    <div class="modal-header">
+      <h4 class="modal-title" data-cy="cie10DeleteDialogHeading" jhiTranslate="entity.delete.title">Confirmar operación de borrado</h4>
+    </div>
+
+    <div class="modal-body">
+      <jhi-alert-error />
+      <p id="jhi-delete-cie10-heading" jhiTranslate="citasyncApp.cie10.delete.question" [translateValues]="{ id: cie10.id }">
+        ¿Seguro que quiere eliminar Cie 10 {{ cie10.id }}?
+      </p>
+    </div>
+
+    <div class="modal-footer">
+      <button type="button" class="btn btn-secondary" (click)="cancel()">
+        <fa-icon icon="ban" />&nbsp;<span jhiTranslate="entity.action.cancel">Cancelar</span>
+      </button>
+
+      <button id="jhi-confirm-delete-cie10" data-cy="entityConfirmDeleteButton" type="submit" class="btn btn-danger">
+        <fa-icon icon="times" />&nbsp;<span jhiTranslate="entity.action.delete">Eliminar</span>
+      </button>
+    </div>
+  </form>
+}

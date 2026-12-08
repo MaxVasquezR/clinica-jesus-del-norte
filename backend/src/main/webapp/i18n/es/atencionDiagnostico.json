@@ -1,0 +1,31 @@
+{
+  "citasyncApp": {
+    "atencionDiagnostico": {
+      "home": {
+        "title": "Atencion Diagnosticos",
+        "refreshListLabel": "Refrescar lista",
+        "createLabel": "Crear nuevo Atencion Diagnostico",
+        "createOrEditLabel": "Crear o editar Atencion Diagnostico",
+        "notFound": "Ningún Atencion Diagnosticos encontrado"
+      },
+      "created": "Un nuevo Atencion Diagnostico ha sido creado con el identificador {{ param }}",
+      "updated": "Un Atencion Diagnostico ha sido actualizado con el identificador {{ param }}",
+      "deleted": "Un Atencion Diagnostico ha sido eliminado con el identificador {{ param }}",
+      "delete": {
+        "question": "¿Seguro que quiere eliminar Atencion Diagnostico {{ id }}?"
+      },
+      "detail": {
+        "title": "Atencion Diagnostico"
+      },
+      "id": "ID",
+      "principal": "Principal",
+      "observacion": "Observacion",
+      "fechaCreacion": "Fecha Creacion",
+      "usuarioCreacion": "Usuario Creacion",
+      "fechaActualizacion": "Fecha Actualizacion",
+      "usuarioActualizacion": "Usuario Actualizacion",
+      "cie10": "Cie 10",
+      "atencion": "Atencion"
+    }
+  }
+}

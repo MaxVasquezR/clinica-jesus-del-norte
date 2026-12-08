@@ -1,0 +1,10 @@
+{
+  "citasyncApp": {
+    "EstadoPago": {
+      "null": "",
+      "PAGADO": "PAGADO",
+      "ANULADO": "ANULADO",
+      "REEMBOLSADO": "REEMBOLSADO"
+    }
+  }
+}

@@ -1,0 +1,163 @@
+<div>
+  <h2 id="page-heading" data-cy="AtencionMedicaHeading">
+    <span jhiTranslate="citasyncApp.atencionMedica.home.title">Atencion Medicas</span>
+
+    <div class="d-flex justify-content-end">
+      <button class="btn btn-info me-2" (click)="load()" [disabled]="isLoading()">
+        <fa-icon icon="sync" [animation]="isLoading() ? 'spin' : undefined" />
+        <span jhiTranslate="citasyncApp.atencionMedica.home.refreshListLabel">Refrescar lista</span>
+      </button>
+
+      <button
+        id="jh-create-entity"
+        data-cy="entityCreateButton"
+        class="btn btn-primary jh-create-entity create-atencion-medica"
+        [routerLink]="['/atencion-medica/new']"
+      >
+        <fa-icon icon="plus" />
+        <span jhiTranslate="citasyncApp.atencionMedica.home.createLabel">Crear nuevo Atencion Medica</span>
+      </button>
+    </div>
+  </h2>
+
+  <jhi-alert-error />
+
+  <jhi-alert />
+
+  @if (atencionMedicas().length === 0) {
+    <div class="alert alert-warning" id="no-result">
+      <span jhiTranslate="citasyncApp.atencionMedica.home.notFound">Ningún Atencion Medicas encontrado</span>
+    </div>
+  } @else {
+    <div class="table-responsive table-entities" id="entities">
+      <table class="table table-striped" aria-describedby="page-heading">
+        <thead>
+          <tr jhiSort [(sortState)]="sortState" (sortChange)="navigateToWithComponentValues($event)">
+            <th scope="col" jhiSortBy="id">
+              <div class="d-flex">
+                <span jhiTranslate="global.field.id">ID</span>
+                <fa-icon class="p-1" icon="sort" />
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="fechaHoraInicio">
+              <div class="d-flex">
+                <span jhiTranslate="citasyncApp.atencionMedica.fechaHoraInicio">Fecha Hora Inicio</span>
+                <fa-icon class="p-1" icon="sort" />
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="fechaHoraFin">
+              <div class="d-flex">
+                <span jhiTranslate="citasyncApp.atencionMedica.fechaHoraFin">Fecha Hora Fin</span>
+                <fa-icon class="p-1" icon="sort" />
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="evolucion">
+              <div class="d-flex">
+                <span jhiTranslate="citasyncApp.atencionMedica.evolucion">Evolucion</span>
+                <fa-icon class="p-1" icon="sort" />
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="tratamiento">
+              <div class="d-flex">
+                <span jhiTranslate="citasyncApp.atencionMedica.tratamiento">Tratamiento</span>
+                <fa-icon class="p-1" icon="sort" />
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="estado">
+              <div class="d-flex">
+                <span jhiTranslate="citasyncApp.atencionMedica.estado">Estado</span>
+                <fa-icon class="p-1" icon="sort" />
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="fechaCreacion">
+              <div class="d-flex">
+                <span jhiTranslate="citasyncApp.atencionMedica.fechaCreacion">Fecha Creacion</span>
+                <fa-icon class="p-1" icon="sort" />
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="usuarioCreacion">
+              <div class="d-flex">
+                <span jhiTranslate="citasyncApp.atencionMedica.usuarioCreacion">Usuario Creacion</span>
+                <fa-icon class="p-1" icon="sort" />
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="fechaActualizacion">
+              <div class="d-flex">
+                <span jhiTranslate="citasyncApp.atencionMedica.fechaActualizacion">Fecha Actualizacion</span>
+                <fa-icon class="p-1" icon="sort" />
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="usuarioActualizacion">
+              <div class="d-flex">
+                <span jhiTranslate="citasyncApp.atencionMedica.usuarioActualizacion">Usuario Actualizacion</span>
+                <fa-icon class="p-1" icon="sort" />
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="cita.codigoCita">
+              <div class="d-flex">
+                <span jhiTranslate="citasyncApp.atencionMedica.cita">Cita</span>
+                <fa-icon class="p-1" icon="sort" />
+              </div>
+            </th>
+            <th scope="col"></th>
+          </tr>
+        </thead>
+        <tbody>
+          @for (atencionMedica of atencionMedicas(); track trackId(atencionMedica)) {
+            <tr data-cy="entityTable">
+              <td>
+                <a [routerLink]="['/atencion-medica', atencionMedica.id, 'view']">{{ atencionMedica.id }}</a>
+              </td>
+              <td>{{ atencionMedica.fechaHoraInicio | formatMediumDatetime }}</td>
+              <td>{{ atencionMedica.fechaHoraFin | formatMediumDatetime }}</td>
+              <td>{{ atencionMedica.evolucion }}</td>
+              <td>{{ atencionMedica.tratamiento }}</td>
+              <td [jhiTranslate]="'citasyncApp.EstadoAtencion.' + (atencionMedica.estado ?? 'null')">
+                {{
+                  { null: '', EN_CURSO: 'EN_CURSO', COMPLETADA: 'COMPLETADA', SUSPENDIDA: 'SUSPENDIDA' }[atencionMedica.estado ?? 'null']
+                }}
+              </td>
+              <td>{{ atencionMedica.fechaCreacion | formatMediumDatetime }}</td>
+              <td>{{ atencionMedica.usuarioCreacion }}</td>
+              <td>{{ atencionMedica.fechaActualizacion | formatMediumDatetime }}</td>
+              <td>{{ atencionMedica.usuarioActualizacion }}</td>
+              <td>
+                @if (atencionMedica.cita) {
+                  <div>
+                    <a [routerLink]="['/cita-medica', atencionMedica.cita.id, 'view']">{{ atencionMedica.cita.codigoCita }}</a>
+                  </div>
+                }
+              </td>
+              <td class="text-end">
+                <div class="btn-group">
+                  <a
+                    [routerLink]="['/atencion-medica', atencionMedica.id, 'view']"
+                    class="btn btn-info btn-sm"
+                    data-cy="entityDetailsButton"
+                  >
+                    <fa-icon icon="eye" />
+                    <span class="d-none d-md-inline" jhiTranslate="entity.action.view">Vista</span>
+                  </a>
+
+                  <a
+                    [routerLink]="['/atencion-medica', atencionMedica.id, 'edit']"
+                    class="btn btn-primary btn-sm"
+                    data-cy="entityEditButton"
+                  >
+                    <fa-icon icon="pencil-alt" />
+                    <span class="d-none d-md-inline" jhiTranslate="entity.action.edit">Editar</span>
+                  </a>
+
+                  <button type="button" (click)="delete(atencionMedica)" class="btn btn-danger btn-sm" data-cy="entityDeleteButton">
+                    <fa-icon icon="times" />
+                    <span class="d-none d-md-inline" jhiTranslate="entity.action.delete">Eliminar</span>
+                  </button>
+                </div>
+              </td>
+            </tr>
+          }
+        </tbody>
+      </table>
+    </div>
+  }
+</div>

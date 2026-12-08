@@ -1,0 +1,74 @@
+<div class="d-flex justify-content-center">
+  <div class="col-8">
+    @if (recetaDetalle(); as recetaDetalleRef) {
+      <div>
+        <h2 data-cy="recetaDetalleDetailsHeading"><span jhiTranslate="citasyncApp.recetaDetalle.detail.title">Receta Detalle</span></h2>
+
+        <hr />
+
+        <jhi-alert-error />
+
+        <jhi-alert />
+
+        <dl class="row-md jh-entity-details">
+          <dt><span jhiTranslate="global.field.id">ID</span></dt>
+          <dd>
+            <span>{{ recetaDetalleRef.id }}</span>
+          </dd>
+          <dt><span jhiTranslate="citasyncApp.recetaDetalle.medicamento">Medicamento</span></dt>
+          <dd>
+            <span>{{ recetaDetalleRef.medicamento }}</span>
+          </dd>
+          <dt><span jhiTranslate="citasyncApp.recetaDetalle.dosis">Dosis</span></dt>
+          <dd>
+            <span>{{ recetaDetalleRef.dosis }}</span>
+          </dd>
+          <dt><span jhiTranslate="citasyncApp.recetaDetalle.frecuencia">Frecuencia</span></dt>
+          <dd>
+            <span>{{ recetaDetalleRef.frecuencia }}</span>
+          </dd>
+          <dt><span jhiTranslate="citasyncApp.recetaDetalle.duracionDias">Duracion Dias</span></dt>
+          <dd>
+            <span>{{ recetaDetalleRef.duracionDias }}</span>
+          </dd>
+          <dt><span jhiTranslate="citasyncApp.recetaDetalle.indicaciones">Indicaciones</span></dt>
+          <dd>
+            <span>{{ recetaDetalleRef.indicaciones }}</span>
+          </dd>
+          <dt><span jhiTranslate="citasyncApp.recetaDetalle.fechaCreacion">Fecha Creacion</span></dt>
+          <dd>
+            <span>{{ recetaDetalleRef.fechaCreacion | formatMediumDatetime }}</span>
+          </dd>
+          <dt><span jhiTranslate="citasyncApp.recetaDetalle.usuarioCreacion">Usuario Creacion</span></dt>
+          <dd>
+            <span>{{ recetaDetalleRef.usuarioCreacion }}</span>
+          </dd>
+          <dt><span jhiTranslate="citasyncApp.recetaDetalle.fechaActualizacion">Fecha Actualizacion</span></dt>
+          <dd>
+            <span>{{ recetaDetalleRef.fechaActualizacion | formatMediumDatetime }}</span>
+          </dd>
+          <dt><span jhiTranslate="citasyncApp.recetaDetalle.usuarioActualizacion">Usuario Actualizacion</span></dt>
+          <dd>
+            <span>{{ recetaDetalleRef.usuarioActualizacion }}</span>
+          </dd>
+          <dt><span jhiTranslate="citasyncApp.recetaDetalle.atencion">Atencion</span></dt>
+          <dd>
+            @if (recetaDetalle()!.atencion) {
+              <div>
+                <a [routerLink]="['/atencion-medica', recetaDetalle()!.atencion?.id, 'view']">{{ recetaDetalleRef.atencion?.id }}</a>
+              </div>
+            }
+          </dd>
+        </dl>
+
+        <button type="button" (click)="previousState()" class="btn btn-info" data-cy="entityDetailsBackButton">
+          <fa-icon icon="arrow-left" />&nbsp;<span jhiTranslate="entity.action.back">Volver</span>
+        </button>
+
+        <button type="button" [routerLink]="['/receta-detalle', recetaDetalleRef.id, 'edit']" class="btn btn-primary">
+          <fa-icon icon="pencil-alt" />&nbsp;<span jhiTranslate="entity.action.edit">Editar</span>
+        </button>
+      </div>
+    }
+  </div>
+</div>

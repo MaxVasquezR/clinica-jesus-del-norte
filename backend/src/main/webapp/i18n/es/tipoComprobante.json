@@ -1,0 +1,9 @@
+{
+  "citasyncApp": {
+    "TipoComprobante": {
+      "null": "",
+      "BOLETA": "BOLETA",
+      "FACTURA": "FACTURA"
+    }
+  }
+}

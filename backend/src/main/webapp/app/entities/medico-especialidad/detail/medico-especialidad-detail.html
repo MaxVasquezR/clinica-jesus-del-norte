@@ -1,0 +1,72 @@
+<div class="d-flex justify-content-center">
+  <div class="col-8">
+    @if (medicoEspecialidad(); as medicoEspecialidadRef) {
+      <div>
+        <h2 data-cy="medicoEspecialidadDetailsHeading">
+          <span jhiTranslate="citasyncApp.medicoEspecialidad.detail.title">Medico Especialidad</span>
+        </h2>
+
+        <hr />
+
+        <jhi-alert-error />
+
+        <jhi-alert />
+
+        <dl class="row-md jh-entity-details">
+          <dt><span jhiTranslate="global.field.id">ID</span></dt>
+          <dd>
+            <span>{{ medicoEspecialidadRef.id }}</span>
+          </dd>
+          <dt><span jhiTranslate="citasyncApp.medicoEspecialidad.activo">Activo</span></dt>
+          <dd>
+            <span>{{ medicoEspecialidadRef.activo }}</span>
+          </dd>
+          <dt><span jhiTranslate="citasyncApp.medicoEspecialidad.fechaCreacion">Fecha Creacion</span></dt>
+          <dd>
+            <span>{{ medicoEspecialidadRef.fechaCreacion | formatMediumDatetime }}</span>
+          </dd>
+          <dt><span jhiTranslate="citasyncApp.medicoEspecialidad.usuarioCreacion">Usuario Creacion</span></dt>
+          <dd>
+            <span>{{ medicoEspecialidadRef.usuarioCreacion }}</span>
+          </dd>
+          <dt><span jhiTranslate="citasyncApp.medicoEspecialidad.fechaActualizacion">Fecha Actualizacion</span></dt>
+          <dd>
+            <span>{{ medicoEspecialidadRef.fechaActualizacion | formatMediumDatetime }}</span>
+          </dd>
+          <dt><span jhiTranslate="citasyncApp.medicoEspecialidad.usuarioActualizacion">Usuario Actualizacion</span></dt>
+          <dd>
+            <span>{{ medicoEspecialidadRef.usuarioActualizacion }}</span>
+          </dd>
+          <dt><span jhiTranslate="citasyncApp.medicoEspecialidad.medico">Medico</span></dt>
+          <dd>
+            @if (medicoEspecialidad()!.medico) {
+              <div>
+                <a [routerLink]="['/medico', medicoEspecialidad()!.medico?.id, 'view']">{{
+                  medicoEspecialidadRef.medico?.codigoColegiatura
+                }}</a>
+              </div>
+            }
+          </dd>
+          <dt><span jhiTranslate="citasyncApp.medicoEspecialidad.especialidad">Especialidad</span></dt>
+          <dd>
+            @if (medicoEspecialidad()!.especialidad) {
+              <div>
+                <a [routerLink]="['/especialidad', medicoEspecialidad()!.especialidad?.id, 'view']">{{
+                  medicoEspecialidadRef.especialidad?.nombre
+                }}</a>
+              </div>
+            }
+          </dd>
+        </dl>
+
+        <button type="button" (click)="previousState()" class="btn btn-info" data-cy="entityDetailsBackButton">
+          <fa-icon icon="arrow-left" />&nbsp;<span jhiTranslate="entity.action.back">Volver</span>
+        </button>
+
+        <button type="button" [routerLink]="['/medico-especialidad', medicoEspecialidadRef.id, 'edit']" class="btn btn-primary">
+          <fa-icon icon="pencil-alt" />&nbsp;<span jhiTranslate="entity.action.edit">Editar</span>
+        </button>
+      </div>
+    }
+  </div>
+</div>

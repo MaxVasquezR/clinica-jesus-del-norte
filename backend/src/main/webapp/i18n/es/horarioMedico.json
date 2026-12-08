@@ -1,0 +1,34 @@
+{
+  "citasyncApp": {
+    "horarioMedico": {
+      "home": {
+        "title": "Horario Medicos",
+        "refreshListLabel": "Refrescar lista",
+        "createLabel": "Crear nuevo Horario Medico",
+        "createOrEditLabel": "Crear o editar Horario Medico",
+        "notFound": "Ningún Horario Medicos encontrado"
+      },
+      "created": "Un nuevo Horario Medico ha sido creado con el identificador {{ param }}",
+      "updated": "Un Horario Medico ha sido actualizado con el identificador {{ param }}",
+      "deleted": "Un Horario Medico ha sido eliminado con el identificador {{ param }}",
+      "delete": {
+        "question": "¿Seguro que quiere eliminar Horario Medico {{ id }}?"
+      },
+      "detail": {
+        "title": "Horario Medico"
+      },
+      "id": "ID",
+      "diaSemana": "Dia Semana",
+      "horaInicio": "Hora Inicio",
+      "horaFin": "Hora Fin",
+      "duracionCitaMinutos": "Duracion Cita Minutos",
+      "consultorio": "Consultorio",
+      "activo": "Activo",
+      "fechaCreacion": "Fecha Creacion",
+      "usuarioCreacion": "Usuario Creacion",
+      "fechaActualizacion": "Fecha Actualizacion",
+      "usuarioActualizacion": "Usuario Actualizacion",
+      "medico": "Medico"
+    }
+  }
+}
